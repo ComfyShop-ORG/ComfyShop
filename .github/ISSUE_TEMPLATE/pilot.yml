@@ -1,0 +1,34 @@
+name: ComfyShop trial / 团队试用
+description: Share how your team runs an existing workflow with ComfyShop.
+title: '[Trial] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Try one real workflow your team uses regularly. We want to see where you get your first result and where the setup slows you down. Please use public sample assets and remove credentials and private addresses from logs.
+
+        选一条团队经常用的工作流试跑，告诉我们从部署到拿到第一份原件在哪一步卡住。请用可公开的样例素材，并在分享日志前移除凭据和私有地址。
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What did you try? / 你在跑什么流程？
+      description: Describe the job, who prepares the workflow, and who runs it.
+    validations:
+      required: true
+  - type: dropdown
+    id: first-run
+    attributes:
+      label: How far did you get? / 跑到哪一步？
+      options:
+        - Setup / 启动平台
+        - Work machine connected / 接入工作机
+        - Workflow ready / 导入工作流
+        - First original downloaded / 下载了第一份原件
+        - Ran another batch / 又跑了下一批
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Environment and friction / 环境与卡住的地方
+      description: Include your ComfyShop and ComfyUI versions, operating system, and any error you can share.

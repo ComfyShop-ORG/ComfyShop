@@ -1,0 +1,49 @@
+name: Publish product walkthrough
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/showcase.yml
+      - docs/showcase/**
+      - packages/tokens/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    if: github.repository == 'ComfyShop-ORG/ComfyShop' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Prepare the walkthrough and shared design tokens
+        run: |
+          node packages/tokens/build.mjs
+          mkdir "$RUNNER_TEMP/site"
+          cp -R docs/showcase/. "$RUNNER_TEMP/site/"
+          cp packages/tokens/dist/tokens.css "$RUNNER_TEMP/site/"
+          cp packages/tokens/src/brand/comfyshop-{logo,wordmark}.svg "$RUNNER_TEMP/site/"
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/site
+      - uses: actions/deploy-pages@v5
+        id: deploy

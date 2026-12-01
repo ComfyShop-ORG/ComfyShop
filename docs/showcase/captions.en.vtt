@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.500
+Three catalog images made with one ComfyUI workflow.
+
+00:00:04.500 --> 00:00:09.200
+Open the team project and choose the product background workflow.
+
+00:00:09.200 --> 00:00:16.400
+The workflow author prepared two inputs for teammates.
+Choose a product PNG and set its background color.
+
+00:00:16.400 --> 00:00:23.800
+Import a CSV with three rows, each using an image from
+the team’s asset library and a different color.
+
+00:00:23.800 --> 00:00:29.800
+Validate the rows and submit them to the team’s ComfyUI work machine.
+
+00:00:29.800 --> 00:00:38.000
+Open the batch history after the runs finish.
+The three rows have returned their original files.
+
+00:00:38.000 --> 00:00:48.800
+Open the Vase row and change the background color.
+The saved inputs bring back the same product PNG.
+
+00:00:48.800 --> 00:00:55.300
+The revised image has a purple background.
+The original run stays in the batch history.
+
+00:00:55.300 --> 00:01:05.400
+Pick the flask, speaker, and revised vase.
+Download those selected originals as a ZIP.
+
+00:01:05.400 --> 00:01:11.650
+The manifest links each file to a batch row and workflow version.
+The same workflow and assets are available in the example guide.

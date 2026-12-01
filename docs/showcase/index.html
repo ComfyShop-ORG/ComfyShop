@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="An open-source, self-hosted ComfyUI workspace for teams. Watch a real batch run, revise one result, and deliver the original files."
+    />
+    <meta property="og:title" content="ComfyShop · Self-hosted ComfyUI for teams" />
+    <meta
+      property="og:description"
+      content="See how a team uses one ComfyUI workflow to make and deliver product images."
+    />
+    <meta
+      property="og:image"
+      content="https://comfyshop-org.github.io/ComfyShop/product-background.jpg"
+    />
+    <title>ComfyShop · Self-hosted ComfyUI for teams</title>
+    <link rel="icon" href="comfyshop-logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="showcase.css" />
+    <script src="language.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-width header-content">
+        <a href="https://github.com/ComfyShop-ORG/ComfyShop" aria-label="ComfyShop on GitHub">
+          <img src="comfyshop-wordmark.svg" alt="ComfyShop" width="126" />
+        </a>
+        <nav aria-label="Language">
+          <a href="#en" lang="en" aria-current="true">English</a>
+          <a href="#zh" lang="zh-Hans">简体中文</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="site-width">
+      <section class="intro" data-language="en">
+        <h1>Self-hosted ComfyUI for teams</h1>
+        <p>
+          One person sets up a workflow. Teammates submit jobs from a browser, run them on the
+          team’s work machine, and keep the inputs and original files together.
+        </p>
+        <div class="actions">
+          <a
+            class="primary"
+            href="https://github.com/ComfyShop-ORG/ComfyShop/blob/main/README.en.md#docker-quick-start"
+            >Run your first job</a
+          >
+          <a href="https://github.com/ComfyShop-ORG/ComfyShop">View on GitHub</a>
+        </div>
+      </section>
+      <section class="intro" data-language="zh" lang="zh-Hans" hidden>
+        <h1>团队自托管的 <span class="heading-phrase">ComfyUI 工作台</span></h1>
+        <p>
+          一个人调好工作流，同事在浏览器选素材、填参数，由团队自己的工作机执行。每次执行的参数和原件都能在同一个项目里找回。
+        </p>
+        <div class="actions">
+          <a class="primary" href="https://github.com/ComfyShop-ORG/ComfyShop#docker-快速启动"
+            >跑出第一张图</a
+          >
+          <a href="https://github.com/ComfyShop-ORG/ComfyShop">在 GitHub 查看</a>
+        </div>
+      </section>
+
+      <section class="walkthrough" aria-labelledby="walkthrough-title">
+        <h2 id="walkthrough-title">
+          <span data-language="en">From three product images to a delivery ZIP</span>
+          <span data-language="zh" lang="zh-Hans" hidden>三张商品图如何批量生成并交付</span>
+        </h2>
+        <video controls playsinline preload="metadata" poster="product-background.jpg">
+          <source src="product-background.mp4" type="video/mp4" />
+          <track kind="captions" src="captions.en.vtt" srclang="en" label="English" default />
+          <track kind="captions" src="captions.zh.vtt" srclang="zh" label="简体中文" />
+        </video>
+      </section>
+
+      <section class="try" data-language="en">
+        <h2>Try the same workflow</h2>
+        <p>
+          The example uses built-in ComfyUI nodes. You can run it on CPU without downloading a
+          model. The steps show how to submit three rows, revise one, and download the selected
+          originals with their manifest.
+        </p>
+        <div class="actions">
+          <a
+            href="https://github.com/ComfyShop-ORG/ComfyShop/tree/main/examples/product-background#english"
+            >Open the example guide</a
+          >
+          <a href="https://github.com/ComfyShop-ORG/ComfyShop/issues/new?template=pilot.yml"
+            >Share a trial result</a
+          >
+        </div>
+      </section>
+      <section class="try" data-language="zh" lang="zh-Hans" hidden>
+        <h2>动手跑同一套工作流</h2>
+        <p>
+          示例只用 ComfyUI 内置节点，可在 CPU
+          上运行。按步骤提交三行任务、单独改一行，再打包入选原件和逐件清单。
+        </p>
+        <div class="actions">
+          <a
+            href="https://github.com/ComfyShop-ORG/ComfyShop/tree/main/examples/product-background#简体中文"
+            >查看示例步骤</a
+          >
+          <a href="https://github.com/ComfyShop-ORG/ComfyShop/issues/new?template=pilot.yml"
+            >反馈试用结果</a
+          >
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

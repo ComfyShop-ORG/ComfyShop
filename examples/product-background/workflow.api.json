@@ -1,0 +1,31 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": { "image": "cyan-flask.png" },
+    "_meta": { "title": "Product PNG" }
+  },
+  "2": {
+    "class_type": "EmptyImage",
+    "inputs": { "width": 1254, "height": 1254, "batch_size": 1, "color": 15064529 },
+    "_meta": { "title": "Background" }
+  },
+  "3": {
+    "class_type": "InvertMask",
+    "inputs": { "mask": ["1", 1] }
+  },
+  "4": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": ["2", 0],
+      "source": ["1", 0],
+      "x": 0,
+      "y": 0,
+      "resize_source": true,
+      "mask": ["3", 0]
+    }
+  },
+  "5": {
+    "class_type": "SaveImage",
+    "inputs": { "images": ["4", 0], "filename_prefix": "product-background" }
+  }
+}

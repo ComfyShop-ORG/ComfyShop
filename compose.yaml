@@ -1,0 +1,20 @@
+name: comfyshop
+
+services:
+  app:
+    extends:
+      file: compose.app.yaml
+      service: app
+    build: .
+    image: ${COMFYSHOP_IMAGE:-comfyshop:local}
+    restart: unless-stopped
+    ports:
+      - '${COMFYSHOP_BIND:-0.0.0.0}:${COMFYSHOP_PORT:-8688}:8688'
+    environment:
+      COMFYSHOP_DATABASE_URL: ${COMFYSHOP_DATABASE_URL:-}
+    volumes:
+      - data:/data
+
+volumes:
+  data:
+    name: comfyshop-data
