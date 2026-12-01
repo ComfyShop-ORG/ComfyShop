@@ -1,0 +1,336 @@
+diff --git a/dist/esm/index.js b/dist/esm/index.js
+index 72aa6d70711afde0b5829e97b6cdd70ea81b8aa2..233c3fbf2ac7029b300a073848c0b7464c243d17 100644
+--- a/dist/esm/index.js
++++ b/dist/esm/index.js
+@@ -2418,29 +2418,30 @@ const NodeRenderer = memo(NodeRendererComponent);
+  * @returns array with visible edge ids
+  */
+ function useVisibleEdgeIds(onlyRenderVisible) {
+-    const edgeIds = useStore(useCallback((s) => {
+-        if (!onlyRenderVisible) {
+-            return s.edges.map((edge) => edge.id);
+-        }
+-        const visibleEdgeIds = [];
+-        if (s.width && s.height) {
+-            for (const edge of s.edges) {
+-                const sourceNode = s.nodeLookup.get(edge.source);
+-                const targetNode = s.nodeLookup.get(edge.target);
+-                if (sourceNode &&
+-                    targetNode &&
+-                    isEdgeVisible({
+-                        sourceNode,
+-                        targetNode,
+-                        width: s.width,
+-                        height: s.height,
+-                        transform: s.transform,
+-                    })) {
+-                    visibleEdgeIds.push(edge.id);
+-                }
++    return useStore(useCallback((state) => {
++        const { edges, nodeLookup, width, height, transform, elevateEdgesOnSelect, zIndexMode } = state;
++        const visibleEdges = [];
++        for (const edge of edges) {
++            const sourceNode = nodeLookup.get(edge.source);
++            const targetNode = nodeLookup.get(edge.target);
++            if (edge.hidden || !sourceNode || !targetNode) {
++                continue;
++            }
++            if (onlyRenderVisible &&
++                (!width || !height || !isEdgeVisible({ sourceNode, targetNode, width, height, transform }))) {
++                continue;
+             }
++            const zIndex = getElevatedEdgeZIndex({
++                selected: edge.selected,
++                zIndex: edge.zIndex,
++                sourceNode,
++                targetNode,
++                elevateOnSelect: elevateEdgesOnSelect,
++                zIndexMode,
++            });
++            visibleEdges.push({ id: edge.id, zIndex });
+         }
+-        return visibleEdgeIds;
++        // SVG groups paint in document order.
++        return visibleEdges.sort((a, b) => a.zIndex - b.zIndex).map(({ id }) => id);
+     }, [onlyRenderVisible]), shallow);
+-    return edgeIds;
+ }
+@@ -2503,7 +2504,7 @@ const MarkerDefinitions = ({ defaultColor, rfId }) => {
+     if (!markers.length) {
+         return null;
+     }
+-    return (jsx("svg", { className: "react-flow__marker", "aria-hidden": "true", children: jsx("defs", { children: markers.map((marker) => (jsx(Marker, { id: marker.id, type: marker.type, color: marker.color, width: marker.width, height: marker.height, markerUnits: marker.markerUnits, strokeWidth: marker.strokeWidth, orient: marker.orient }, marker.id))) }) }));
++    return (jsx("defs", { children: markers.map((marker) => (jsx(Marker, { id: marker.id, type: marker.type, color: marker.color, width: marker.width, height: marker.height, markerUnits: marker.markerUnits, strokeWidth: marker.strokeWidth, orient: marker.orient }, marker.id))) }));
+ };
+ MarkerDefinitions.displayName = 'MarkerDefinitions';
+ var MarkerDefinitions$1 = memo(MarkerDefinitions);
+@@ -2941,34 +2942,47 @@ function EdgeWrapper({ id, edgesFocusable, edgesReconnectable, elementsSelectabl
+     const [updateHover, setUpdateHover] = useState(false);
+     const [reconnecting, setReconnecting] = useState(false);
+     const store = useStoreApi();
+-    const { zIndex = edge.zIndex, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, } = useStore(useCallback((store) => {
+-        const sourceNode = store.nodeLookup.get(edge.source);
+-        const targetNode = store.nodeLookup.get(edge.target);
+-        if (!sourceNode || !targetNode) {
+-            return nullPosition;
+-        }
+-        const edgePosition = getEdgePosition({
+-            id,
+-            sourceNode,
+-            targetNode,
+-            sourceHandle: edge.sourceHandle || null,
+-            targetHandle: edge.targetHandle || null,
+-            connectionMode: store.connectionMode,
+-            onError,
+-        });
+-        const zIndex = getElevatedEdgeZIndex({
+-            selected: edge.selected,
+-            zIndex: edge.zIndex,
+-            sourceNode,
+-            targetNode,
+-            elevateOnSelect: store.elevateEdgesOnSelect,
+-            zIndexMode: store.zIndexMode,
+-        });
+-        return {
+-            ...(edgePosition || nullPosition),
+-            zIndex,
++    const edgeGeometry = useMemo(() => {
++        let cached;
++        return (store) => {
++            const sourceNode = store.nodeLookup.get(edge.source);
++            const targetNode = store.nodeLookup.get(edge.target);
++            if (!sourceNode || !targetNode) {
++                return nullPosition;
++            }
++            const { connectionMode } = store;
++            const sourcePoint = sourceNode.internals.positionAbsolute;
++            const targetPoint = targetNode.internals.positionAbsolute;
++            // Store updates during a viewport move do not change an edge's canvas geometry.
++            // React Flow may replace the absolute position in-place.
++            if (cached?.sourceNode === sourceNode &&
++                cached.targetNode === targetNode &&
++                cached.sourcePoint === sourcePoint &&
++                cached.targetPoint === targetPoint &&
++                cached.connectionMode === connectionMode) {
++                return cached.value;
++            }
++            const position = getEdgePosition({
++                id,
++                sourceNode,
++                targetNode,
++                sourceHandle: edge.sourceHandle || null,
++                targetHandle: edge.targetHandle || null,
++                connectionMode,
++                onError,
++            }) || nullPosition;
++            cached = {
++                sourceNode,
++                targetNode,
++                sourcePoint,
++                targetPoint,
++                connectionMode,
++                value: position,
++            };
++            return position;
+         };
+-    }, [edge.source, edge.target, edge.sourceHandle, edge.targetHandle, edge.selected, edge.zIndex, onError]), shallow);
++    }, [id, edge.source, edge.target, edge.sourceHandle, edge.targetHandle, onError]);
++    const { sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, } = useStore(edgeGeometry, shallow);
+     const markerStartUrl = useMemo(() => (edge.markerStart ? `url('#${getMarkerId(edge.markerStart, rfId)}')` : undefined), [edge.markerStart, rfId]);
+     const markerEndUrl = useMemo(() => (edge.markerEnd ? `url('#${getMarkerId(edge.markerEnd, rfId)}')` : undefined), [edge.markerEnd, rfId]);
+     if (edge.hidden || sourceX === null || sourceY === null || targetX === null || targetY === null) {
+@@ -3028,7 +3042,7 @@ function EdgeWrapper({ id, edgesFocusable, edgesReconnectable, elementsSelectabl
+             }
+         }
+     };
+-    return (jsx("svg", { style: { zIndex }, children: jsxs("g", { className: cc([
++    return (jsxs("g", { className: cc([
+                 'react-flow__edge',
+                 `react-flow__edge-${edgeType}`,
+                 edge.className,
+@@ -3040,6 +3054,6 @@ function EdgeWrapper({ id, edgesFocusable, edgesReconnectable, elementsSelectabl
+                     updating: updateHover,
+                     selectable: isSelectable,
+                 },
+-            ]), onClick: onEdgeClick, onDoubleClick: onEdgeDoubleClick, onContextMenu: onEdgeContextMenu, onMouseEnter: onEdgeMouseEnter, onMouseMove: onEdgeMouseMove, onMouseLeave: onEdgeMouseLeave, onKeyDown: isFocusable ? onKeyDown : undefined, tabIndex: isFocusable ? 0 : undefined, role: edge.ariaRole ?? (isFocusable ? 'group' : 'img'), "aria-roledescription": "edge", "data-id": id, "data-testid": `rf__edge-${id}`, "aria-label": edge.ariaLabel === null ? undefined : edge.ariaLabel || `Edge from ${edge.source} to ${edge.target}`, "aria-describedby": isFocusable ? `${ARIA_EDGE_DESC_KEY}-${rfId}` : undefined, ref: edgeRef, ...edge.domAttributes, children: [!reconnecting && (jsx(EdgeComponent, { id: id, source: edge.source, target: edge.target, type: edge.type, selected: edge.selected, animated: edge.animated, selectable: isSelectable, deletable: edge.deletable ?? true, label: edge.label, labelStyle: edge.labelStyle, labelShowBg: edge.labelShowBg, labelBgStyle: edge.labelBgStyle, labelBgPadding: edge.labelBgPadding, labelBgBorderRadius: edge.labelBgBorderRadius, sourceX: sourceX, sourceY: sourceY, targetX: targetX, targetY: targetY, sourcePosition: sourcePosition, targetPosition: targetPosition, data: edge.data, style: edge.style, sourceHandleId: edge.sourceHandle, targetHandleId: edge.targetHandle, markerStart: markerStartUrl, markerEnd: markerEndUrl, pathOptions: 'pathOptions' in edge ? edge.pathOptions : undefined, interactionWidth: edge.interactionWidth })), isReconnectable && (jsx(EdgeUpdateAnchors, { edge: edge, isReconnectable: isReconnectable, reconnectRadius: reconnectRadius, onReconnect: onReconnect, onReconnectStart: onReconnectStart, onReconnectEnd: onReconnectEnd, sourceX: sourceX, sourceY: sourceY, targetX: targetX, targetY: targetY, sourcePosition: sourcePosition, targetPosition: targetPosition, setUpdateHover: setUpdateHover, setReconnecting: setReconnecting }))] }) }));
++            ]), onClick: onEdgeClick, onDoubleClick: onEdgeDoubleClick, onContextMenu: onEdgeContextMenu, onMouseEnter: onEdgeMouseEnter, onMouseMove: onEdgeMouseMove, onMouseLeave: onEdgeMouseLeave, onKeyDown: isFocusable ? onKeyDown : undefined, tabIndex: isFocusable ? 0 : undefined, role: edge.ariaRole ?? (isFocusable ? 'group' : 'img'), "aria-roledescription": "edge", "data-id": id, "data-testid": `rf__edge-${id}`, "aria-label": edge.ariaLabel === null ? undefined : edge.ariaLabel || `Edge from ${edge.source} to ${edge.target}`, "aria-describedby": isFocusable ? `${ARIA_EDGE_DESC_KEY}-${rfId}` : undefined, ref: edgeRef, ...edge.domAttributes, children: [!reconnecting && (jsx(EdgeComponent, { id: id, source: edge.source, target: edge.target, type: edge.type, selected: edge.selected, animated: edge.animated, selectable: isSelectable, deletable: edge.deletable ?? true, label: edge.label, labelStyle: edge.labelStyle, labelShowBg: edge.labelShowBg, labelBgStyle: edge.labelBgStyle, labelBgPadding: edge.labelBgPadding, labelBgBorderRadius: edge.labelBgBorderRadius, sourceX: sourceX, sourceY: sourceY, targetX: targetX, targetY: targetY, sourcePosition: sourcePosition, targetPosition: targetPosition, data: edge.data, style: edge.style, sourceHandleId: edge.sourceHandle, targetHandleId: edge.targetHandle, markerStart: markerStartUrl, markerEnd: markerEndUrl, pathOptions: 'pathOptions' in edge ? edge.pathOptions : undefined, interactionWidth: edge.interactionWidth })), isReconnectable && (jsx(EdgeUpdateAnchors, { edge: edge, isReconnectable: isReconnectable, reconnectRadius: reconnectRadius, onReconnect: onReconnect, onReconnectStart: onReconnectStart, onReconnectEnd: onReconnectEnd, sourceX: sourceX, sourceY: sourceY, targetX: targetX, targetY: targetY, sourcePosition: sourcePosition, targetPosition: targetPosition, setUpdateHover: setUpdateHover, setReconnecting: setReconnecting }))] }));
+ }
+ var EdgeWrapper$1 = memo(EdgeWrapper);
+@@ -3054,7 +3068,8 @@ const selector$9 = (s) => ({
+ function EdgeRendererComponent({ defaultMarkerColor, onlyRenderVisibleElements, rfId, edgeTypes, noPanClassName, onReconnect, onEdgeContextMenu, onEdgeMouseEnter, onEdgeMouseMove, onEdgeMouseLeave, onEdgeClick, reconnectRadius, onEdgeDoubleClick, onReconnectStart, onReconnectEnd, disableKeyboardA11y, }) {
+     const { edgesFocusable, edgesReconnectable, elementsSelectable, onError } = useStore(selector$9, shallow);
+     const edgeIds = useVisibleEdgeIds(onlyRenderVisibleElements);
+-    return (jsxs("div", { className: "react-flow__edges", children: [jsx(MarkerDefinitions$1, { defaultColor: defaultMarkerColor, rfId: rfId }), edgeIds.map((id) => {
++    // Keep the wire paths in one surface so WebKit does not allocate an SVG layer per edge.
++    return (jsxs("svg", { className: "react-flow__edges", children: [jsx(MarkerDefinitions$1, { defaultColor: defaultMarkerColor, rfId: rfId }), edgeIds.map((id) => {
+                 return (jsx(EdgeWrapper$1, { id: id, edgesFocusable: edgesFocusable, edgesReconnectable: edgesReconnectable, elementsSelectable: elementsSelectable, noPanClassName: noPanClassName, onReconnect: onReconnect, onContextMenu: onEdgeContextMenu, onMouseEnter: onEdgeMouseEnter, onMouseMove: onEdgeMouseMove, onMouseLeave: onEdgeMouseLeave, onClick: onEdgeClick, reconnectRadius: reconnectRadius, onDoubleClick: onEdgeDoubleClick, onReconnectStart: onReconnectStart, onReconnectEnd: onReconnectEnd, rfId: rfId, onError: onError, edgeTypes: edgeTypes, disableKeyboardA11y: disableKeyboardA11y }, id));
+             })] }));
+ }
+diff --git a/dist/esm/index.mjs b/dist/esm/index.mjs
+index 72aa6d70711afde0b5829e97b6cdd70ea81b8aa2..233c3fbf2ac7029b300a073848c0b7464c243d17 100644
+--- a/dist/esm/index.mjs
++++ b/dist/esm/index.mjs
+@@ -2418,29 +2418,30 @@ const NodeRenderer = memo(NodeRendererComponent);
+  * @returns array with visible edge ids
+  */
+ function useVisibleEdgeIds(onlyRenderVisible) {
+-    const edgeIds = useStore(useCallback((s) => {
+-        if (!onlyRenderVisible) {
+-            return s.edges.map((edge) => edge.id);
+-        }
+-        const visibleEdgeIds = [];
+-        if (s.width && s.height) {
+-            for (const edge of s.edges) {
+-                const sourceNode = s.nodeLookup.get(edge.source);
+-                const targetNode = s.nodeLookup.get(edge.target);
+-                if (sourceNode &&
+-                    targetNode &&
+-                    isEdgeVisible({
+-                        sourceNode,
+-                        targetNode,
+-                        width: s.width,
+-                        height: s.height,
+-                        transform: s.transform,
+-                    })) {
+-                    visibleEdgeIds.push(edge.id);
+-                }
++    return useStore(useCallback((state) => {
++        const { edges, nodeLookup, width, height, transform, elevateEdgesOnSelect, zIndexMode } = state;
++        const visibleEdges = [];
++        for (const edge of edges) {
++            const sourceNode = nodeLookup.get(edge.source);
++            const targetNode = nodeLookup.get(edge.target);
++            if (edge.hidden || !sourceNode || !targetNode) {
++                continue;
++            }
++            if (onlyRenderVisible &&
++                (!width || !height || !isEdgeVisible({ sourceNode, targetNode, width, height, transform }))) {
++                continue;
+             }
++            const zIndex = getElevatedEdgeZIndex({
++                selected: edge.selected,
++                zIndex: edge.zIndex,
++                sourceNode,
++                targetNode,
++                elevateOnSelect: elevateEdgesOnSelect,
++                zIndexMode,
++            });
++            visibleEdges.push({ id: edge.id, zIndex });
+         }
+-        return visibleEdgeIds;
++        // SVG groups paint in document order.
++        return visibleEdges.sort((a, b) => a.zIndex - b.zIndex).map(({ id }) => id);
+     }, [onlyRenderVisible]), shallow);
+-    return edgeIds;
+ }
+@@ -2503,7 +2504,7 @@ const MarkerDefinitions = ({ defaultColor, rfId }) => {
+     if (!markers.length) {
+         return null;
+     }
+-    return (jsx("svg", { className: "react-flow__marker", "aria-hidden": "true", children: jsx("defs", { children: markers.map((marker) => (jsx(Marker, { id: marker.id, type: marker.type, color: marker.color, width: marker.width, height: marker.height, markerUnits: marker.markerUnits, strokeWidth: marker.strokeWidth, orient: marker.orient }, marker.id))) }) }));
++    return (jsx("defs", { children: markers.map((marker) => (jsx(Marker, { id: marker.id, type: marker.type, color: marker.color, width: marker.width, height: marker.height, markerUnits: marker.markerUnits, strokeWidth: marker.strokeWidth, orient: marker.orient }, marker.id))) }));
+ };
+ MarkerDefinitions.displayName = 'MarkerDefinitions';
+ var MarkerDefinitions$1 = memo(MarkerDefinitions);
+@@ -2941,34 +2942,47 @@ function EdgeWrapper({ id, edgesFocusable, edgesReconnectable, elementsSelectabl
+     const [updateHover, setUpdateHover] = useState(false);
+     const [reconnecting, setReconnecting] = useState(false);
+     const store = useStoreApi();
+-    const { zIndex = edge.zIndex, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, } = useStore(useCallback((store) => {
+-        const sourceNode = store.nodeLookup.get(edge.source);
+-        const targetNode = store.nodeLookup.get(edge.target);
+-        if (!sourceNode || !targetNode) {
+-            return nullPosition;
+-        }
+-        const edgePosition = getEdgePosition({
+-            id,
+-            sourceNode,
+-            targetNode,
+-            sourceHandle: edge.sourceHandle || null,
+-            targetHandle: edge.targetHandle || null,
+-            connectionMode: store.connectionMode,
+-            onError,
+-        });
+-        const zIndex = getElevatedEdgeZIndex({
+-            selected: edge.selected,
+-            zIndex: edge.zIndex,
+-            sourceNode,
+-            targetNode,
+-            elevateOnSelect: store.elevateEdgesOnSelect,
+-            zIndexMode: store.zIndexMode,
+-        });
+-        return {
+-            ...(edgePosition || nullPosition),
+-            zIndex,
++    const edgeGeometry = useMemo(() => {
++        let cached;
++        return (store) => {
++            const sourceNode = store.nodeLookup.get(edge.source);
++            const targetNode = store.nodeLookup.get(edge.target);
++            if (!sourceNode || !targetNode) {
++                return nullPosition;
++            }
++            const { connectionMode } = store;
++            const sourcePoint = sourceNode.internals.positionAbsolute;
++            const targetPoint = targetNode.internals.positionAbsolute;
++            // Store updates during a viewport move do not change an edge's canvas geometry.
++            // React Flow may replace the absolute position in-place.
++            if (cached?.sourceNode === sourceNode &&
++                cached.targetNode === targetNode &&
++                cached.sourcePoint === sourcePoint &&
++                cached.targetPoint === targetPoint &&
++                cached.connectionMode === connectionMode) {
++                return cached.value;
++            }
++            const position = getEdgePosition({
++                id,
++                sourceNode,
++                targetNode,
++                sourceHandle: edge.sourceHandle || null,
++                targetHandle: edge.targetHandle || null,
++                connectionMode,
++                onError,
++            }) || nullPosition;
++            cached = {
++                sourceNode,
++                targetNode,
++                sourcePoint,
++                targetPoint,
++                connectionMode,
++                value: position,
++            };
++            return position;
+         };
+-    }, [edge.source, edge.target, edge.sourceHandle, edge.targetHandle, edge.selected, edge.zIndex, onError]), shallow);
++    }, [id, edge.source, edge.target, edge.sourceHandle, edge.targetHandle, onError]);
++    const { sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, } = useStore(edgeGeometry, shallow);
+     const markerStartUrl = useMemo(() => (edge.markerStart ? `url('#${getMarkerId(edge.markerStart, rfId)}')` : undefined), [edge.markerStart, rfId]);
+     const markerEndUrl = useMemo(() => (edge.markerEnd ? `url('#${getMarkerId(edge.markerEnd, rfId)}')` : undefined), [edge.markerEnd, rfId]);
+     if (edge.hidden || sourceX === null || sourceY === null || targetX === null || targetY === null) {
+@@ -3028,7 +3042,7 @@ function EdgeWrapper({ id, edgesFocusable, edgesReconnectable, elementsSelectabl
+             }
+         }
+     };
+-    return (jsx("svg", { style: { zIndex }, children: jsxs("g", { className: cc([
++    return (jsxs("g", { className: cc([
+                 'react-flow__edge',
+                 `react-flow__edge-${edgeType}`,
+                 edge.className,
+@@ -3040,6 +3054,6 @@ function EdgeWrapper({ id, edgesFocusable, edgesReconnectable, elementsSelectabl
+                     updating: updateHover,
+                     selectable: isSelectable,
+                 },
+-            ]), onClick: onEdgeClick, onDoubleClick: onEdgeDoubleClick, onContextMenu: onEdgeContextMenu, onMouseEnter: onEdgeMouseEnter, onMouseMove: onEdgeMouseMove, onMouseLeave: onEdgeMouseLeave, onKeyDown: isFocusable ? onKeyDown : undefined, tabIndex: isFocusable ? 0 : undefined, role: edge.ariaRole ?? (isFocusable ? 'group' : 'img'), "aria-roledescription": "edge", "data-id": id, "data-testid": `rf__edge-${id}`, "aria-label": edge.ariaLabel === null ? undefined : edge.ariaLabel || `Edge from ${edge.source} to ${edge.target}`, "aria-describedby": isFocusable ? `${ARIA_EDGE_DESC_KEY}-${rfId}` : undefined, ref: edgeRef, ...edge.domAttributes, children: [!reconnecting && (jsx(EdgeComponent, { id: id, source: edge.source, target: edge.target, type: edge.type, selected: edge.selected, animated: edge.animated, selectable: isSelectable, deletable: edge.deletable ?? true, label: edge.label, labelStyle: edge.labelStyle, labelShowBg: edge.labelShowBg, labelBgStyle: edge.labelBgStyle, labelBgPadding: edge.labelBgPadding, labelBgBorderRadius: edge.labelBgBorderRadius, sourceX: sourceX, sourceY: sourceY, targetX: targetX, targetY: targetY, sourcePosition: sourcePosition, targetPosition: targetPosition, data: edge.data, style: edge.style, sourceHandleId: edge.sourceHandle, targetHandleId: edge.targetHandle, markerStart: markerStartUrl, markerEnd: markerEndUrl, pathOptions: 'pathOptions' in edge ? edge.pathOptions : undefined, interactionWidth: edge.interactionWidth })), isReconnectable && (jsx(EdgeUpdateAnchors, { edge: edge, isReconnectable: isReconnectable, reconnectRadius: reconnectRadius, onReconnect: onReconnect, onReconnectStart: onReconnectStart, onReconnectEnd: onReconnectEnd, sourceX: sourceX, sourceY: sourceY, targetX: targetX, targetY: targetY, sourcePosition: sourcePosition, targetPosition: targetPosition, setUpdateHover: setUpdateHover, setReconnecting: setReconnecting }))] }) }));
++            ]), onClick: onEdgeClick, onDoubleClick: onEdgeDoubleClick, onContextMenu: onEdgeContextMenu, onMouseEnter: onEdgeMouseEnter, onMouseMove: onEdgeMouseMove, onMouseLeave: onEdgeMouseLeave, onKeyDown: isFocusable ? onKeyDown : undefined, tabIndex: isFocusable ? 0 : undefined, role: edge.ariaRole ?? (isFocusable ? 'group' : 'img'), "aria-roledescription": "edge", "data-id": id, "data-testid": `rf__edge-${id}`, "aria-label": edge.ariaLabel === null ? undefined : edge.ariaLabel || `Edge from ${edge.source} to ${edge.target}`, "aria-describedby": isFocusable ? `${ARIA_EDGE_DESC_KEY}-${rfId}` : undefined, ref: edgeRef, ...edge.domAttributes, children: [!reconnecting && (jsx(EdgeComponent, { id: id, source: edge.source, target: edge.target, type: edge.type, selected: edge.selected, animated: edge.animated, selectable: isSelectable, deletable: edge.deletable ?? true, label: edge.label, labelStyle: edge.labelStyle, labelShowBg: edge.labelShowBg, labelBgStyle: edge.labelBgStyle, labelBgPadding: edge.labelBgPadding, labelBgBorderRadius: edge.labelBgBorderRadius, sourceX: sourceX, sourceY: sourceY, targetX: targetX, targetY: targetY, sourcePosition: sourcePosition, targetPosition: targetPosition, data: edge.data, style: edge.style, sourceHandleId: edge.sourceHandle, targetHandleId: edge.targetHandle, markerStart: markerStartUrl, markerEnd: markerEndUrl, pathOptions: 'pathOptions' in edge ? edge.pathOptions : undefined, interactionWidth: edge.interactionWidth })), isReconnectable && (jsx(EdgeUpdateAnchors, { edge: edge, isReconnectable: isReconnectable, reconnectRadius: reconnectRadius, onReconnect: onReconnect, onReconnectStart: onReconnectStart, onReconnectEnd: onReconnectEnd, sourceX: sourceX, sourceY: sourceY, targetX: targetX, targetY: targetY, sourcePosition: sourcePosition, targetPosition: targetPosition, setUpdateHover: setUpdateHover, setReconnecting: setReconnecting }))] }));
+ }
+ var EdgeWrapper$1 = memo(EdgeWrapper);
+@@ -3054,7 +3068,8 @@ const selector$9 = (s) => ({
+ function EdgeRendererComponent({ defaultMarkerColor, onlyRenderVisibleElements, rfId, edgeTypes, noPanClassName, onReconnect, onEdgeContextMenu, onEdgeMouseEnter, onEdgeMouseMove, onEdgeMouseLeave, onEdgeClick, reconnectRadius, onEdgeDoubleClick, onReconnectStart, onReconnectEnd, disableKeyboardA11y, }) {
+     const { edgesFocusable, edgesReconnectable, elementsSelectable, onError } = useStore(selector$9, shallow);
+     const edgeIds = useVisibleEdgeIds(onlyRenderVisibleElements);
+-    return (jsxs("div", { className: "react-flow__edges", children: [jsx(MarkerDefinitions$1, { defaultColor: defaultMarkerColor, rfId: rfId }), edgeIds.map((id) => {
++    // Keep the wire paths in one surface so WebKit does not allocate an SVG layer per edge.
++    return (jsxs("svg", { className: "react-flow__edges", children: [jsx(MarkerDefinitions$1, { defaultColor: defaultMarkerColor, rfId: rfId }), edgeIds.map((id) => {
+                 return (jsx(EdgeWrapper$1, { id: id, edgesFocusable: edgesFocusable, edgesReconnectable: edgesReconnectable, elementsSelectable: elementsSelectable, noPanClassName: noPanClassName, onReconnect: onReconnect, onContextMenu: onEdgeContextMenu, onMouseEnter: onEdgeMouseEnter, onMouseMove: onEdgeMouseMove, onMouseLeave: onEdgeMouseLeave, onClick: onEdgeClick, reconnectRadius: reconnectRadius, onDoubleClick: onEdgeDoubleClick, onReconnectStart: onReconnectStart, onReconnectEnd: onReconnectEnd, rfId: rfId, onError: onError, edgeTypes: edgeTypes, disableKeyboardA11y: disableKeyboardA11y }, id));
+             })] }));
+ }
