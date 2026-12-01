@@ -1,0 +1,20 @@
+name: comfyshop-comfyui
+
+services:
+  comfyui-worker:
+    image: comfyshop-comfyui-worker:local
+    build:
+      context: ../..
+      dockerfile: integrations/comfyui/Dockerfile
+    init: true
+    restart: unless-stopped
+    environment:
+      COMFYSHOP_SERVER_URL: ${COMFYSHOP_SERVER_URL:?set COMFYSHOP_SERVER_URL in the worker env file}
+      COMFYSHOP_API_KEY: ${COMFYSHOP_API_KEY:?set COMFYSHOP_API_KEY in the worker env file}
+      COMFYSHOP_COMFY_URL:
+      COMFYSHOP_WORKER_LOG_LEVEL: ${COMFYSHOP_WORKER_LOG_LEVEL:-INFO}
+    volumes:
+      - comfyui-worker-state:/var/lib/comfyshop-worker
+
+volumes:
+  comfyui-worker-state:

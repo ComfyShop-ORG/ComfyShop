@@ -1,0 +1,109 @@
+name: Publish release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  VERSION: ${{ github.ref_name }}
+
+jobs:
+  prepare:
+    if: github.repository == 'ComfyShop-ORG/ComfyShop'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    outputs:
+      build: ${{ steps.draft.outputs.build }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare a draft for the verified tag
+        id: draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          case "$(gh release view "$VERSION" --json isDraft --jq .isDraft 2>/dev/null || true)" in
+            false) echo 'build=false' >> "$GITHUB_OUTPUT"; exit 0 ;;
+            true) ;;
+            *) gh release create "$VERSION" --draft --title "ComfyShop $VERSION" \
+                --verify-tag --notes-file "docs/releases/$VERSION.md" ;;
+          esac
+          echo 'build=true' >> "$GITHUB_OUTPUT"
+
+  image:
+    needs: prepare
+    if: needs.prepare.outputs.build == 'true'
+    strategy:
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: amd64
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and start the release image
+        run: |
+          set -euo pipefail
+          docker build --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.version=$VERSION" --tag "comfyshop:$VERSION" .
+          docker run --detach --name comfyshop-release --publish 127.0.0.1:8688:8688 "comfyshop:$VERSION"
+          trap 'docker rm -f -v comfyshop-release >/dev/null' EXIT
+          for _ in {1..30}; do
+            if curl -fsS http://127.0.0.1:8688/api/v1/health >/dev/null 2>&1; then
+              curl -fsS http://127.0.0.1:8688/ | grep 'ComfyShop'
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs comfyshop-release
+          exit 1
+
+      - name: Attach the Docker image archive
+        env:
+          ARCH: ${{ matrix.arch }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file="$RUNNER_TEMP/comfyshop-$VERSION-linux-$ARCH.tar.gz"
+          docker save "comfyshop:$VERSION" | gzip -1n > "$file"
+          gh release upload "$VERSION" "$file" --clobber
+
+  release:
+    needs: image
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify the image archives and publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view "$VERSION" --json assets \
+            | jq -e --arg version "$VERSION" \
+                '[.assets[] | select(.size > 0) | .name] | contains([
+                   "comfyshop-\($version)-linux-amd64.tar.gz",
+                   "comfyshop-\($version)-linux-arm64.tar.gz"
+                 ])'
+          (
+            cd examples
+            zip -q -r "$RUNNER_TEMP/product-background-example.zip" product-background
+          )
+          gh release upload "$VERSION" "$RUNNER_TEMP/product-background-example.zip" --clobber
+          gh release edit "$VERSION" --draft=false --latest
