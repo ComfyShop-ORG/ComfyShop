@@ -1,0 +1,184 @@
+.tv-assistant > header h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0;
+}
+.tv-assistant .assistant-history {
+  padding-inline: var(--space-1);
+  font: inherit;
+  gap: var(--space-1);
+}
+.assistant-settings {
+  display: flex;
+  align-items: center;
+  align-self: end;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.assistant-settings .ui-select-trigger {
+  max-width: 100%;
+  padding-inline: var(--space-1);
+  gap: var(--space-1);
+}
+.tv-assistant [role='log'] {
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  font-size: var(--font-base);
+  line-height: var(--font-line);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-1);
+}
+.tv-assistant [role='log'] > * {
+  flex: none;
+  min-width: 0;
+}
+.tv-assistant :where(p, h1, h2, h3, h4, h5, h6, ul, ol, pre, blockquote) {
+  margin: 0;
+}
+.tv-assistant [data-role='user'] {
+  align-self: flex-end;
+  max-width: 90%;
+  background: var(--ui-panel-raised);
+  border-radius: var(--radius-default);
+  padding: var(--space-3);
+  white-space: pre-wrap;
+}
+.tv-assistant [data-role='assistant'] > * + * {
+  margin-block-start: var(--space-2);
+}
+.tv-assistant [data-role='assistant'] :is(h1, h2, h3, h4, h5, h6) {
+  font-size: var(--font-lg);
+}
+.tv-assistant [data-role='assistant'] :is(ul, ol) {
+  padding-inline-start: var(--space-5);
+}
+.tv-assistant a {
+  text-decoration: underline;
+}
+.tv-assistant :is(pre, th, code) {
+  background: var(--ui-panel-raised);
+}
+.tv-assistant pre {
+  padding: var(--space-2);
+  border-radius: var(--radius-default);
+}
+.tv-assistant pre,
+.assistant-table {
+  overflow: auto;
+}
+.assistant-table table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--font-sm);
+}
+.assistant-table :is(th, td) {
+  text-align: start;
+  vertical-align: top;
+  padding: var(--space-2);
+  border: var(--line-thin) solid var(--color-border);
+}
+.tv-assistant summary {
+  cursor: pointer;
+}
+.tv-assistant footer {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: minmax(0, 1fr);
+}
+.tv-assistant form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: var(--space-2) var(--space-3);
+  gap: var(--space-2);
+  border-radius: var(--radius-default);
+  border: var(--line-thin) solid var(--color-border);
+  background: var(--ui-panel-raised);
+}
+.tv-assistant form:focus-within {
+  border-color: var(--color-focus);
+}
+.tv-assistant form textarea {
+  grid-column: 1/-1;
+  min-height: calc(3lh + var(--space-2));
+  max-height: min(25dvh, 7lh);
+  resize: none;
+  field-sizing: content;
+  padding: var(--space-1);
+  background: var(--color-clear);
+  border: 0;
+  overscroll-behavior: contain;
+}
+.tv-assistant form > .ui-icon-button {
+  grid-column: 2;
+  align-self: end;
+}
+.tv-assistant [role='log'] section .tv-action-row {
+  margin-top: var(--space-2);
+}
+
+.tv-assistant .assistant-plan {
+  display: grid;
+  gap: var(--space-1);
+  padding: 0;
+  list-style: none;
+}
+.assistant-plan li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: var(--font-sm);
+}
+.assistant-plan li[aria-current] {
+  font-weight: var(--font-medium);
+}
+.assistant-plan svg {
+  flex: none;
+  align-self: center;
+}
+.assistant-drafts section,
+.assistant-options,
+.assistant-resume {
+  display: grid;
+  gap: var(--space-2);
+}
+.assistant-resume {
+  justify-items: start;
+}
+.assistant-drafts section {
+  margin-block: var(--space-2);
+  padding: var(--space-3);
+  background: var(--ui-panel-raised);
+  border-radius: var(--radius-default);
+}
+.assistant-drafts section > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: space-between;
+  align-items: center;
+}
+.assistant-drafts p {
+  white-space: pre-wrap;
+}
+.assistant-options > button {
+  display: grid;
+  height: auto;
+  padding: var(--space-3);
+  text-align: start;
+  white-space: normal;
+  justify-content: stretch;
+}
+.assistant-options > button span {
+  font-size: var(--font-sm);
+  font-weight: normal;
+}
+.tv-assistant form:has(.ui-icon-button + .ui-icon-button) {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+.tv-assistant form > .ui-icon-button + .ui-icon-button {
+  grid-column: 3;
+}

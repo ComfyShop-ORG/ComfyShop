@@ -1,0 +1,286 @@
+/* 整张文字卡片可打开详情，操作放在标题右侧，不占用正文行。 */
+.prompt-library {
+  container: prompt-library / inline-size;
+  overflow: hidden;
+}
+.prompt-library .dialog-tabs {
+  --library-inset: var(--space-6);
+}
+.prompt-library-sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.workflow-dialog-body > .prompt-library-sidebar {
+  grid-column: 1;
+  grid-row: 1 / -1;
+}
+@media (width > 1000px) {
+  .workflow-dialog-body:has(> .prompt-library-sidebar) {
+    grid-template-columns: var(--size-sidebar) minmax(0, 1fr) var(--size-sidebar);
+  }
+  .workflow-dialog-body:has(> .prompt-library-sidebar) .workflow-viewer {
+    grid-column: 2;
+  }
+}
+@media (max-width: 1000px) {
+  .workflow-dialog-body:has(> .prompt-library-sidebar) .workflow-viewer {
+    display: none;
+  }
+}
+.ui-dialog:has(> .prompt-library-sidebar) {
+  --prompt-sidebar-width: min(var(--size-sidebar), 42vw);
+  padding-inline-start: var(--prompt-sidebar-width);
+}
+.ui-dialog > .prompt-library-sidebar {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--prompt-sidebar-width);
+  border-inline-end: var(--line-thin) solid var(--color-border);
+}
+.prompt-dialog:has(> .prompt-library-sidebar):not([data-fullscreen='true']) {
+  width: min(
+    calc(var(--size-form-dialog) + var(--size-sidebar)),
+    calc(var(--ui-dialog-width) - var(--space-8))
+  );
+}
+.prompt-library-header,
+.prompt-library-tools,
+.prompt-combination,
+.prompt-combination > div {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.prompt-library-header,
+.prompt-library-filter,
+.prompt-library .dialog-tabs > .form-error,
+.prompt-combination {
+  padding-inline: var(--library-inset);
+}
+.prompt-library-header {
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+}
+.prompt-library-header .ui-tab-list {
+  gap: var(--space-5);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+.prompt-library-header .ui-tab-list > .ui-button {
+  flex: none;
+  position: relative;
+  padding-inline: 0;
+  font-size: var(--font-lg);
+  background: var(--color-clear);
+  white-space: nowrap;
+}
+.prompt-library-header .ui-button[aria-selected='true'] {
+  font-weight: var(--font-semibold);
+}
+.prompt-library-header .ui-button[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--line-focus);
+  background: currentColor;
+}
+.prompt-library-tools {
+  margin-inline-start: auto;
+  gap: var(--space-1);
+}
+.prompt-library-tools > .ui-search-field {
+  width: var(--size-search-field);
+  margin-inline-end: var(--space-1);
+}
+.prompt-library-header .workflow-window-actions {
+  gap: var(--space-1);
+  padding-inline-start: var(--space-3);
+  border-inline-start: var(--line-thin) solid var(--color-border);
+}
+.prompt-view-options.ui-menu {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  width: var(--size-search-field);
+}
+.prompt-library-filter {
+  padding-bottom: var(--space-3);
+}
+.prompt-library-filter .ui-button {
+  max-width: 100%;
+}
+.prompt-library .collection-scroll {
+  padding: var(--space-1) var(--library-inset) var(--library-inset);
+  scrollbar-gutter: stable;
+}
+.prompt-card {
+  position: relative;
+  min-width: 0;
+  border-radius: var(--radius-default);
+  background: var(--ui-panel-raised);
+}
+.prompt-card-preview.ui-button {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  width: 100%;
+  padding: var(--space-4);
+  text-align: start;
+  font-weight: var(--font-regular);
+}
+.prompt-card-preview[draggable='true'] {
+  cursor: grab;
+}
+.prompt-card-preview[draggable='true']:active {
+  cursor: grabbing;
+}
+.prompt-card-preview strong {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  padding-inline-end: calc(2 * var(--size-control-sm));
+  font-size: var(--font-lg);
+  font-weight: var(--font-semibold);
+  color: var(--color-text);
+}
+.prompt-card-preview strong svg {
+  flex: none;
+  color: var(--color-accent-ink);
+}
+.prompt-card-preview strong span,
+.prompt-library-filter .ui-button > span,
+.prompt-preview-dialog .workflow-dialog-heading h2 {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.prompt-card-preview > span {
+  color: var(--color-muted);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.prompt-card-tools {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  display: flex;
+}
+.prompt-card[data-selected] {
+  box-shadow: inset 0 0 0 var(--line-thin) var(--color-accent-ink);
+}
+.prompt-library-tools .ui-icon-button[aria-pressed='true'] {
+  color: var(--color-accent-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .prompt-card:not(:hover, :focus-within, :has([data-state='open'])) .prompt-card-tools {
+    opacity: 0;
+  }
+  .prompt-card:not(:hover, :focus-within, :has([data-state='open'])) .prompt-card-preview strong {
+    padding-inline-end: 0;
+  }
+}
+.prompt-combination,
+.prompt-combination > div {
+  gap: var(--space-2);
+}
+.prompt-combination {
+  border-top: var(--line-thin) solid var(--color-border);
+  padding-block: var(--space-3);
+  justify-content: space-between;
+}
+.prompt-combination > div {
+  overflow-x: auto;
+}
+.prompt-combination .ui-button {
+  flex: none;
+  max-width: var(--size-search-field);
+}
+.prompt-preview-dialog .collection-scroll {
+  flex-basis: auto;
+  padding: var(--space-5);
+}
+.prompt-preview-dialog pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  font-size: var(--font-lg);
+  line-height: 1.8;
+}
+@media (width > 700px) {
+  .prompt-preview-dialog:not([data-fullscreen]) {
+    --ui-dialog-normal-width: min(
+      var(--size-task-dialog),
+      calc(var(--ui-dialog-width) - var(--space-12))
+    );
+    height: auto;
+    max-height: calc(var(--ui-dialog-height) - var(--space-12));
+  }
+}
+.prompt-preview-footer {
+  padding: var(--space-4);
+}
+.prompt-form-fields,
+.prompt-variable-fields {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--size-submenu), 100%), 1fr));
+  min-width: 0;
+}
+.prompt-variable-fields {
+  margin-bottom: var(--space-5);
+  overflow-wrap: anywhere;
+}
+
+@container prompt-library (max-width: 960px) {
+  .prompt-library .dialog-tabs {
+    --library-inset: var(--space-4);
+  }
+  .prompt-library-header {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding-block: var(--space-3);
+  }
+  .prompt-library-header .ui-tab-list {
+    flex: 1;
+    gap: var(--space-4);
+  }
+  .prompt-library-header .ui-tab-list > .ui-button {
+    font-size: var(--font-base);
+  }
+  .prompt-library-header .workflow-window-actions {
+    border: 0;
+    padding: 0;
+  }
+  .prompt-library-tools {
+    order: 1;
+    width: 100%;
+  }
+  .prompt-library-tools > .ui-search-field {
+    flex: 1;
+    width: auto;
+  }
+}
+@media (max-width: 700px), (pointer: coarse) {
+  .prompt-card-preview strong {
+    padding-inline-end: calc(2 * var(--size-touch));
+  }
+  .prompt-card-tools {
+    top: var(--space-1);
+    right: var(--space-1);
+  }
+}
+@container prompt-library (max-width: 700px) {
+  .prompt-library .dialog-tabs {
+    --library-inset: var(--space-3);
+  }
+  .prompt-library-header .ui-tab-list {
+    gap: var(--space-3);
+  }
+}

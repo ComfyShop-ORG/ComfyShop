@@ -1,0 +1,30 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "lu-neutral.webp"
+    }
+  },
+  "2": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "met-437853.jpg"
+    }
+  },
+  "3": {
+    "class_type": "ImageBlend",
+    "inputs": {
+      "image1": ["1", 0],
+      "image2": ["2", 0],
+      "blend_factor": 0.55,
+      "blend_mode": "overlay"
+    }
+  },
+  "4": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": ["3", 0],
+      "filename_prefix": "ComfyShop"
+    }
+  }
+}

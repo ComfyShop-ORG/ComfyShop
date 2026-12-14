@@ -1,0 +1,29 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "met-437853.jpg"
+    }
+  },
+  "2": {
+    "class_type": "AdjustBrightness",
+    "inputs": {
+      "images": ["1", 0],
+      "factor": 1.04
+    }
+  },
+  "3": {
+    "class_type": "AdjustContrast",
+    "inputs": {
+      "images": ["2", 0],
+      "factor": 1.14
+    }
+  },
+  "4": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": ["3", 0],
+      "filename_prefix": "ComfyShop"
+    }
+  }
+}

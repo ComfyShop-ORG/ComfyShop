@@ -1,0 +1,159 @@
+{% set zh = lang == 'zh' %}
+{% macro t(c, e) -%}{{ c if zh else e }}{%- endmacro %}
+{% set title = case.title[lang] if case else docs[key].title if key in docs else t('开源 ComfyUI 创作工作台', 'Open-source workspace for ComfyUI') %}
+{% set description = case.brief[lang] if case else t('在本机连接 ComfyUI，把工作流变成表单。浏览案例、编辑素材、编排分镜，或在自己的服务器上与团队协作。', 'Connect to local ComfyUI, run workflows as forms, edit media and plan shots. Self-host the workspace to collaborate with a team.') %}
+<!doctype html>
+<html lang="{{ t('zh-CN','en') }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ title }} · ComfyShop</title>
+  <meta name="description" content="{{ description }}">
+  <meta property="og:title" content="{{ title }} · ComfyShop">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:type" content="website">
+  {% if origin %}
+    <link rel="canonical" href="{{ origin }}/{{ filename }}">
+    <link rel="alternate" hreflang="{{ t('en','zh-CN') }}" href="{{ origin }}/{{ alternate }}">
+    <link rel="alternate" hreflang="{{ t('zh-CN','en') }}" href="{{ origin }}/{{ filename }}">
+    <meta property="og:url" content="{{ origin }}/{{ filename }}">
+    <meta property="og:image" content="{{ origin }}/{{ 'media/' ~ case.cover if case else 'showcase/cases.jpg' }}">
+    <meta name="twitter:card" content="summary_large_image">
+  {% endif %}
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+<header>
+  <a class="logo" href="{{ home }}" aria-label="ComfyShop"><img src="wordmark.svg" alt="ComfyShop"></a>
+  <nav aria-label="{{ t('主导航', 'Navigation') }}">
+    <a href="{{ home }}#cases">{{ t('案例','Cases') }}</a>
+    <a href="{{ home }}#films">{{ t('演示','Demos') }}</a>
+    <a href="{{ docs.start.href }}">{{ t('文档','Docs') }}</a>
+    <a href="{{ repo }}">GitHub ↗</a>
+  </nav>
+  <a class="language" href="{{ alternate }}" lang="{{ t('en','zh-CN') }}">{{ t('English','简体中文') }}</a>
+</header>
+<main>
+{% if key == 'index' %}
+  <section class="hero">
+    <div>
+      <div class="kicker">{{ t('个人客户端　/　团队自托管','Personal desktop　/　Self-hosted teams') }}</div>
+      <h1>{{ t('ComfyUI 的','A creative home') }}<br>{{ t('开源创作工作台','for ComfyUI') }}</h1>
+      <p>{{ description }}</p>
+      <div class="buttons">
+        <a class="primary" href="{{ docs.start.href }}">{{ t('开始使用','Get started') }} <span>→</span></a>
+        <a href="#films">▷ &nbsp;{{ t('一分钟演示','60-second tour') }}</a>
+      </div>
+    </div>
+    <figure>
+      <div class="compare">
+        <img src="media/blend-1.webp" alt="{{ t('城市叠影成品','City overlay result') }}" width="1024" height="1024">
+        <img class="original" src="media/lu-neutral.webp" alt="{{ t('人像原图','Portrait input') }}" width="1024" height="1024">
+        <span class="left">{{ t('原图','Before') }}</span><span class="right">{{ t('成品','After') }}</span>
+        <input type="range" value="28" aria-label="{{ t('拖动对比原图与成品','Compare before and after') }}">
+      </div>
+      {% set hero = cards|selectattr("id","equalto","traveller")|first %}
+      <figcaption>{{ t('拖动对比','Drag to compare') }} <a href="{{ hero.href }}">{{ hero.title }} ↗</a></figcaption>
+    </figure>
+  </section>
+  <section id="cases">
+    <h2>{{ t('精选案例','Featured cases') }}</h2>
+    {% for card in cards %}<a href="{{ card.href }}">{{ card.title }}</a>{% endfor %}
+  </section>
+  <script type="application/json" id="catalog">{{ cards|tojson }}</script>
+  <section id="films">
+    <figure>
+    <div class="row">
+      <h2>{{ t('操作演示','Product tours') }}</h2>
+      <div class="filters" role="group" aria-label="{{ t('选择演示','Select a video') }}">
+      {% for film, _, cn, eng in films %}
+        <button data-film="{{ film }}" aria-controls="{{ film }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ t(cn, eng) }}</button>
+      {% endfor %}
+      </div>
+    </div>
+    {% for film, poster, cn, eng in films %}
+      <video id="{{ film }}" controls playsinline preload="none" poster="showcase/{{ poster }}.jpg"
+        aria-label="{{ t(cn,eng) }}" {% if not loop.first %}hidden{% endif %}>
+        <source src="showcase/{{ film }}.mp4" type="video/mp4">
+        <track kind="subtitles" srclang="zh" label="中文" src="{{ tracks[film ~ '.zh'] }}" {% if zh %}default{% endif %}>
+        <track kind="subtitles" srclang="en" label="English" src="{{ tracks[film ~ '.en'] }}" {% if not zh %}default{% endif %}>
+      </video>
+    {% endfor %}
+    <figcaption>{{ t('实机剪辑 · 无声 · 中英字幕','Edited screen recordings · Silent · EN / 中文') }} <a href="{{ docs.videos.href }}">{{ t('视频与字幕','Downloads') }} ↗</a></figcaption>
+    </figure>
+  </section>
+  <section class="paths">
+    <a href="{{ docs.start.href }}"><h2>{{ t('在本机创作','Create locally') }} ↗</h2>
+    {{ t('打开个人版，连接已经安装的 ComfyUI。','Open Personal and connect to your own ComfyUI.') }}</a>
+    <a href="{{ docs.deploy.href }}"><h2>{{ t('与团队协作','Self-host for teams') }} ↗</h2>
+    {{ t('通过 Docker 部署，共享工作流、项目和工作机。','Deploy with Docker to share workflows, projects and workers. Guide in Chinese.') }}</a>
+  </section>
+{% elif case %}
+  <section class="intro">
+    <a class="back" href="{{ home }}#cases">← {{ t('精选案例','Featured cases') }}</a>
+    <h1>{{ title }}</h1>
+    <p>{{ case.story[lang] }}</p>
+    <div class="buttons">
+      <a class="primary" href="packs/comfyshop-{{ case.id }}-v{{ library.version }}.zip" download>{{ t('下载案例包','Download case') }} ↓</a>
+      <a href="{{ docs.start.href }}">{{ t('如何导入','Import guide') }} →</a>
+    </div>
+    <p class="note">{{ t('在个人版的「精选案例」中选择同名案例，点「导入个人空间」。ZIP 用于独立复现，不含模型。','Select this title in Featured cases and choose Import to personal space. The ZIP is for manual reproduction and excludes model weights.') }}</p>
+  </section>
+  {% for id in case.workflows %}
+  {% set flow = library.workflows[id] %}
+  <section class="flow">
+    <div>
+      <div class="kicker">{{ '0' if loop.index < 10 else '' }}{{ loop.index }}　/　{{ 'ComfyUI ' ~ library.templates if flow.source is defined else 'ComfyShop' }}</div>
+      <h2>{{ flow.title[lang] }}</h2>
+      <p>{{ flow.tip[lang] }}</p>
+      {% if flow.model is defined %}
+        <p><a href="{{ flow.model.url }}">{{ flow.model.name }} ↗</a><br><code>models/{{ flow.model.directory }}/</code></p>
+      {% else %}
+        <p>{{ t('无需额外模型','No extra models') }}</p>
+      {% endif %}
+      <a href="media/{{ id }}.json" download>API JSON ↓</a>
+      {% if flow.source is defined %} · <a href="media/{{ flow.source }}" download>{{ t('上游模板','Source graph') }} ↓</a>{% endif %}
+    </div>
+    <div>
+      {% for sample in flow.samples %}
+      <details {% if loop.first %}open{% endif %}>
+        <summary>{{ t('样例','Run') }} {{ loop.index }}　·　{{ sample.file }}</summary>
+        {% if sample.file.endswith('.mp4') %}
+          <video controls playsinline preload="metadata" src="media/{{ sample.file }}"></video>
+        {% elif sample.file.endswith('.mp3') %}
+          <audio controls preload="metadata" src="media/{{ sample.file }}"></audio>
+        {% else %}
+          <a href="media/{{ sample.file }}"><img loading="lazy" src="media/{{ sample.file }}" alt="{{ flow.title[lang] }} {{ loop.index }}"></a>
+        {% endif %}
+        <p>{{ t('输入','Inputs') }}　{% for node, file in sample.inputs.items() %}<a href="media/{{ file }}">{{ node }} · {{ file }}</a>　{% endfor %}</p>
+        <a href="media/{{ sample.file }}" download>{{ t('下载结果','Download output') }} ↓</a>
+      </details>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+  <p>ComfyUI {{ library.engine }}　<a href="media/library.json">{{ t('复现清单','Manifest') }}</a> · <a href="packs/SHA256SUMS">SHA-256</a> · <a href="{{ docs.sources.href }}">{{ t('素材许可','Credits') }}</a></p>
+{% else %}
+  <div class="reading">
+    <aside>
+      <input type="search" aria-label="{{ t('搜索文档标题','Search headings') }}" placeholder="{{ t('搜索文档标题','Search headings') }}">
+      {% for id, doc in docs.items() %}
+        <a data-index="{{ doc.index }}" href="{{ doc.href }}" {% if id == key %}aria-current="page"{% endif %}>{{ doc.title }}</a>
+      {% endfor %}
+      <p hidden role="status" id="empty">{{ t('没有匹配的标题','No matching headings') }}</p>
+    </aside>
+    <article>{{ docs[key].html|safe }}</article>
+  </div>
+{% endif %}
+</main>
+<footer>
+  <span>ComfyShop</span>
+  <a href="{{ docs.contribute.href }}">{{ t('参与贡献','Contribute') }}</a>
+  <a href="{{ docs.sources.href }}">{{ t('素材来源','Credits') }}</a>
+  <a href="{{ docs.security.href }}">{{ t('安全','Security') }}</a>
+  <a href="{{ repo }}/releases">Releases ↗</a>
+</footer>
+</body>
+</html>

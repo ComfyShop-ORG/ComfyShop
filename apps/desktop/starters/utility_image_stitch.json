@@ -1,0 +1,76 @@
+{
+  "12": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "mei-neutral.webp"
+    }
+  },
+  "13": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "mei-smile.webp"
+    }
+  },
+  "14": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "mei-anger.webp"
+    }
+  },
+  "15": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "mei-surprise.webp"
+    }
+  },
+  "16": {
+    "class_type": "ImageStitch",
+    "inputs": {
+      "image1": ["12", 0],
+      "image2": ["13", 0],
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 0,
+      "spacing_color": "white"
+    }
+  },
+  "17": {
+    "class_type": "ImageStitch",
+    "inputs": {
+      "image1": ["14", 0],
+      "image2": ["15", 0],
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 0,
+      "spacing_color": "white"
+    }
+  },
+  "18": {
+    "class_type": "ImageStitch",
+    "inputs": {
+      "image1": ["16", 0],
+      "image2": ["17", 0],
+      "direction": "down",
+      "match_image_size": true,
+      "spacing_width": 0,
+      "spacing_color": "white"
+    }
+  },
+  "21": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": ["18", 0],
+      "width": 1024,
+      "height": 1024,
+      "crop": "center",
+      "upscale_method": "lanczos"
+    }
+  },
+  "99": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "ComfyShop",
+      "images": ["21", 0]
+    }
+  }
+}

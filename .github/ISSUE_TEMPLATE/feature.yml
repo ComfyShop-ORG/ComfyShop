@@ -1,0 +1,22 @@
+name: Feature request · 功能建议
+description: Describe a creation or deployment problem · 说明创作或部署需求
+title: '[Feature] '
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Current task and limitation · 当前任务与困难
+      description: Describe the people involved and the workflow you use today.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Observable outcome · 可验收的结果
+      description: Include an example, affected editions and permissions.
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Alternatives tried · 已尝试的方案

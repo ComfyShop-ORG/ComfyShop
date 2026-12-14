@@ -1,0 +1,30 @@
+name: Workflow compatibility · 工作流适配
+description: Report a graph issue or recommend an example · 报告兼容问题或推荐案例
+title: '[Workflow] '
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Template ID, source URL or minimal graph · 模板编号、来源或最小图谱
+      description: Include a revision and remove tokens, private URLs and local paths.
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Runtime requirements · 运行条件
+      description: ComfyUI version, nodes, models, device, RAM or VRAM, paid services.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Steps, parameters, results and limitations · 步骤、参数、成品和局限
+      description: State whether the same inputs work in ComfyUI. Include sanitized logs if available.
+    validations:
+      required: true
+  - type: textarea
+    id: provenance
+    attributes:
+      label: Authorship and licenses · 作者与许可
+      description: List reuse terms for each graph, input and output. Omit files without redistribution permission.

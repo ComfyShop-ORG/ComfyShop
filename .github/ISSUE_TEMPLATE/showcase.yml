@@ -1,0 +1,17 @@
+name: Examples and discussion · 案例与讨论
+description: Share a project or ask the community · 分享实践或寻求帮助
+title: '[Community] '
+body:
+  - type: textarea
+    id: use
+    attributes:
+      label: What are you creating? · 你的创作目标
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Process, outcome or question · 过程、结果或问题
+      description: Share reproducible steps. Remove private information and attach only media you may distribute.
+    validations:
+      required: true

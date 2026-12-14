@@ -1,0 +1,413 @@
+.tv-sequence-node-preview:not(:empty) {
+  position: absolute;
+  inset: 0;
+  background: var(--color-surface);
+  pointer-events: none;
+}
+
+.tv-sequence-node-preview > :is(img, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tv-material-body:has(.tv-sequence-node-preview:not(:empty)) > .media-card-surface {
+  visibility: hidden;
+}
+
+.tv-sequence-dock {
+  justify-self: center;
+  width: min(100%, var(--size-dialog));
+  min-width: 0;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.tv-sequence-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(var(--size-touch), 1fr);
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-block-end: var(--line-thin) solid var(--color-layer-edge);
+}
+
+.tv-sequence-heading {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: var(--space-1);
+}
+
+.tv-sequence-heading .ui-icon-button {
+  flex: none;
+}
+
+.tv-sequence-toolbar h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding-inline-start: var(--space-2);
+  font-size: var(--font-sm);
+  font-weight: var(--font-medium);
+}
+
+.tv-sequence-toolbar h2 svg {
+  flex: none;
+  color: var(--color-muted);
+}
+
+.tv-sequence-toolbar h2 span,
+.tv-sequence-filmstrip-label > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tv-sequence-transport {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tv-sequence-total {
+  color: var(--color-muted);
+  font-size: var(--font-xs);
+}
+
+.tv-sequence-tools {
+  display: flex;
+  justify-self: end;
+  gap: var(--space-1);
+}
+
+.tv-sequence-export {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-4);
+  overflow: auto;
+}
+
+.tv-sequence-export > .form-hint {
+  margin: 0;
+}
+
+.tv-sequence-export-options {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 480px) {
+  .tv-sequence-export-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tv-sequence-export-options > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.tv-sequence-export footer {
+  justify-content: flex-end;
+}
+
+.tv-sequence-trim-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) var(--size-touch);
+  gap: var(--space-1);
+  padding-inline: var(--space-2);
+}
+
+.tv-sequence-trim-controls .tv-sequence-trim-handle {
+  justify-content: space-between;
+  gap: var(--space-1);
+  min-height: var(--size-touch);
+  min-width: 0;
+  padding-inline: var(--space-2);
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.tv-sequence-trim-controls .tv-sequence-trim-handle > span:last-child {
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tv-sequence-status {
+  margin: var(--space-1) var(--space-3);
+  color: var(--color-muted);
+  font-size: var(--font-xs);
+}
+
+.tv-sequence-rail {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* 以下类名由 xzdarcy 和 React Virtualized 在运行时渲染。 */
+/* purgecss start ignore */
+.tv-sequence-rail .timeline-editor {
+  background: transparent;
+  font-family: inherit;
+  user-select: none;
+}
+
+.tv-sequence-rail .timeline-editor-time-area {
+  height: var(--size-control-sm);
+  border-block-end: var(--line-thin) solid var(--color-layer-edge);
+}
+
+/* 网格内层由时间轴设置行内 overflow，允许末端的刻度文字跨过单元格边缘。 */
+.tv-sequence-rail .timeline-editor-time-area .ReactVirtualized__Grid__innerScrollContainer {
+  overflow: visible !important;
+}
+
+.tv-sequence-rail .timeline-editor-time-area-interact {
+  touch-action: pan-y;
+}
+
+.tv-sequence-rail .timeline-editor-time-unit {
+  border-color: var(--color-border);
+}
+
+.tv-sequence-rail .timeline-editor-time-unit-big {
+  border-color: var(--color-subtle);
+}
+
+.tv-sequence-rail .timeline-editor-time-unit-scale {
+  color: var(--color-muted);
+  font-size: var(--font-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tv-sequence-rail .timeline-editor-edit-area {
+  margin-block-start: var(--space-1);
+}
+
+.tv-sequence-rail .timeline-editor-edit-area .ReactVirtualized__Grid {
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  overscroll-behavior-inline: contain;
+  scrollbar-color: var(--color-scrollbar-thumb) transparent;
+  scrollbar-width: thin;
+}
+
+.tv-sequence-rail .timeline-editor-edit-row {
+  background: transparent;
+}
+
+.tv-sequence-rail .timeline-editor-action {
+  background: transparent;
+  cursor: pointer;
+}
+
+.tv-sequence-rail .timeline-editor-action-movable {
+  cursor: grab;
+  touch-action: none;
+}
+
+.tv-sequence-rail .timeline-editor-action-movable:active {
+  cursor: grabbing;
+}
+/* purgecss end ignore */
+
+.tv-sequence-action {
+  position: relative;
+  height: 100%;
+}
+
+.tv-sequence-rail .tv-sequence-filmstrip {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border-inline-end: var(--line-thin) solid var(--color-surface);
+  background: var(--color-raised);
+  cursor: inherit;
+  -webkit-touch-callout: none;
+}
+
+.tv-sequence-filmstrip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--line-thin) solid transparent;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.tv-sequence-filmstrip[aria-current='true']::after {
+  border-color: var(--color-accent-ink);
+}
+
+.tv-sequence-rail .tv-sequence-trim-handle {
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  width: min(var(--space-5), 32%);
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  color: var(--color-on-media);
+  cursor: ew-resize;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+
+.tv-sequence-trim-handle[data-side='head'] {
+  inset-inline-start: 0;
+}
+
+.tv-sequence-trim-handle[data-side='tail'] {
+  inset-inline-end: 0;
+}
+
+.tv-sequence-rail .tv-sequence-trim-handle::before {
+  content: '';
+  width: var(--space-1);
+  height: var(--space-4);
+  border: var(--line-thin) solid var(--color-media-surface);
+  background: currentColor;
+  pointer-events: none;
+}
+
+@media (max-width: 360px) {
+  .tv-sequence-toolbar[data-action-menu='true'] h2 {
+    display: none;
+  }
+}
+
+.tv-sequence-action:has(.tv-sequence-trim-handle[data-side='head']) .tv-sequence-filmstrip-label {
+  inset-inline-start: min(var(--space-5), 32%);
+  max-width: calc(100% - var(--space-7));
+}
+
+.tv-sequence-filmstrip-label {
+  position: absolute;
+  inset-inline-start: var(--space-1);
+  inset-block-end: var(--space-1);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: calc(100% - 2 * var(--space-1));
+  padding-inline: var(--space-1);
+  color: var(--color-on-media);
+  font-size: var(--font-xs);
+  line-height: var(--font-line);
+  pointer-events: none;
+}
+
+.tv-sequence-filmstrip-label svg {
+  flex: none;
+}
+
+.tv-sequence-rail .timeline-editor-cursor {
+  z-index: 2;
+  top: var(--size-control-sm);
+  width: var(--line-thin);
+  height: calc(100% - var(--size-control-sm) - var(--space-2));
+  border: 0;
+  background: var(--color-accent-ink);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* purgecss ignore */
+.tv-sequence-rail .timeline-editor-cursor-top {
+  display: none;
+}
+
+.tv-sequence-rail .timeline-editor-cursor::before {
+  content: attr(data-time);
+  position: absolute;
+  bottom: calc(100% + var(--space-2));
+  left: 50%;
+  padding-inline: var(--space-1);
+  border-radius: var(--radius-default);
+  background: var(--color-accent-ink);
+  color: var(--color-canvas);
+  font-size: var(--font-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.tv-sequence-rail .timeline-editor-cursor-area {
+  top: calc(var(--space-7) * -1);
+  width: var(--size-touch);
+  height: var(--size-touch);
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.tv-sequence-rail .timeline-editor-cursor-area:focus-visible {
+  outline: var(--line-thin) solid var(--color-accent-ink);
+  outline-offset: calc(var(--line-thin) * -1);
+}
+
+.tv-sequence-insertion,
+.tv-sequence-trim-marker {
+  position: absolute;
+  z-index: 3;
+  bottom: var(--space-2);
+  pointer-events: none;
+}
+
+.tv-sequence-insertion {
+  top: calc(var(--size-control-sm) + var(--space-1));
+  width: var(--line-focus);
+  background: var(--color-text);
+}
+
+.tv-sequence-trim-marker {
+  top: var(--size-control-sm);
+  width: var(--line-thin);
+  background: var(--color-accent-ink);
+}
+
+.tv-sequence-trim-marker > span {
+  position: absolute;
+  bottom: calc(100% + var(--space-2));
+  padding-inline: var(--space-1);
+  border-radius: var(--radius-default);
+  color: var(--color-canvas);
+  background: var(--color-accent-ink);
+  font-size: var(--font-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 700px) {
+  .tv-sequence-toolbar[data-action-menu='true'] {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .tv-sequence-toolbar .ui-icon-button {
+    width: var(--size-touch);
+    height: var(--size-touch);
+  }
+
+  .tv-sequence-toolbar h2 {
+    padding-inline-start: 0;
+    font-size: var(--font-xs);
+  }
+
+  .tv-sequence-toolbar h2 svg {
+    display: none;
+  }
+}

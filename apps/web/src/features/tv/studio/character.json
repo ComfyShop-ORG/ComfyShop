@@ -1,0 +1,2636 @@
+{
+  "idea": {
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "人物构想"
+    },
+    "inputs": {
+      "value": ""
+    }
+  },
+  "detail": {
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "补充要求"
+    },
+    "inputs": {
+      "value": ""
+    }
+  },
+  "look": {
+    "class_type": "CustomCombo",
+    "_meta": {
+      "title": "美术方向"
+    },
+    "inputs": {
+      "choice": "遵循人物描述与参考风格",
+      "index": 0,
+      "option1": "遵循人物描述与参考风格",
+      "option2": "实景电影摄影",
+      "option3": "细腻写实的三维动画电影",
+      "option4": "手绘二维动画原画",
+      "option5": "水墨重彩插画",
+      "option6": "复古胶片摄影"
+    }
+  },
+  "bundle": {
+    "class_type": "CustomCombo",
+    "_meta": {
+      "title": "生成内容"
+    },
+    "inputs": {
+      "choice": "整套角色",
+      "index": 0,
+      "option1": "整套角色",
+      "option2": "只看定妆",
+      "option3": "自由组合",
+      "option4": "补拍表情"
+    }
+  },
+  "quality": {
+    "class_type": "CustomCombo",
+    "_meta": {
+      "title": "画质"
+    },
+    "inputs": {
+      "choice": "精制 · 25 步",
+      "index": 1,
+      "option1": "试造型 · 12 步",
+      "option2": "精制 · 25 步"
+    }
+  },
+  "hd": {
+    "class_type": "CustomCombo",
+    "_meta": {
+      "title": "定妆照高清放大"
+    },
+    "inputs": {
+      "choice": "原尺寸",
+      "index": 0,
+      "option1": "原尺寸",
+      "option2": "2 倍 · SeedVR2 3B",
+      "option3": "2 倍 · SeedVR2 7B"
+    }
+  },
+  "steps": {
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "采样步数"
+    },
+    "inputs": {
+      "expression": "12 if a == 0 else 25",
+      "values.a": ["quality", 1]
+    }
+  },
+  "refsize": {
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "参考细节"
+    },
+    "inputs": {
+      "expression": "832 if a == 0 else 1280",
+      "values.a": ["quality", 1]
+    }
+  },
+  "pick-front": {
+    "class_type": "PrimitiveBoolean",
+    "_meta": {
+      "title": "正面全身"
+    },
+    "inputs": {
+      "value": true
+    }
+  },
+  "run-front": {
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "正面全身"
+    },
+    "inputs": {
+      "expression": "a == 0 or (a == 2 and b)",
+      "values.a": ["bundle", 1],
+      "values.b": ["pick-front", 0]
+    }
+  },
+  "pick-side": {
+    "class_type": "PrimitiveBoolean",
+    "_meta": {
+      "title": "侧面全身"
+    },
+    "inputs": {
+      "value": true
+    }
+  },
+  "run-side": {
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "侧面全身"
+    },
+    "inputs": {
+      "expression": "a == 0 or (a == 2 and b)",
+      "values.a": ["bundle", 1],
+      "values.b": ["pick-side", 0]
+    }
+  },
+  "pick-back": {
+    "class_type": "PrimitiveBoolean",
+    "_meta": {
+      "title": "背面全身"
+    },
+    "inputs": {
+      "value": true
+    }
+  },
+  "run-back": {
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "背面全身"
+    },
+    "inputs": {
+      "expression": "a == 0 or (a == 2 and b)",
+      "values.a": ["bundle", 1],
+      "values.b": ["pick-back", 0]
+    }
+  },
+  "pick-costume": {
+    "class_type": "PrimitiveBoolean",
+    "_meta": {
+      "title": "服装与饰品"
+    },
+    "inputs": {
+      "value": true
+    }
+  },
+  "run-costume": {
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "服装与饰品"
+    },
+    "inputs": {
+      "expression": "a == 0 or (a == 2 and b)",
+      "values.a": ["bundle", 1],
+      "values.b": ["pick-costume", 0]
+    }
+  },
+  "pick-warm": {
+    "class_type": "PrimitiveBoolean",
+    "_meta": {
+      "title": "表情一 · 轻松与喜悦"
+    },
+    "inputs": {
+      "value": true
+    }
+  },
+  "run-warm": {
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "表情一 · 轻松与喜悦"
+    },
+    "inputs": {
+      "expression": "a == 0 or (a == 2 and b)",
+      "values.a": ["bundle", 1],
+      "values.b": ["pick-warm", 0]
+    }
+  },
+  "pick-tense": {
+    "class_type": "PrimitiveBoolean",
+    "_meta": {
+      "title": "表情二 · 压力与冲突"
+    },
+    "inputs": {
+      "value": true
+    }
+  },
+  "run-tense": {
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "表情二 · 压力与冲突"
+    },
+    "inputs": {
+      "expression": "a == 0 or (a == 2 and b)",
+      "values.a": ["bundle", 1],
+      "values.b": ["pick-tense", 0]
+    }
+  },
+  "pick-quiet": {
+    "class_type": "PrimitiveBoolean",
+    "_meta": {
+      "title": "表情三 · 克制与转折"
+    },
+    "inputs": {
+      "value": true
+    }
+  },
+  "run-quiet": {
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "表情三 · 克制与转折"
+    },
+    "inputs": {
+      "expression": "a == 0 or (a == 2 and b)",
+      "values.a": ["bundle", 1],
+      "values.b": ["pick-quiet", 0]
+    }
+  },
+  "blank": {
+    "class_type": "EmptyImage",
+    "_meta": {
+      "title": "跳过未选的输出"
+    },
+    "inputs": {
+      "width": 64,
+      "height": 64,
+      "batch_size": 1,
+      "color": 0
+    }
+  },
+  "skip": {
+    "class_type": "easy blocker",
+    "_meta": {
+      "title": "未选分支不执行"
+    },
+    "inputs": {
+      "continue": false,
+      "in": ["blank", 0]
+    }
+  },
+  "unet": {
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Qwen Image 2.1"
+    },
+    "inputs": {
+      "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "cache": {
+    "class_type": "QwenImage21Cache",
+    "_meta": {
+      "title": "共用角色模型"
+    },
+    "inputs": {
+      "model": ["unet", 0],
+      "device": "auto",
+      "dtype": "default"
+    }
+  },
+  "vision": {
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "人物与参考图理解"
+    },
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    }
+  },
+  "vae": {
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "角色图像编解码"
+    },
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+  },
+  "reference": {
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "参考图 · 任意角度"
+    },
+    "inputs": {
+      "image": "character-reference.png"
+    }
+  },
+  "brief": {
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "角色与补充条件"
+    },
+    "inputs": {
+      "string_a": ["idea", 0],
+      "string_b": ["detail", 0],
+      "delimiter": "\n"
+    }
+  },
+  "art": {
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "美术与造型"
+    },
+    "inputs": {
+      "string_a": ["brief", 0],
+      "string_b": ["look", 0],
+      "delimiter": "\n"
+    }
+  },
+  "director": {
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "定妆指导"
+    },
+    "inputs": {
+      "string_a": "为以下故事设计一个可连续出演的原创角色，输出一张竖构图的电影级单人定妆照。根据人物的时代、职业和经历设计具有辨识度的五官、发型轮廓、配色和一件有故事的服饰细节。若提供了参考图，以第一张图中主角的脸、年龄、发型和气质为准，其他图按要求补充造型，保留要求中的变化。人物是画面唯一主体。视线有明确落点，带一点未说出口的情绪，清楚看见双眼。头顶至大腿中部，脸接近正面，肩膀稍转，双手自然放松，腰身与服装层次清晰。用具有环境色的侧逆光勾勒轮廓，柔和主光照亮皮肤，眼睛有光，材质和细节经得起近看，简洁虚化的故事场景。延续指定的表现媒介。画幅完整，无分格、文字和水印。",
+      "string_b": ["art", 0],
+      "delimiter": "\n"
+    }
+  },
+  "width-portrait": {
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "成片宽度"
+    },
+    "inputs": {
+      "expression": "704 if a == 0 else 1024",
+      "values.a": ["quality", 1]
+    }
+  },
+  "height-portrait": {
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "成片高度"
+    },
+    "inputs": {
+      "expression": "1056 if a == 0 else 1536",
+      "values.a": ["quality", 1]
+    }
+  },
+  "canvas-portrait": {
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "构图 · portrait"
+    },
+    "inputs": {
+      "width": ["width-portrait", 1],
+      "height": ["height-portrait", 1],
+      "batch_size": 1
+    }
+  },
+  "encode-hero": {
+    "class_type": "TextEncodeQwenImage21",
+    "_meta": {
+      "title": "定妆照 · 参考关系",
+      "comfyshop_reference_limits": {
+        "images": 6
+      }
+    },
+    "inputs": {
+      "clip": ["vision", 0],
+      "vae": ["vae", 0],
+      "prompt": ["director", 0],
+      "negative_prompt": "",
+      "resolution": ["refsize", 1],
+      "images.image_1": ["reference", 0]
+    }
+  },
+  "sample-hero": {
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "定妆照 · 采样"
+    },
+    "inputs": {
+      "model": ["cache", 0],
+      "positive": ["encode-hero", 0],
+      "negative": ["encode-hero", 1],
+      "latent_image": ["canvas-portrait", 0],
+      "seed": 42871528,
+      "steps": ["steps", 1],
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1
+    }
+  },
+  "decode-hero": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "定妆照 · 原片"
+    },
+    "inputs": {
+      "samples": ["sample-hero", 0],
+      "vae": ["vae", 0]
+    }
+  },
+  "save-01-portrait": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "01 · 定妆照"
+    },
+    "inputs": {
+      "images": ["decode-hero", 0],
+      "filename_prefix": "ComfyShop/Character/01-portrait"
+    }
+  },
+  "use7": {
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "选用 7B"
+    },
+    "inputs": {
+      "expression": "a == 2",
+      "values.a": ["hd", 1]
+    }
+  },
+  "enableHD": {
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "保留高清副本"
+    },
+    "inputs": {
+      "expression": "a > 0",
+      "values.a": ["hd", 1]
+    }
+  },
+  "hd-7b": {
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "SeedVR2 7b"
+    },
+    "inputs": {
+      "unet_name": "seedvr2_7b_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "hd-3b": {
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "SeedVR2 3b"
+    },
+    "inputs": {
+      "unet_name": "seedvr2_3b_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "hd-model": {
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "高清模型"
+    },
+    "inputs": {
+      "switch": ["use7", 2],
+      "on_true": ["hd-7b", 0],
+      "on_false": ["hd-3b", 0]
+    }
+  },
+  "hd-vae": {
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "SeedVR2 VAE"
+    },
+    "inputs": {
+      "vae_name": "seedvr2_ema_vae_fp16.safetensors"
+    }
+  },
+  "hd-size": {
+    "class_type": "ImageScaleBy",
+    "_meta": {
+      "title": "双倍构图"
+    },
+    "inputs": {
+      "image": ["decode-hero", 0],
+      "upscale_method": "lanczos",
+      "scale_by": 2.0
+    }
+  },
+  "hd-pre": {
+    "class_type": "SeedVR2Preprocess",
+    "_meta": {
+      "title": "高清预处理"
+    },
+    "inputs": {
+      "resized_images": ["hd-size", 0]
+    }
+  },
+  "hd-encode": {
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "高清编码"
+    },
+    "inputs": {
+      "pixels": ["hd-pre", 0],
+      "vae": ["hd-vae", 0]
+    }
+  },
+  "hd-cond": {
+    "class_type": "SeedVR2Conditioning",
+    "_meta": {
+      "title": "保留原图结构"
+    },
+    "inputs": {
+      "model": ["hd-model", 0],
+      "vae_conditioning": ["hd-encode", 0]
+    }
+  },
+  "hd-step": {
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "高清细节"
+    },
+    "inputs": {
+      "model": ["hd-model", 0],
+      "positive": ["hd-cond", 0],
+      "negative": ["hd-cond", 1],
+      "latent_image": ["hd-encode", 0],
+      "seed": 959948902156062,
+      "steps": 1,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1
+    }
+  },
+  "hd-decode": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "高清解码"
+    },
+    "inputs": {
+      "samples": ["hd-step", 0],
+      "vae": ["hd-vae", 0]
+    }
+  },
+  "hd-color": {
+    "class_type": "SeedVR2PostProcessing",
+    "_meta": {
+      "title": "匹配原片色彩"
+    },
+    "inputs": {
+      "images": ["hd-decode", 0],
+      "original_resized_images": ["hd-size", 0],
+      "color_correction_method": "lab"
+    }
+  },
+  "emit-hd": {
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "选择输出 · hd"
+    },
+    "inputs": {
+      "switch": ["enableHD", 2],
+      "on_true": ["hd-color", 0],
+      "on_false": ["skip", 0]
+    }
+  },
+  "save-02-portrait-HD": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "02 · 高清定妆照"
+    },
+    "inputs": {
+      "images": ["emit-hd", 0],
+      "filename_prefix": "ComfyShop/Character/02-portrait-HD"
+    }
+  },
+  "width-full": {
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "成片宽度"
+    },
+    "inputs": {
+      "expression": "576 if a == 0 else 896",
+      "values.a": ["quality", 1]
+    }
+  },
+  "height-full": {
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "成片高度"
+    },
+    "inputs": {
+      "expression": "1024 if a == 0 else 1600",
+      "values.a": ["quality", 1]
+    }
+  },
+  "canvas-full": {
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "构图 · full"
+    },
+    "inputs": {
+      "width": ["width-full", 1],
+      "height": ["height-full", 1],
+      "batch_size": 1
+    }
+  },
+  "width-face": {
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "成片宽度"
+    },
+    "inputs": {
+      "expression": "704 if a == 0 else 1024",
+      "values.a": ["quality", 1]
+    }
+  },
+  "height-face": {
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "成片高度"
+    },
+    "inputs": {
+      "expression": "704 if a == 0 else 1024",
+      "values.a": ["quality", 1]
+    }
+  },
+  "canvas-face": {
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "构图 · face"
+    },
+    "inputs": {
+      "width": ["width-face", 1],
+      "height": ["height-face", 1],
+      "batch_size": 1
+    }
+  },
+  "width-wardrobe": {
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "成片宽度"
+    },
+    "inputs": {
+      "expression": "1024 if a == 0 else 1536",
+      "values.a": ["quality", 1]
+    }
+  },
+  "height-wardrobe": {
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "成片高度"
+    },
+    "inputs": {
+      "expression": "1024 if a == 0 else 1536",
+      "values.a": ["quality", 1]
+    }
+  },
+  "canvas-wardrobe": {
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "构图 · wardrobe"
+    },
+    "inputs": {
+      "width": ["width-wardrobe", 1],
+      "height": ["height-wardrobe", 1],
+      "batch_size": 1
+    }
+  },
+  "fit": {
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "全身比例与服装"
+    },
+    "inputs": {
+      "string_a": "先将人转到正对相机的方向。做一张直立标准全身照，正面、平视、居中、左右对称。以定妆照为唯一的身份依据。保留长相、年龄、头发、衣服的颜色层次、开合方向、配饰和整体美术风格。原图里的视线、姿势、背景全部改变。根据人物设定还原被遮挡的下装、鞋子与身材，参考下列描述时只采纳人物和穿着信息。",
+      "string_b": ["art", 0],
+      "delimiter": "\n"
+    }
+  },
+  "p-front": {
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "正面指导"
+    },
+    "inputs": {
+      "string_a": ["fit", 0],
+      "string_b": "最终画面是同一人在浅灰无缝影棚的正面全身立像。人正对镜头，严格正脸，端正抬头，双眼平视镜头，鼻尖位于两眼正中，左右脸露出同样的面积，肩、腰、膝盖和两只鞋尖也正对相机。双手自然下垂。人物完整，从头顶到两只鞋底，上下留少量空间。镜头高度齐腰，柔光均匀，脚下淡淡接触投影。仅此一人，纯净无字的独立照片。",
+      "delimiter": "\n"
+    }
+  },
+  "encode-front": {
+    "class_type": "TextEncodeQwenImage21",
+    "_meta": {
+      "title": "正面全身 · 参考关系"
+    },
+    "inputs": {
+      "clip": ["vision", 0],
+      "vae": ["vae", 0],
+      "prompt": ["p-front", 0],
+      "negative_prompt": "",
+      "resolution": ["refsize", 1],
+      "images.image_1": ["decode-hero", 0]
+    }
+  },
+  "sample-front": {
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "正面全身 · 采样"
+    },
+    "inputs": {
+      "model": ["cache", 0],
+      "positive": ["encode-front", 0],
+      "negative": ["encode-front", 1],
+      "latent_image": ["canvas-full", 0],
+      "seed": 713841,
+      "steps": ["steps", 1],
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1
+    }
+  },
+  "decode-front": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "正面全身 · 原片"
+    },
+    "inputs": {
+      "samples": ["sample-front", 0],
+      "vae": ["vae", 0]
+    }
+  },
+  "emit-front": {
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "选择输出 · front"
+    },
+    "inputs": {
+      "switch": ["run-front", 2],
+      "on_true": ["decode-front", 0],
+      "on_false": ["skip", 0]
+    }
+  },
+  "save-03-front": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "03 · 正面全身"
+    },
+    "inputs": {
+      "images": ["emit-front", 0],
+      "filename_prefix": "ComfyShop/Character/03-front"
+    }
+  },
+  "p-side": {
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "侧面全身指导"
+    },
+    "inputs": {
+      "string_a": "严格的纯侧身全身立像。摄影机在人物正侧面，身体从头到脚全部面向画面左边。头部是完整的左侧轮廓线，只看见一只眼睛。两肩上下重合，胸腹朝左，双臂放松垂下，两只鞋的鞋尖都朝画面左侧。",
+      "string_b": "把拍摄机位移动到人物的另一面，做一张同一位人物的全身单人照。保持头发长度、衣服层次、身材比例、年龄、画风、背景和双脚在画面里的高度。柔光浅灰无缝棚景，头发到鞋底完整入画。成图仅一人，独立画面无字。",
+      "delimiter": "\n"
+    }
+  },
+  "encode-side": {
+    "class_type": "TextEncodeQwenImage21",
+    "_meta": {
+      "title": "侧面全身 · 参考关系"
+    },
+    "inputs": {
+      "clip": ["vision", 0],
+      "vae": ["vae", 0],
+      "prompt": ["p-side", 0],
+      "negative_prompt": "",
+      "resolution": ["refsize", 1],
+      "images.image_1": ["decode-front", 0]
+    }
+  },
+  "sample-side": {
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "侧面全身 · 采样"
+    },
+    "inputs": {
+      "model": ["cache", 0],
+      "positive": ["encode-side", 0],
+      "negative": ["encode-side", 1],
+      "latent_image": ["canvas-full", 0],
+      "seed": 713845,
+      "steps": ["steps", 1],
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1
+    }
+  },
+  "decode-side": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "侧面全身 · 原片"
+    },
+    "inputs": {
+      "samples": ["sample-side", 0],
+      "vae": ["vae", 0]
+    }
+  },
+  "emit-side": {
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "选择输出 · side"
+    },
+    "inputs": {
+      "switch": ["run-side", 2],
+      "on_true": ["decode-side", 0],
+      "on_false": ["skip", 0]
+    }
+  },
+  "save-04-side": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "04 · 侧面全身"
+    },
+    "inputs": {
+      "images": ["emit-side", 0],
+      "filename_prefix": "ComfyShop/Character/04-side"
+    }
+  },
+  "p-back": {
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "背面全身指导"
+    },
+    "inputs": {
+      "string_a": "正后方拍摄的全身背影。人物背对观众，只看到后脑、后背和脚后跟，脸完全在画面外。双肩同高，后背中心线竖直。只展示符合这套设计的衣服背面、后侧缝线和头发背面。",
+      "string_b": "把拍摄机位移动到人物的另一面，做一张同一位人物的全身单人照。保持头发长度、衣服层次、身材比例、年龄、画风、背景和双脚在画面里的高度。柔光浅灰无缝棚景，头发到鞋底完整入画。成图仅一人，独立画面无字。",
+      "delimiter": "\n"
+    }
+  },
+  "encode-back": {
+    "class_type": "TextEncodeQwenImage21",
+    "_meta": {
+      "title": "背面全身 · 参考关系"
+    },
+    "inputs": {
+      "clip": ["vision", 0],
+      "vae": ["vae", 0],
+      "prompt": ["p-back", 0],
+      "negative_prompt": "",
+      "resolution": ["refsize", 1],
+      "images.image_1": ["decode-front", 0]
+    }
+  },
+  "sample-back": {
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "背面全身 · 采样"
+    },
+    "inputs": {
+      "model": ["cache", 0],
+      "positive": ["encode-back", 0],
+      "negative": ["encode-back", 1],
+      "latent_image": ["canvas-full", 0],
+      "seed": 713846,
+      "steps": ["steps", 1],
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1
+    }
+  },
+  "decode-back": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "背面全身 · 原片"
+    },
+    "inputs": {
+      "samples": ["sample-back", 0],
+      "vae": ["vae", 0]
+    }
+  },
+  "emit-back": {
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "选择输出 · back"
+    },
+    "inputs": {
+      "switch": ["run-back", 2],
+      "on_true": ["decode-back", 0],
+      "on_false": ["skip", 0]
+    }
+  },
+  "save-05-back": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "05 · 背面全身"
+    },
+    "inputs": {
+      "images": ["emit-back", 0],
+      "filename_prefix": "ComfyShop/Character/05-back"
+    }
+  },
+  "allviews": {
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "三面合览"
+    },
+    "inputs": {
+      "expression": "a and b and c",
+      "values.a": ["run-front", 2],
+      "values.b": ["run-side", 2],
+      "values.c": ["run-back", 2]
+    }
+  },
+  "join-two": {
+    "class_type": "ImageStitch",
+    "_meta": {
+      "title": "排版 · two"
+    },
+    "inputs": {
+      "image1": ["decode-front", 0],
+      "image2": ["decode-side", 0],
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 8,
+      "spacing_color": "white"
+    }
+  },
+  "join-three": {
+    "class_type": "ImageStitch",
+    "_meta": {
+      "title": "排版 · three"
+    },
+    "inputs": {
+      "image1": ["join-two", 0],
+      "image2": ["decode-back", 0],
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 8,
+      "spacing_color": "white"
+    }
+  },
+  "emit-three": {
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "选择输出 · three"
+    },
+    "inputs": {
+      "switch": ["allviews", 2],
+      "on_true": ["join-three", 0],
+      "on_false": ["skip", 0]
+    }
+  },
+  "save-06-turnaround": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "06 · 三视图合览"
+    },
+    "inputs": {
+      "images": ["emit-three", 0],
+      "filename_prefix": "ComfyShop/Character/06-turnaround"
+    }
+  },
+  "p-costume": {
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "服装拆解指导"
+    },
+    "inputs": {
+      "string_a": "把这位人物穿着的整套服饰变成一张高端戏服档案的立体静物产品照。移除人物和头发，衣服像穿在一位隐形模特身上，保持原来的身体体积和自然垂坠。画面正中直立悬空展示一套完整穿搭，领口、袖口与鞋口内部为空，可以看见内衬。每件衣服沿用参考中的颜色、长度、叠穿关系、边线和面料。一双鞋整齐摆放在衣服正下方。",
+      "string_b": "只出现这一套穿好的衣服和这一双鞋，所有衣物集中在同一中轴，不摆放备用物品。柔和灰白背景，柔光棚拍，轮廓清晰，衣料纤维和接缝细节精确。无人体、无皮肤、无假人头部、无手脚、无文字。",
+      "delimiter": "\n"
+    }
+  },
+  "encode-costume": {
+    "class_type": "TextEncodeQwenImage21",
+    "_meta": {
+      "title": "服装拆解 · 参考关系"
+    },
+    "inputs": {
+      "clip": ["vision", 0],
+      "vae": ["vae", 0],
+      "prompt": ["p-costume", 0],
+      "negative_prompt": "",
+      "resolution": ["refsize", 1],
+      "images.image_1": ["decode-front", 0]
+    }
+  },
+  "sample-costume": {
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "服装拆解 · 采样"
+    },
+    "inputs": {
+      "model": ["cache", 0],
+      "positive": ["encode-costume", 0],
+      "negative": ["encode-costume", 1],
+      "latent_image": ["canvas-wardrobe", 0],
+      "seed": 793102,
+      "steps": ["steps", 1],
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1
+    }
+  },
+  "decode-costume": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "服装拆解 · 原片"
+    },
+    "inputs": {
+      "samples": ["sample-costume", 0],
+      "vae": ["vae", 0]
+    }
+  },
+  "emit-costume": {
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "选择输出 · costume"
+    },
+    "inputs": {
+      "switch": ["run-costume", 2],
+      "on_true": ["decode-costume", 0],
+      "on_false": ["skip", 0]
+    }
+  },
+  "save-07-costume": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "07 · 全套服饰"
+    },
+    "inputs": {
+      "images": ["emit-costume", 0],
+      "filename_prefix": "ComfyShop/Character/07-costume"
+    }
+  },
+  "act-face-01": {
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "会心"
+    },
+    "inputs": {
+      "value": "听懂对方话里的双关，略歪头，眼睛带笑瞥向画面右侧，紧闭的嘴唇只有一侧翘起来。"
+    }
+  },
+  "p-face-01": {
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "会心指导"
+    },
+    "inputs": {
+      "string_a": ["act-face-01", 0],
+      "string_b": ["performance", 0],
+      "delimiter": "\n"
+    }
+  },
+  "encode-face-01": {
+    "class_type": "TextEncodeQwenImage21",
+    "_meta": {
+      "title": "表演 · 会心 · 参考关系"
+    },
+    "inputs": {
+      "clip": ["vision", 0],
+      "vae": ["vae", 0],
+      "prompt": ["p-face-01", 0],
+      "negative_prompt": "",
+      "resolution": ["refsize", 1],
+      "images.image_1": ["decode-neutral", 0]
+    }
+  },
+  "sample-face-01": {
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "表演 · 会心 · 采样"
+    },
+    "inputs": {
+      "model": ["cache", 0],
+      "positive": ["encode-face-01", 0],
+      "negative": ["encode-face-01", 1],
+      "latent_image": ["sample-neutral", 0],
+      "seed": 330126,
+      "steps": ["steps", 1],
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": ["change", 0]
+    }
+  },
+  "decode-face-01": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "表演 · 会心 · 原片"
+    },
+    "inputs": {
+      "samples": ["sample-face-01", 0],
+      "vae": ["vae", 0]
+    }
+  },
+  "emit-face-01": {
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "选择输出 · face-01"
+    },
+    "inputs": {
+      "switch": ["run-warm", 2],
+      "on_true": ["decode-face-01", 0],
+      "on_false": ["skip", 0]
+    }
+  },
+  "save-08-face-01": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "08 · 会心"
+    },
+    "inputs": {
+      "images": ["emit-face-01", 0],
+      "filename_prefix": "ComfyShop/Character/08-face-01"
+    }
+  },
+  "thumb-face-01": {
+    "class_type": "ImageScaleToMaxDimension",
+    "_meta": {
+      "title": "缩览 · thumb-face-01"
+    },
+    "inputs": {
+      "image": ["decode-face-01", 0],
+      "upscale_method": "area",
+      "largest_size": 640
+    }
+  },
+  "act-face-02": {
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "开怀"
+    },
+    "inputs": {
+      "value": "突然被逗得笑出声，脸颊向上推起下眼睑，眼尾轻皱，张嘴笑起来，露出上排牙齿，头略仰。"
+    }
+  },
+  "p-face-02": {
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "开怀指导"
+    },
+    "inputs": {
+      "string_a": ["act-face-02", 0],
+      "string_b": ["performance", 0],
+      "delimiter": "\n"
+    }
+  },
+  "encode-face-02": {
+    "class_type": "TextEncodeQwenImage21",
+    "_meta": {
+      "title": "表演 · 开怀 · 参考关系"
+    },
+    "inputs": {
+      "clip": ["vision", 0],
+      "vae": ["vae", 0],
+      "prompt": ["p-face-02", 0],
+      "negative_prompt": "",
+      "resolution": ["refsize", 1],
+      "images.image_1": ["decode-neutral", 0]
+    }
+  },
+  "sample-face-02": {
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "表演 · 开怀 · 采样"
+    },
+    "inputs": {
+      "model": ["cache", 0],
+      "positive": ["encode-face-02", 0],
+      "negative": ["encode-face-02", 1],
+      "latent_image": ["sample-neutral", 0],
+      "seed": 330126,
+      "steps": ["steps", 1],
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": ["change", 0]
+    }
+  },
+  "decode-face-02": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "表演 · 开怀 · 原片"
+    },
+    "inputs": {
+      "samples": ["sample-face-02", 0],
+      "vae": ["vae", 0]
+    }
+  },
+  "emit-face-02": {
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "选择输出 · face-02"
+    },
+    "inputs": {
+      "switch": ["run-warm", 2],
+      "on_true": ["decode-face-02", 0],
+      "on_false": ["skip", 0]
+    }
+  },
+  "save-09-face-02": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "09 · 开怀"
+    },
+    "inputs": {
+      "images": ["emit-face-02", 0],
+      "filename_prefix": "ComfyShop/Character/09-face-02"
+    }
+  },
+  "thumb-face-02": {
+    "class_type": "ImageScaleToMaxDimension",
+    "_meta": {
+      "title": "缩览 · thumb-face-02"
+    },
+    "inputs": {
+      "image": ["decode-face-02", 0],
+      "upscale_method": "area",
+      "largest_size": 640
+    }
+  },
+  "act-face-03": {
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "惊喜"
+    },
+    "inputs": {
+      "value": "在人群里认出久别的朋友，眉梢抬起，视线一下落到画面左侧，嘴唇带着笑意微微张开，惊喜正浮上脸庞。"
+    }
+  },
+  "p-face-03": {
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "惊喜指导"
+    },
+    "inputs": {
+      "string_a": ["act-face-03", 0],
+      "string_b": ["performance", 0],
+      "delimiter": "\n"
+    }
+  },
+  "encode-face-03": {
+    "class_type": "TextEncodeQwenImage21",
+    "_meta": {
+      "title": "表演 · 惊喜 · 参考关系"
+    },
+    "inputs": {
+      "clip": ["vision", 0],
+      "vae": ["vae", 0],
+      "prompt": ["p-face-03", 0],
+      "negative_prompt": "",
+      "resolution": ["refsize", 1],
+      "images.image_1": ["decode-neutral", 0]
+    }
+  },
+  "sample-face-03": {
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "表演 · 惊喜 · 采样"
+    },
+    "inputs": {
+      "model": ["cache", 0],
+      "positive": ["encode-face-03", 0],
+      "negative": ["encode-face-03", 1],
+      "latent_image": ["sample-neutral", 0],
+      "seed": 330126,
+      "steps": ["steps", 1],
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": ["change", 0]
+    }
+  },
+  "decode-face-03": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "表演 · 惊喜 · 原片"
+    },
+    "inputs": {
+      "samples": ["sample-face-03", 0],
+      "vae": ["vae", 0]
+    }
+  },
+  "emit-face-03": {
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "选择输出 · face-03"
+    },
+    "inputs": {
+      "switch": ["run-warm", 2],
+      "on_true": ["decode-face-03", 0],
+      "on_false": ["skip", 0]
+    }
+  },
+  "save-10-face-03": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "10 · 惊喜"
+    },
+    "inputs": {
+      "images": ["emit-face-03", 0],
+      "filename_prefix": "ComfyShop/Character/10-face-03"
+    }
+  },
+  "thumb-face-03": {
+    "class_type": "ImageScaleToMaxDimension",
+    "_meta": {
+      "title": "缩览 · thumb-face-03"
+    },
+    "inputs": {
+      "image": ["decode-face-03", 0],
+      "upscale_method": "area",
+      "largest_size": 640
+    }
+  },
+  "act-face-04": {
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "释然"
+    },
+    "inputs": {
+      "value": "终于听到平安的消息，闭着眼缓缓呼气，肩颈放松，嘴角浮起一丝如释重负的笑意。"
+    }
+  },
+  "p-face-04": {
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "释然指导"
+    },
+    "inputs": {
+      "string_a": ["act-face-04", 0],
+      "string_b": ["performance", 0],
+      "delimiter": "\n"
+    }
+  },
+  "encode-face-04": {
+    "class_type": "TextEncodeQwenImage21",
+    "_meta": {
+      "title": "表演 · 释然 · 参考关系"
+    },
+    "inputs": {
+      "clip": ["vision", 0],
+      "vae": ["vae", 0],
+      "prompt": ["p-face-04", 0],
+      "negative_prompt": "",
+      "resolution": ["refsize", 1],
+      "images.image_1": ["decode-neutral", 0]
+    }
+  },
+  "sample-face-04": {
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "表演 · 释然 · 采样"
+    },
+    "inputs": {
+      "model": ["cache", 0],
+      "positive": ["encode-face-04", 0],
+      "negative": ["encode-face-04", 1],
+      "latent_image": ["sample-neutral", 0],
+      "seed": 330126,
+      "steps": ["steps", 1],
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": ["change", 0]
+    }
+  },
+  "decode-face-04": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "表演 · 释然 · 原片"
+    },
+    "inputs": {
+      "samples": ["sample-face-04", 0],
+      "vae": ["vae", 0]
+    }
+  },
+  "emit-face-04": {
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "选择输出 · face-04"
+    },
+    "inputs": {
+      "switch": ["run-warm", 2],
+      "on_true": ["decode-face-04", 0],
+      "on_false": ["skip", 0]
+    }
+  },
+  "save-11-face-04": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "11 · 释然"
+    },
+    "inputs": {
+      "images": ["emit-face-04", 0],
+      "filename_prefix": "ComfyShop/Character/11-face-04"
+    }
+  },
+  "thumb-face-04": {
+    "class_type": "ImageScaleToMaxDimension",
+    "_meta": {
+      "title": "缩览 · thumb-face-04"
+    },
+    "inputs": {
+      "image": ["decode-face-04", 0],
+      "upscale_method": "area",
+      "largest_size": 640
+    }
+  },
+  "join-warm-a": {
+    "class_type": "ImageStitch",
+    "_meta": {
+      "title": "排版 · warm-a"
+    },
+    "inputs": {
+      "image1": ["thumb-face-01", 0],
+      "image2": ["thumb-face-02", 0],
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 8,
+      "spacing_color": "white"
+    }
+  },
+  "join-warm-b": {
+    "class_type": "ImageStitch",
+    "_meta": {
+      "title": "排版 · warm-b"
+    },
+    "inputs": {
+      "image1": ["thumb-face-03", 0],
+      "image2": ["thumb-face-04", 0],
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 8,
+      "spacing_color": "white"
+    }
+  },
+  "join-warm": {
+    "class_type": "ImageStitch",
+    "_meta": {
+      "title": "排版 · warm"
+    },
+    "inputs": {
+      "image1": ["join-warm-a", 0],
+      "image2": ["join-warm-b", 0],
+      "direction": "down",
+      "match_image_size": true,
+      "spacing_width": 8,
+      "spacing_color": "white"
+    }
+  },
+  "emit-warm": {
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "选择输出 · warm"
+    },
+    "inputs": {
+      "switch": ["run-warm", 2],
+      "on_true": ["join-warm", 0],
+      "on_false": ["skip", 0]
+    }
+  },
+  "save-20-warm": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "20 · 表演合览 1"
+    },
+    "inputs": {
+      "images": ["emit-warm", 0],
+      "filename_prefix": "ComfyShop/Character/20-warm"
+    }
+  },
+  "act-face-05": {
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "审视"
+    },
+    "inputs": {
+      "value": "察觉对方隐瞒了什么，下巴略偏，一边眉毛抬高，另一边眉眼微眯，斜眼审视画面右侧的人，唇线平直。"
+    }
+  },
+  "p-face-05": {
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "审视指导"
+    },
+    "inputs": {
+      "string_a": ["act-face-05", 0],
+      "string_b": ["performance", 0],
+      "delimiter": "\n"
+    }
+  },
+  "encode-face-05": {
+    "class_type": "TextEncodeQwenImage21",
+    "_meta": {
+      "title": "表演 · 审视 · 参考关系"
+    },
+    "inputs": {
+      "clip": ["vision", 0],
+      "vae": ["vae", 0],
+      "prompt": ["p-face-05", 0],
+      "negative_prompt": "",
+      "resolution": ["refsize", 1],
+      "images.image_1": ["decode-neutral", 0]
+    }
+  },
+  "sample-face-05": {
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "表演 · 审视 · 采样"
+    },
+    "inputs": {
+      "model": ["cache", 0],
+      "positive": ["encode-face-05", 0],
+      "negative": ["encode-face-05", 1],
+      "latent_image": ["sample-neutral", 0],
+      "seed": 330126,
+      "steps": ["steps", 1],
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": ["change", 0]
+    }
+  },
+  "decode-face-05": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "表演 · 审视 · 原片"
+    },
+    "inputs": {
+      "samples": ["sample-face-05", 0],
+      "vae": ["vae", 0]
+    }
+  },
+  "emit-face-05": {
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "选择输出 · face-05"
+    },
+    "inputs": {
+      "switch": ["run-tense", 2],
+      "on_true": ["decode-face-05", 0],
+      "on_false": ["skip", 0]
+    }
+  },
+  "save-12-face-05": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "12 · 审视"
+    },
+    "inputs": {
+      "images": ["emit-face-05", 0],
+      "filename_prefix": "ComfyShop/Character/12-face-05"
+    }
+  },
+  "thumb-face-05": {
+    "class_type": "ImageScaleToMaxDimension",
+    "_meta": {
+      "title": "缩览 · thumb-face-05"
+    },
+    "inputs": {
+      "image": ["decode-face-05", 0],
+      "upscale_method": "area",
+      "largest_size": 640
+    }
+  },
+  "act-face-06": {
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "压怒"
+    },
+    "inputs": {
+      "value": "强压怒气听完指责。双眉紧锁，平视对手，下眼睑绷紧，下颌咬紧，嘴唇抿成一线，鼻翼轻张。"
+    }
+  },
+  "p-face-06": {
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "压怒指导"
+    },
+    "inputs": {
+      "string_a": ["act-face-06", 0],
+      "string_b": ["performance", 0],
+      "delimiter": "\n"
+    }
+  },
+  "encode-face-06": {
+    "class_type": "TextEncodeQwenImage21",
+    "_meta": {
+      "title": "表演 · 压怒 · 参考关系"
+    },
+    "inputs": {
+      "clip": ["vision", 0],
+      "vae": ["vae", 0],
+      "prompt": ["p-face-06", 0],
+      "negative_prompt": "",
+      "resolution": ["refsize", 1],
+      "images.image_1": ["decode-neutral", 0]
+    }
+  },
+  "sample-face-06": {
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "表演 · 压怒 · 采样"
+    },
+    "inputs": {
+      "model": ["cache", 0],
+      "positive": ["encode-face-06", 0],
+      "negative": ["encode-face-06", 1],
+      "latent_image": ["sample-neutral", 0],
+      "seed": 330126,
+      "steps": ["steps", 1],
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": ["change", 0]
+    }
+  },
+  "decode-face-06": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "表演 · 压怒 · 原片"
+    },
+    "inputs": {
+      "samples": ["sample-face-06", 0],
+      "vae": ["vae", 0]
+    }
+  },
+  "emit-face-06": {
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "选择输出 · face-06"
+    },
+    "inputs": {
+      "switch": ["run-tense", 2],
+      "on_true": ["decode-face-06", 0],
+      "on_false": ["skip", 0]
+    }
+  },
+  "save-13-face-06": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "13 · 压怒"
+    },
+    "inputs": {
+      "images": ["emit-face-06", 0],
+      "filename_prefix": "ComfyShop/Character/13-face-06"
+    }
+  },
+  "thumb-face-06": {
+    "class_type": "ImageScaleToMaxDimension",
+    "_meta": {
+      "title": "缩览 · thumb-face-06"
+    },
+    "inputs": {
+      "image": ["decode-face-06", 0],
+      "upscale_method": "area",
+      "largest_size": 640
+    }
+  },
+  "act-face-07": {
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "惊惧"
+    },
+    "inputs": {
+      "value": "听见身后的异响，瞳孔转向右上方，眼睛猛地睁大，双眉内侧上提，嘴唇在吸气时微微张开，下巴往回收。"
+    }
+  },
+  "p-face-07": {
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "惊惧指导"
+    },
+    "inputs": {
+      "string_a": ["act-face-07", 0],
+      "string_b": ["performance", 0],
+      "delimiter": "\n"
+    }
+  },
+  "encode-face-07": {
+    "class_type": "TextEncodeQwenImage21",
+    "_meta": {
+      "title": "表演 · 惊惧 · 参考关系"
+    },
+    "inputs": {
+      "clip": ["vision", 0],
+      "vae": ["vae", 0],
+      "prompt": ["p-face-07", 0],
+      "negative_prompt": "",
+      "resolution": ["refsize", 1],
+      "images.image_1": ["decode-neutral", 0]
+    }
+  },
+  "sample-face-07": {
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "表演 · 惊惧 · 采样"
+    },
+    "inputs": {
+      "model": ["cache", 0],
+      "positive": ["encode-face-07", 0],
+      "negative": ["encode-face-07", 1],
+      "latent_image": ["sample-neutral", 0],
+      "seed": 330126,
+      "steps": ["steps", 1],
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": ["change", 0]
+    }
+  },
+  "decode-face-07": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "表演 · 惊惧 · 原片"
+    },
+    "inputs": {
+      "samples": ["sample-face-07", 0],
+      "vae": ["vae", 0]
+    }
+  },
+  "emit-face-07": {
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "选择输出 · face-07"
+    },
+    "inputs": {
+      "switch": ["run-tense", 2],
+      "on_true": ["decode-face-07", 0],
+      "on_false": ["skip", 0]
+    }
+  },
+  "save-14-face-07": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "14 · 惊惧"
+    },
+    "inputs": {
+      "images": ["emit-face-07", 0],
+      "filename_prefix": "ComfyShop/Character/14-face-07"
+    }
+  },
+  "thumb-face-07": {
+    "class_type": "ImageScaleToMaxDimension",
+    "_meta": {
+      "title": "缩览 · thumb-face-07"
+    },
+    "inputs": {
+      "image": ["decode-face-07", 0],
+      "upscale_method": "area",
+      "largest_size": 640
+    }
+  },
+  "act-face-08": {
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "争辩"
+    },
+    "inputs": {
+      "value": "急于替人辩解，眉头紧蹙，头微微前倾，目光迎向画面左侧，张嘴正发出一个有力的短音。"
+    }
+  },
+  "p-face-08": {
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "争辩指导"
+    },
+    "inputs": {
+      "string_a": ["act-face-08", 0],
+      "string_b": ["performance", 0],
+      "delimiter": "\n"
+    }
+  },
+  "encode-face-08": {
+    "class_type": "TextEncodeQwenImage21",
+    "_meta": {
+      "title": "表演 · 争辩 · 参考关系"
+    },
+    "inputs": {
+      "clip": ["vision", 0],
+      "vae": ["vae", 0],
+      "prompt": ["p-face-08", 0],
+      "negative_prompt": "",
+      "resolution": ["refsize", 1],
+      "images.image_1": ["decode-neutral", 0]
+    }
+  },
+  "sample-face-08": {
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "表演 · 争辩 · 采样"
+    },
+    "inputs": {
+      "model": ["cache", 0],
+      "positive": ["encode-face-08", 0],
+      "negative": ["encode-face-08", 1],
+      "latent_image": ["sample-neutral", 0],
+      "seed": 330126,
+      "steps": ["steps", 1],
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": ["change", 0]
+    }
+  },
+  "decode-face-08": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "表演 · 争辩 · 原片"
+    },
+    "inputs": {
+      "samples": ["sample-face-08", 0],
+      "vae": ["vae", 0]
+    }
+  },
+  "emit-face-08": {
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "选择输出 · face-08"
+    },
+    "inputs": {
+      "switch": ["run-tense", 2],
+      "on_true": ["decode-face-08", 0],
+      "on_false": ["skip", 0]
+    }
+  },
+  "save-15-face-08": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "15 · 争辩"
+    },
+    "inputs": {
+      "images": ["emit-face-08", 0],
+      "filename_prefix": "ComfyShop/Character/15-face-08"
+    }
+  },
+  "thumb-face-08": {
+    "class_type": "ImageScaleToMaxDimension",
+    "_meta": {
+      "title": "缩览 · thumb-face-08"
+    },
+    "inputs": {
+      "image": ["decode-face-08", 0],
+      "upscale_method": "area",
+      "largest_size": 640
+    }
+  },
+  "join-tense-a": {
+    "class_type": "ImageStitch",
+    "_meta": {
+      "title": "排版 · tense-a"
+    },
+    "inputs": {
+      "image1": ["thumb-face-05", 0],
+      "image2": ["thumb-face-06", 0],
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 8,
+      "spacing_color": "white"
+    }
+  },
+  "join-tense-b": {
+    "class_type": "ImageStitch",
+    "_meta": {
+      "title": "排版 · tense-b"
+    },
+    "inputs": {
+      "image1": ["thumb-face-07", 0],
+      "image2": ["thumb-face-08", 0],
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 8,
+      "spacing_color": "white"
+    }
+  },
+  "join-tense": {
+    "class_type": "ImageStitch",
+    "_meta": {
+      "title": "排版 · tense"
+    },
+    "inputs": {
+      "image1": ["join-tense-a", 0],
+      "image2": ["join-tense-b", 0],
+      "direction": "down",
+      "match_image_size": true,
+      "spacing_width": 8,
+      "spacing_color": "white"
+    }
+  },
+  "emit-tense": {
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "选择输出 · tense"
+    },
+    "inputs": {
+      "switch": ["run-tense", 2],
+      "on_true": ["join-tense", 0],
+      "on_false": ["skip", 0]
+    }
+  },
+  "save-21-tense": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "21 · 表演合览 2"
+    },
+    "inputs": {
+      "images": ["emit-tense", 0],
+      "filename_prefix": "ComfyShop/Character/21-tense"
+    }
+  },
+  "act-face-09": {
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "失落"
+    },
+    "inputs": {
+      "value": "没等到那个人。低下头垂眼望着地面，眉梢低落，唇角明显向下，像泄了一口气。"
+    }
+  },
+  "p-face-09": {
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "失落指导"
+    },
+    "inputs": {
+      "string_a": ["act-face-09", 0],
+      "string_b": ["performance", 0],
+      "delimiter": "\n"
+    }
+  },
+  "encode-face-09": {
+    "class_type": "TextEncodeQwenImage21",
+    "_meta": {
+      "title": "表演 · 失落 · 参考关系"
+    },
+    "inputs": {
+      "clip": ["vision", 0],
+      "vae": ["vae", 0],
+      "prompt": ["p-face-09", 0],
+      "negative_prompt": "",
+      "resolution": ["refsize", 1],
+      "images.image_1": ["decode-neutral", 0]
+    }
+  },
+  "sample-face-09": {
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "表演 · 失落 · 采样"
+    },
+    "inputs": {
+      "model": ["cache", 0],
+      "positive": ["encode-face-09", 0],
+      "negative": ["encode-face-09", 1],
+      "latent_image": ["sample-neutral", 0],
+      "seed": 330126,
+      "steps": ["steps", 1],
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": ["change", 0]
+    }
+  },
+  "decode-face-09": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "表演 · 失落 · 原片"
+    },
+    "inputs": {
+      "samples": ["sample-face-09", 0],
+      "vae": ["vae", 0]
+    }
+  },
+  "emit-face-09": {
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "选择输出 · face-09"
+    },
+    "inputs": {
+      "switch": ["run-quiet", 2],
+      "on_true": ["decode-face-09", 0],
+      "on_false": ["skip", 0]
+    }
+  },
+  "save-16-face-09": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "16 · 失落"
+    },
+    "inputs": {
+      "images": ["emit-face-09", 0],
+      "filename_prefix": "ComfyShop/Character/16-face-09"
+    }
+  },
+  "thumb-face-09": {
+    "class_type": "ImageScaleToMaxDimension",
+    "_meta": {
+      "title": "缩览 · thumb-face-09"
+    },
+    "inputs": {
+      "image": ["decode-face-09", 0],
+      "upscale_method": "area",
+      "largest_size": 640
+    }
+  },
+  "act-face-10": {
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "强忍"
+    },
+    "inputs": {
+      "value": "努力忍住眼泪，眼眶泛红，下眼睑盛着一线泪光，眉头向上牵起，紧抿的嘴角还在试着挤出微笑。"
+    }
+  },
+  "p-face-10": {
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "强忍指导"
+    },
+    "inputs": {
+      "string_a": ["act-face-10", 0],
+      "string_b": ["performance", 0],
+      "delimiter": "\n"
+    }
+  },
+  "encode-face-10": {
+    "class_type": "TextEncodeQwenImage21",
+    "_meta": {
+      "title": "表演 · 强忍 · 参考关系"
+    },
+    "inputs": {
+      "clip": ["vision", 0],
+      "vae": ["vae", 0],
+      "prompt": ["p-face-10", 0],
+      "negative_prompt": "",
+      "resolution": ["refsize", 1],
+      "images.image_1": ["decode-neutral", 0]
+    }
+  },
+  "sample-face-10": {
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "表演 · 强忍 · 采样"
+    },
+    "inputs": {
+      "model": ["cache", 0],
+      "positive": ["encode-face-10", 0],
+      "negative": ["encode-face-10", 1],
+      "latent_image": ["sample-neutral", 0],
+      "seed": 330126,
+      "steps": ["steps", 1],
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": ["change", 0]
+    }
+  },
+  "decode-face-10": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "表演 · 强忍 · 原片"
+    },
+    "inputs": {
+      "samples": ["sample-face-10", 0],
+      "vae": ["vae", 0]
+    }
+  },
+  "emit-face-10": {
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "选择输出 · face-10"
+    },
+    "inputs": {
+      "switch": ["run-quiet", 2],
+      "on_true": ["decode-face-10", 0],
+      "on_false": ["skip", 0]
+    }
+  },
+  "save-17-face-10": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "17 · 强忍"
+    },
+    "inputs": {
+      "images": ["emit-face-10", 0],
+      "filename_prefix": "ComfyShop/Character/17-face-10"
+    }
+  },
+  "thumb-face-10": {
+    "class_type": "ImageScaleToMaxDimension",
+    "_meta": {
+      "title": "缩览 · thumb-face-10"
+    },
+    "inputs": {
+      "image": ["decode-face-10", 0],
+      "upscale_method": "area",
+      "largest_size": 640
+    }
+  },
+  "act-face-11": {
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "权衡"
+    },
+    "inputs": {
+      "value": "难以取舍，脸转向画面左侧约三十度，低头看向左下方，眉心轻蹙，咬住一侧下唇。"
+    }
+  },
+  "p-face-11": {
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "权衡指导"
+    },
+    "inputs": {
+      "string_a": ["act-face-11", 0],
+      "string_b": ["performance", 0],
+      "delimiter": "\n"
+    }
+  },
+  "encode-face-11": {
+    "class_type": "TextEncodeQwenImage21",
+    "_meta": {
+      "title": "表演 · 权衡 · 参考关系"
+    },
+    "inputs": {
+      "clip": ["vision", 0],
+      "vae": ["vae", 0],
+      "prompt": ["p-face-11", 0],
+      "negative_prompt": "",
+      "resolution": ["refsize", 1],
+      "images.image_1": ["decode-neutral", 0]
+    }
+  },
+  "sample-face-11": {
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "表演 · 权衡 · 采样"
+    },
+    "inputs": {
+      "model": ["cache", 0],
+      "positive": ["encode-face-11", 0],
+      "negative": ["encode-face-11", 1],
+      "latent_image": ["sample-neutral", 0],
+      "seed": 330126,
+      "steps": ["steps", 1],
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": ["change", 0]
+    }
+  },
+  "decode-face-11": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "表演 · 权衡 · 原片"
+    },
+    "inputs": {
+      "samples": ["sample-face-11", 0],
+      "vae": ["vae", 0]
+    }
+  },
+  "emit-face-11": {
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "选择输出 · face-11"
+    },
+    "inputs": {
+      "switch": ["run-quiet", 2],
+      "on_true": ["decode-face-11", 0],
+      "on_false": ["skip", 0]
+    }
+  },
+  "save-18-face-11": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "18 · 权衡"
+    },
+    "inputs": {
+      "images": ["emit-face-11", 0],
+      "filename_prefix": "ComfyShop/Character/18-face-11"
+    }
+  },
+  "thumb-face-11": {
+    "class_type": "ImageScaleToMaxDimension",
+    "_meta": {
+      "title": "缩览 · thumb-face-11"
+    },
+    "inputs": {
+      "image": ["decode-face-11", 0],
+      "upscale_method": "area",
+      "largest_size": 640
+    }
+  },
+  "act-face-12": {
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "决意"
+    },
+    "inputs": {
+      "value": "有了决断，挺直脖子，微抬下巴，目光从眉下坚定地盯住镜头，唇线收紧，神情沉着有力。"
+    }
+  },
+  "p-face-12": {
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "决意指导"
+    },
+    "inputs": {
+      "string_a": ["act-face-12", 0],
+      "string_b": ["performance", 0],
+      "delimiter": "\n"
+    }
+  },
+  "encode-face-12": {
+    "class_type": "TextEncodeQwenImage21",
+    "_meta": {
+      "title": "表演 · 决意 · 参考关系"
+    },
+    "inputs": {
+      "clip": ["vision", 0],
+      "vae": ["vae", 0],
+      "prompt": ["p-face-12", 0],
+      "negative_prompt": "",
+      "resolution": ["refsize", 1],
+      "images.image_1": ["decode-neutral", 0]
+    }
+  },
+  "sample-face-12": {
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "表演 · 决意 · 采样"
+    },
+    "inputs": {
+      "model": ["cache", 0],
+      "positive": ["encode-face-12", 0],
+      "negative": ["encode-face-12", 1],
+      "latent_image": ["sample-neutral", 0],
+      "seed": 330126,
+      "steps": ["steps", 1],
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": ["change", 0]
+    }
+  },
+  "decode-face-12": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "表演 · 决意 · 原片"
+    },
+    "inputs": {
+      "samples": ["sample-face-12", 0],
+      "vae": ["vae", 0]
+    }
+  },
+  "emit-face-12": {
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "选择输出 · face-12"
+    },
+    "inputs": {
+      "switch": ["run-quiet", 2],
+      "on_true": ["decode-face-12", 0],
+      "on_false": ["skip", 0]
+    }
+  },
+  "save-19-face-12": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "19 · 决意"
+    },
+    "inputs": {
+      "images": ["emit-face-12", 0],
+      "filename_prefix": "ComfyShop/Character/19-face-12"
+    }
+  },
+  "thumb-face-12": {
+    "class_type": "ImageScaleToMaxDimension",
+    "_meta": {
+      "title": "缩览 · thumb-face-12"
+    },
+    "inputs": {
+      "image": ["decode-face-12", 0],
+      "upscale_method": "area",
+      "largest_size": 640
+    }
+  },
+  "join-quiet-a": {
+    "class_type": "ImageStitch",
+    "_meta": {
+      "title": "排版 · quiet-a"
+    },
+    "inputs": {
+      "image1": ["thumb-face-09", 0],
+      "image2": ["thumb-face-10", 0],
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 8,
+      "spacing_color": "white"
+    }
+  },
+  "join-quiet-b": {
+    "class_type": "ImageStitch",
+    "_meta": {
+      "title": "排版 · quiet-b"
+    },
+    "inputs": {
+      "image1": ["thumb-face-11", 0],
+      "image2": ["thumb-face-12", 0],
+      "direction": "right",
+      "match_image_size": true,
+      "spacing_width": 8,
+      "spacing_color": "white"
+    }
+  },
+  "join-quiet": {
+    "class_type": "ImageStitch",
+    "_meta": {
+      "title": "排版 · quiet"
+    },
+    "inputs": {
+      "image1": ["join-quiet-a", 0],
+      "image2": ["join-quiet-b", 0],
+      "direction": "down",
+      "match_image_size": true,
+      "spacing_width": 8,
+      "spacing_color": "white"
+    }
+  },
+  "emit-quiet": {
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "选择输出 · quiet"
+    },
+    "inputs": {
+      "switch": ["run-quiet", 2],
+      "on_true": ["join-quiet", 0],
+      "on_false": ["skip", 0]
+    }
+  },
+  "save-22-quiet": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "22 · 表演合览 3"
+    },
+    "inputs": {
+      "images": ["emit-quiet", 0],
+      "filename_prefix": "ComfyShop/Character/22-quiet"
+    }
+  },
+  "encode-neutral": {
+    "class_type": "TextEncodeQwenImage21",
+    "_meta": {
+      "title": "正脸基准 · 参考关系"
+    },
+    "inputs": {
+      "clip": ["vision", 0],
+      "vae": ["vae", 0],
+      "prompt": "重新拍摄此人正对镜头的一张彩色标准证件肖像。绝对正面，两只眼睛直视镜头，左右脸露出面积相同，鼻梁在画面正中。头竖直，双肩平行于摄影机，双唇自然合上，表情放松中性。只保留同一个人的长相、肤色、发型、配饰、领口和美术媒介，场景和原有姿态全部改变。构图从头发顶部到锁骨，脸部占主要面积，均匀浅灰色纯净背景、柔和大面积主光，清楚看见两眼的高光与皮肤细节。单人无字。",
+      "negative_prompt": "",
+      "resolution": ["refsize", 1],
+      "images.image_1": ["decode-hero", 0]
+    }
+  },
+  "sample-neutral": {
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "正脸基准 · 采样"
+    },
+    "inputs": {
+      "model": ["cache", 0],
+      "positive": ["encode-neutral", 0],
+      "negative": ["encode-neutral", 1],
+      "latent_image": ["canvas-face", 0],
+      "seed": 63841967,
+      "steps": ["steps", 1],
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1
+    }
+  },
+  "decode-neutral": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "正脸基准 · 原片"
+    },
+    "inputs": {
+      "samples": ["sample-neutral", 0],
+      "vae": ["vae", 0]
+    }
+  },
+  "any-face": {
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "有表演时附正脸基准"
+    },
+    "inputs": {
+      "expression": "a or b or c or d",
+      "values.a": ["run-warm", 2],
+      "values.b": ["run-tense", 2],
+      "values.c": ["run-quiet", 2],
+      "values.d": ["run-take", 2]
+    }
+  },
+  "emit-neutral": {
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "选择输出 · neutral"
+    },
+    "inputs": {
+      "switch": ["any-face", 2],
+      "on_true": ["decode-neutral", 0],
+      "on_false": ["skip", 0]
+    }
+  },
+  "save-23-neutral": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "23 · 正脸基准"
+    },
+    "inputs": {
+      "images": ["emit-neutral", 0],
+      "filename_prefix": "ComfyShop/Character/23-neutral"
+    }
+  },
+  "intensity": {
+    "class_type": "CustomCombo",
+    "_meta": {
+      "title": "表演力度"
+    },
+    "inputs": {
+      "choice": "自然",
+      "index": 0,
+      "option1": "自然",
+      "option2": "克制",
+      "option3": "外放"
+    }
+  },
+  "subtle": {
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "克制表演"
+    },
+    "inputs": {
+      "expression": "a == 1",
+      "values.a": ["intensity", 1]
+    }
+  },
+  "strong": {
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "外放表演"
+    },
+    "inputs": {
+      "expression": "a == 2",
+      "values.a": ["intensity", 1]
+    }
+  },
+  "quiet-note": {
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "克制指导"
+    },
+    "inputs": {
+      "value": "把动作幅度收得很小。头保持平稳，双唇接近闭合，情绪只从眼神和嘴角隐约流露。"
+    }
+  },
+  "bold-note": {
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "外放指导"
+    },
+    "inputs": {
+      "value": "情绪彻底释放，动作幅度显著放大，眉眼和口型跟随情绪充分展开，让人远看也能认出这种表情。"
+    }
+  },
+  "natural-note": {
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "自然指导"
+    },
+    "inputs": {
+      "value": "电影特写，真切自然，眉眼和口型要传达出人物的心思。神态有细微的不对称。"
+    }
+  },
+  "contrast": {
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "自然或外放"
+    },
+    "inputs": {
+      "switch": ["strong", 2],
+      "on_true": ["bold-note", 0],
+      "on_false": ["natural-note", 0]
+    }
+  },
+  "direction": {
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "表演幅度"
+    },
+    "inputs": {
+      "switch": ["subtle", 2],
+      "on_true": ["quiet-note", 0],
+      "on_false": ["contrast", 0]
+    }
+  },
+  "performance": {
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "连续表演"
+    },
+    "inputs": {
+      "string_a": ["direction", 0],
+      "string_b": "在这张正脸上演出上面的反应，保持同一人的长相、年龄、发型、配饰位置、服装和表现媒介。延续浅灰背景和头肩近景，单人单幅，无文字。",
+      "delimiter": "\n"
+    }
+  },
+  "change": {
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "表情变化幅度"
+    },
+    "inputs": {
+      "expression": "0.81 if a == 1 else (1.0 if a == 2 else 0.965)",
+      "values.a": ["intensity", 1]
+    }
+  },
+  "run-take": {
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "单独补拍"
+    },
+    "inputs": {
+      "expression": "a == 3",
+      "values.a": ["bundle", 1]
+    }
+  },
+  "p-take": {
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "补拍指导"
+    },
+    "inputs": {
+      "string_a": ["act-take", 0],
+      "string_b": ["performance", 0],
+      "delimiter": "\n"
+    }
+  },
+  "encode-take": {
+    "class_type": "TextEncodeQwenImage21",
+    "_meta": {
+      "title": "补拍 · 参考关系"
+    },
+    "inputs": {
+      "clip": ["vision", 0],
+      "vae": ["vae", 0],
+      "prompt": ["p-take", 0],
+      "negative_prompt": "",
+      "resolution": ["refsize", 1],
+      "images.image_1": ["decode-neutral", 0]
+    }
+  },
+  "sample-take": {
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "补拍 · 采样"
+    },
+    "inputs": {
+      "model": ["cache", 0],
+      "positive": ["encode-take", 0],
+      "negative": ["encode-take", 1],
+      "latent_image": ["sample-neutral", 0],
+      "seed": 330126,
+      "steps": ["steps", 1],
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": ["change", 0]
+    }
+  },
+  "decode-take": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "补拍 · 原片"
+    },
+    "inputs": {
+      "samples": ["sample-take", 0],
+      "vae": ["vae", 0]
+    }
+  },
+  "emit-take": {
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "补拍 · 选择输出"
+    },
+    "inputs": {
+      "switch": ["run-take", 2],
+      "on_true": ["decode-take", 0],
+      "on_false": ["skip", 0]
+    }
+  },
+  "save-24-take": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "24 · 表情补拍"
+    },
+    "inputs": {
+      "images": ["emit-take", 0],
+      "filename_prefix": "ComfyShop/Character/24-take"
+    }
+  },
+  "act-take": {
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "表演指令"
+    },
+    "inputs": {
+      "value": "听见多年未闻的称呼，目光从画面左下抬起，眼底闪过一瞬欣喜，刚要回答又把话咽了回去。"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+name: Bug report · 故障反馈
+description: Reproduce unexpected behavior · 描述可复现的异常
+title: '[Bug] '
+body:
+  - type: markdown
+    attributes:
+      value: 'Remove keys, cookies, private paths and source media. For sensitive issues see [SECURITY.md](https://github.com/ComfyShop-ORG/ComfyShop/blob/main/SECURITY.md). 请先脱敏，安全问题请私下报告。'
+  - type: textarea
+    id: environment
+    attributes:
+      label: Version and environment · 版本与环境
+      description: Commit or package, desktop or Docker, OS, browser, worker, ComfyUI, database.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce · 复现步骤
+      description: Include the entry point, space, role and number of submissions.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual results · 预期与实际结果
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Redacted error or screenshot · 脱敏报错或截图

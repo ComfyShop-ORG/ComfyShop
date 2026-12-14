@@ -1,0 +1,24 @@
+.desktop-case {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.desktop-case-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.desktop-case :is(img, video, audio) {
+  width: 100%;
+  max-height: min(36dvh, 22rem);
+  object-fit: contain;
+}
+
+.desktop-case code {
+  font-size: var(--font-sm);
+  overflow-wrap: anywhere;
+}

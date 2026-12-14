@@ -1,0 +1,595 @@
+.ui-dialog.tv-script {
+  --script-width: 960px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  width: min(var(--script-width), calc(var(--ui-dialog-width) - var(--space-10)));
+  height: min(640px, calc(var(--ui-dialog-height) - var(--space-10)));
+  background: var(--color-clear);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.tv-script[data-presets='true'] {
+  --script-width: 1232px;
+  grid-template-columns: min(22%, 264px) minmax(0, 1fr);
+}
+.tv-script-presets,
+.tv-script-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--space-4) var(--space-6);
+}
+.tv-script-presets h3,
+.tv-script-options header {
+  margin: 0;
+  font-size: var(--font-lg);
+  font-weight: var(--font-medium);
+}
+.tv-script-presets h3 {
+  padding-block: var(--space-2) var(--space-5);
+}
+.tv-script-presets > div,
+.tv-script-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+}
+.tv-script-presets > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: minmax(52px, 1fr);
+  gap: var(--space-3);
+  flex: 1;
+  padding-bottom: var(--space-3);
+}
+.tv-script-presets .ui-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  justify-content: start;
+  font-size: var(--font-sm);
+  color: var(--color-text);
+  border: var(--line-thin) solid var(--color-border);
+  text-align: start;
+  white-space: normal;
+}
+.tv-script-presets .ui-button[aria-pressed='true'] {
+  background: var(--color-selected);
+  border-color: var(--color-accent-ink);
+}
+.tv-script-art {
+  display: block;
+  flex: none;
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.tv-script-art canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tv-script-art canvas {
+    transition: transform var(--motion-normal);
+  }
+  .ui-button:enabled:hover .tv-script-art canvas {
+    transform: scale(1.02);
+  }
+}
+.tv-script-presets .tv-script-art {
+  position: absolute;
+  width: 100%;
+  inset-inline: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: -1;
+}
+.tv-script-presets button:has(.tv-script-art) {
+  color: var(--color-on-media);
+}
+.tv-script-presets button:has(.tv-script-art)::before {
+  content: '';
+  background: linear-gradient(
+    95deg,
+    var(--color-scrim),
+    var(--color-overlay),
+    var(--color-media-selection-overlay)
+  );
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.tv-script-presets span:not(.tv-script-art) {
+  position: relative;
+}
+.tv-script-rank {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--space-6);
+  height: var(--space-6);
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+.tv-script-rank:not(.media-glass),
+.tv-script-wheel svg:first-child {
+  background: var(--ui-panel-raised);
+  border-radius: var(--radius-default);
+}
+.tv-script-panel > header,
+.tv-script-panel > footer {
+  flex: none;
+}
+.tv-script-scroll {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: var(--space-4) 4%;
+}
+.tv-script-scroll > .ui-textarea {
+  flex: none;
+  min-height: var(--size-control);
+  padding: var(--space-2) var(--space-3);
+}
+.tv-script-themes {
+  display: grid;
+  grid-template-columns: 20% 60% 20%;
+  align-items: center;
+  min-height: 270px;
+  flex: 1;
+  padding-bottom: var(--space-5);
+  border-bottom: var(--line-thin) solid var(--color-border);
+}
+.tv-script-wheel {
+  display: flex;
+  flex-direction: column;
+  touch-action: none;
+  user-select: none;
+  min-width: 0;
+}
+.tv-script-wheel .ui-button {
+  width: 100%;
+  justify-content: start;
+  min-height: var(--space-12);
+  padding: var(--space-1);
+  gap: var(--space-3);
+  font-size: var(--font-base);
+  color: var(--color-muted);
+}
+.tv-script-wheel .ui-button[data-distance='2'] {
+  opacity: 0.5;
+}
+.tv-script-wheel .ui-button:disabled {
+  opacity: var(--opacity-disabled);
+}
+.tv-script-wheel .ui-button[aria-pressed='true'] {
+  color: var(--color-text);
+  font-weight: var(--font-semibold);
+}
+.tv-script-wheel[data-side='fusion'] .ui-button {
+  flex-direction: row-reverse;
+}
+.tv-script-themes .tv-script-art,
+.tv-script-thumbnail img {
+  border-radius: var(--radius-default);
+}
+.tv-script-wheel :is(.tv-script-art, svg:first-child) {
+  width: var(--space-8);
+  height: var(--space-8);
+  flex: none;
+}
+.tv-script-wheel svg:first-child {
+  padding: var(--space-2);
+}
+.tv-script-wheel span[title],
+.tv-script-option span span,
+.tv-script-style-list span[title] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.tv-script-orbs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+.tv-script-picture {
+  width: 40%;
+}
+.tv-script-picture .tv-script-art,
+.tv-script-fuse,
+.tv-script-reference,
+.tv-script-thumbnail {
+  animation: ui-fade var(--motion-fast);
+}
+.tv-script-orbs .tv-script-fuse {
+  position: absolute;
+  left: 66%;
+  top: 54%;
+  flex-direction: column;
+  width: 25%;
+  aspect-ratio: 1;
+  border: var(--line-thin) dashed var(--color-subtle);
+  color: var(--color-text);
+  font-size: var(--font-sm);
+  padding: var(--space-1);
+  white-space: normal;
+}
+.tv-script-orbs > .ui-textarea + .tv-script-fuse {
+  position: static;
+  margin-inline-start: var(--space-2);
+}
+.tv-script-fuse svg {
+  width: var(--space-6);
+  height: var(--space-6);
+}
+.tv-script-themes[data-blended='true'] .tv-script-orbs > :nth-child(2) {
+  width: 35%;
+  margin-left: var(--space-2);
+}
+@media (min-width: 601px) {
+  .tv-script-themes[data-blended='true'] .tv-script-orbs > :first-child {
+    translate: 0 8%;
+  }
+  .tv-script-themes[data-blended='true'] .tv-script-orbs > :nth-child(2) {
+    translate: 0 -8%;
+  }
+}
+.tv-script-orbs > .ui-icon-button {
+  position: absolute;
+  right: var(--space-1);
+  top: 0;
+  background: var(--ui-panel-raised);
+}
+.tv-script-orbs > .ui-textarea {
+  width: 38%;
+  min-height: 88px;
+  resize: none;
+}
+.tv-script-params {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: var(--space-5) 0;
+}
+.tv-script-params .tv-script-option {
+  justify-content: start;
+  text-align: start;
+  min-height: 74px;
+  padding: var(--space-3);
+  gap: var(--space-2);
+  background: var(--ui-panel-raised);
+  border: var(--line-thin) solid var(--color-border);
+  color: var(--color-text);
+}
+.tv-script-option[data-auto='true'] {
+  background: var(--color-clear);
+  border-style: dashed;
+}
+.tv-script-option > svg {
+  width: var(--size-control);
+  height: var(--size-control);
+  flex: none;
+  padding: var(--space-2);
+  color: var(--color-muted);
+  background: var(--color-hover);
+  border-radius: var(--radius-default);
+}
+.tv-script-option > span {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  font-size: var(--font-sm);
+}
+.tv-script-option small,
+.tv-script-options small {
+  font-size: var(--font-xs);
+  color: var(--color-muted);
+  font-weight: var(--font-regular);
+}
+.tv-script-panel footer label {
+  margin-inline-end: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--font-sm);
+}
+.tv-script-panel footer > .ui-button {
+  min-width: 80px;
+}
+.tv-script-panel footer > [role='status'] {
+  flex: 1 1 180px;
+  text-align: end;
+  text-wrap: pretty;
+}
+.ui-menu.tv-script-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  width: min(345px, calc(100vw - var(--space-6)));
+  padding: var(--space-4);
+  font-size: var(--font-sm);
+}
+.tv-script-options:has(.tv-script-style-list) {
+  width: min(414px, calc(100vw - var(--space-6)));
+}
+.tv-script-options header {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-size: var(--font-base);
+}
+.tv-script-choice-grid,
+.tv-script-style-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+.tv-script-structures,
+.tv-script-episodes,
+.tv-script-reference {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.tv-script-structures {
+  flex-wrap: wrap;
+}
+.tv-script-episodes output {
+  padding: var(--space-1) var(--space-2);
+  background: var(--ui-panel-surface);
+  border-radius: var(--radius-default);
+  white-space: nowrap;
+}
+.tv-script-options .ui-button:where(:not(.ui-icon-button)) {
+  padding: var(--space-1);
+  font-size: var(--font-sm);
+  border: var(--line-thin) solid var(--color-border);
+  color: var(--color-text);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.tv-script-options .tv-script-structures .ui-button {
+  padding-inline: var(--space-3);
+}
+.tv-script-options .ui-button[aria-pressed='true'] {
+  background: var(--color-selected);
+  border-color: var(--color-focus);
+}
+.tv-script-style-list {
+  grid-auto-rows: 104px;
+  max-height: 292px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.tv-script-style-list .ui-button {
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0;
+  padding: 0;
+}
+.tv-script-style-preview {
+  display: grid;
+  height: 100%;
+  overflow: hidden;
+  place-items: center;
+  grid-template-rows: minmax(0, 1fr);
+}
+.tv-script-style-preview .tv-script-art {
+  width: 100%;
+}
+.tv-script-style-preview svg {
+  width: var(--space-5);
+  height: var(--space-5);
+}
+.tv-script-style-list .ui-button span[title] {
+  padding: var(--space-1);
+}
+.tv-script-style-list p {
+  grid-column: span 2;
+  align-self: center;
+  text-align: center;
+}
+.tv-script-reference .ui-textarea {
+  min-height: 60px;
+  padding: var(--space-2);
+  resize: none;
+  font-size: var(--font-sm);
+}
+.tv-script-image.ui-file,
+.tv-script-thumbnail {
+  width: var(--size-touch);
+  height: var(--size-touch);
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.tv-script-reference :is(.tv-script-image, .tv-script-thumbnail) {
+  width: var(--space-16);
+  height: var(--space-16);
+}
+.tv-script-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+}
+.tv-script-thumbnail button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  color: var(--color-on-media);
+}
+
+@media (max-width: 1130px) {
+  .tv-script-params {
+    gap: var(--space-2);
+  }
+  .tv-script-params .tv-script-option {
+    padding: var(--space-2);
+  }
+  .tv-script-option > svg {
+    width: var(--space-7);
+    height: var(--space-7);
+    padding: var(--space-1);
+  }
+  .tv-script-scroll {
+    margin-inline: 0;
+  }
+  .tv-script-panel,
+  .tv-script-presets {
+    padding: var(--space-4);
+  }
+}
+@media (max-width: 1000px) {
+  .tv-script-params {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: var(--space-4) 0;
+  }
+  .tv-script-params .tv-script-option {
+    min-height: 56px;
+  }
+  .tv-script-wheel .ui-button {
+    gap: var(--space-1);
+    font-size: var(--font-sm);
+  }
+  .tv-script-presets .ui-button {
+    padding-inline: var(--space-2);
+  }
+}
+@media (max-width: 800px) {
+  .ui-dialog.tv-script {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 0;
+    width: var(--ui-dialog-width);
+    height: var(--ui-dialog-height);
+  }
+  .ui-dialog.tv-script[data-presets='true'] {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .tv-script-presets {
+    gap: var(--space-2);
+    padding: var(--space-3);
+  }
+  .tv-script-presets h3 {
+    font-size: var(--font-sm);
+    padding: 0;
+  }
+  .tv-script-presets > div {
+    display: flex;
+    flex: none;
+    gap: var(--space-2);
+    padding: 0;
+    scroll-snap-type: x proximity;
+  }
+  .tv-script-presets .ui-button {
+    flex: none;
+    width: 148px;
+    scroll-snap-align: start;
+  }
+  .tv-script-panel {
+    padding: var(--space-2) var(--space-3) var(--space-3);
+  }
+  .tv-script-scroll {
+    margin-block: var(--space-2);
+  }
+  .tv-script-panel footer > .ui-button {
+    min-width: var(--space-16);
+    padding-inline: var(--space-3);
+  }
+  .tv-script-panel footer label {
+    gap: var(--space-2);
+  }
+  .tv-script-panel footer > [role='status'] {
+    order: -1;
+    flex-basis: 100%;
+    text-align: start;
+  }
+  .tv-script-option small {
+    white-space: normal;
+  }
+  .tv-script-option > svg {
+    width: var(--space-6);
+    height: var(--space-6);
+  }
+}
+@media (max-width: 600px) {
+  .tv-script-themes {
+    grid-template-columns: 39% 61%;
+    min-height: 248px;
+    padding-bottom: var(--space-1);
+  }
+  .tv-script-themes[data-blended='false'] .tv-script-orbs {
+    width: min(100%, 5 * var(--space-12));
+    justify-self: center;
+  }
+  .tv-script-themes[data-blended='true'] {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    row-gap: var(--space-2);
+    flex: 1 0 auto;
+    min-height: min-content;
+  }
+  .tv-script-themes[data-blended='true'] .tv-script-orbs {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  .tv-script-themes[data-blended='true'] .tv-script-wheel {
+    grid-row: 2;
+  }
+  .tv-script-picture {
+    width: 66%;
+  }
+  .tv-script-themes[data-blended='true'] .tv-script-orbs > .tv-script-picture {
+    width: min(30%, 2 * var(--space-16));
+  }
+  .tv-script-orbs .tv-script-fuse {
+    width: 38%;
+    left: 62%;
+    gap: 0;
+    top: 66%;
+  }
+  .tv-script-orbs .tv-script-fuse svg {
+    width: var(--space-5);
+    height: var(--space-5);
+  }
+  .tv-script-orbs > .ui-textarea {
+    width: 100%;
+    padding: var(--space-2);
+  }
+  .tv-script-orbs:has(> .ui-textarea + .tv-script-fuse) {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .tv-script-orbs > .ui-textarea + .tv-script-fuse {
+    margin-inline-start: 0;
+    gap: var(--space-1);
+    width: 100%;
+    aspect-ratio: auto;
+    flex-direction: row;
+  }
+  .tv-script-themes[data-blended='true'] .tv-script-orbs > .ui-textarea {
+    width: 44%;
+  }
+  .tv-script-orbs > .ui-icon-button {
+    right: 0;
+  }
+  .tv-script-params {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-height: 520px) and (max-width: 800px) {
+  .tv-script-presets h3 {
+    display: none;
+  }
+}

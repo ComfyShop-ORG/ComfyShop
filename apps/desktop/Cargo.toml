@@ -1,0 +1,16 @@
+[package]
+name = "comfyshop-personal"
+version = "0.2.0-alpha.2"
+edition = "2021"
+license = "MIT"
+
+[build-dependencies]
+tauri-build = { version = "2.6.3", features = [] }
+
+[dependencies]
+tauri = { version = "2.11.5", features = [] }
+tauri-plugin-dialog = "2"
+
+# 保留符号，避免部分 Rust 工具链在 macOS 上处理过程宏动态库时出现对齐问题。
+[profile.release]
+strip = "none"

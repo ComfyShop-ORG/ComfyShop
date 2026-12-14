@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@comfyshop/ui": ["../../packages/ui/src/index.tsx"],
+      "@tanstack/react-query": ["../web/node_modules/@tanstack/react-query"],
+      "react-router": ["../web/node_modules/react-router"]
+    }
+  },
+  "include": ["web", "vite.config.mts", "../web/src/vite-env.d.ts"]
+}

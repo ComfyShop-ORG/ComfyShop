@@ -1,0 +1,178 @@
+{
+  "original": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "original.png"
+    },
+    "_meta": {
+      "title": "原图"
+    }
+  },
+  "mask": {
+    "class_type": "LoadImageMask",
+    "inputs": {
+      "image": "mask.png",
+      "channel": "red"
+    },
+    "_meta": {
+      "title": "编辑遮罩"
+    }
+  },
+  "mask-image": {
+    "class_type": "MaskToImage",
+    "inputs": {
+      "mask": ["mask", 0]
+    },
+    "_meta": {
+      "title": "黑白参考图"
+    }
+  },
+  "instruction": {
+    "class_type": "StringConcatenate",
+    "inputs": {
+      "string_a": "编辑 <image1>。<image2> 仅用于定位，白色是选区。只在选区内按要求修改，保持原图构图和光照。修补、补全或移除时，沿用选区边缘的材质、颜色、纹理与线条，自然衔接，不添加未要求的物体或图案。",
+      "string_b": "延续周围的颜色、纹理和光影，自然修补选中区域。",
+      "delimiter": "\n"
+    },
+    "_meta": {
+      "title": "编辑要求"
+    }
+  },
+  "model": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "_meta": {
+      "title": "Qwen Image 2.1 模型"
+    }
+  },
+  "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "文本编码器"
+    }
+  },
+  "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    },
+    "_meta": {
+      "title": "VAE"
+    }
+  },
+  "cache": {
+    "class_type": "QwenImage21Cache",
+    "inputs": {
+      "model": ["model", 0],
+      "device": "auto",
+      "dtype": "default"
+    },
+    "_meta": {
+      "title": "Qwen 模型缓存"
+    }
+  },
+  "encode": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "clip": ["clip", 0],
+      "vae": ["vae", 0],
+      "prompt": ["instruction", 0],
+      "negative_prompt": "",
+      "resolution": 1024,
+      "images.image_1": ["original", 0],
+      "images.image_2": ["mask-image", 0]
+    },
+    "_meta": {
+      "title": "Qwen 图像编辑"
+    }
+  },
+  "model-canvas": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": {
+      "image": ["original", 0],
+      "upscale_method": "lanczos",
+      "megapixels": 1.0,
+      "resolution_steps": 32
+    },
+    "_meta": {
+      "title": "采样画布"
+    }
+  },
+  "source-latent": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": ["model-canvas", 0],
+      "vae": ["vae", 0]
+    }
+  },
+  "paint-area": {
+    "class_type": "SetLatentNoiseMask",
+    "inputs": {
+      "samples": ["source-latent", 0],
+      "mask": ["mask", 0]
+    },
+    "_meta": {
+      "title": "仅在选区采样"
+    }
+  },
+  "sample": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": ["cache", 0],
+      "positive": ["encode", 0],
+      "negative": ["encode", 1],
+      "latent_image": ["paint-area", 0],
+      "seed": 3629193,
+      "steps": 25,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "采样"
+    }
+  },
+  "decode": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": ["sample", 0],
+      "vae": ["vae", 0]
+    },
+    "_meta": {
+      "title": "解码"
+    }
+  },
+  "composite": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": ["original", 0],
+      "source": ["decode", 0],
+      "mask": ["mask", 0],
+      "x": 0,
+      "y": 0,
+      "resize_source": true
+    },
+    "_meta": {
+      "title": "按遮罩合成"
+    }
+  },
+  "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": ["composite", 0],
+      "filename_prefix": "ComfyShop/inpaint"
+    },
+    "_meta": {
+      "title": "保存图片"
+    }
+  }
+}

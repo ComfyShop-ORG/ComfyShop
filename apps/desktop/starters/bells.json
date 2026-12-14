@@ -1,0 +1,36 @@
+{
+  "1": {
+    "class_type": "LoadAudio",
+    "inputs": {
+      "audio": "dawn.wav"
+    }
+  },
+  "2": {
+    "class_type": "AudioEqualizer3Band",
+    "inputs": {
+      "audio": ["1", 0],
+      "low_gain_dB": -1.0,
+      "low_freq": 110,
+      "mid_gain_dB": 1.5,
+      "mid_freq": 1000,
+      "mid_q": 0.707,
+      "high_gain_dB": -1.0,
+      "high_freq": 5000
+    }
+  },
+  "3": {
+    "class_type": "AudioAdjustVolume",
+    "inputs": {
+      "audio": ["2", 0],
+      "volume": -3
+    }
+  },
+  "4": {
+    "class_type": "SaveAudioMP3",
+    "inputs": {
+      "audio": ["3", 0],
+      "filename_prefix": "ComfyShop",
+      "quality": "V0"
+    }
+  }
+}

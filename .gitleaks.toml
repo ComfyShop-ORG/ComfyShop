@@ -1,0 +1,37 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "comfyshop-work-machine-key"
+description = "ComfyShop work machine API key"
+regex = '''\b(cs_[A-Za-z0-9_-]{48})(?:$|[^A-Za-z0-9_-])'''
+secretGroup = 1
+keywords = ["cs_"]
+
+[[allowlists]]
+description = "The uv workspace lists local source directories"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+paths = ['''^pyproject\.toml$''']
+regexes = ['''^integrations/comfyui$''']
+
+
+[[allowlists]]
+description = "The client test uses a fixed request idempotency key"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^packages/api-client/src/client\.test\.ts$''']
+regexes = ['''^\s*idempotencyKey: 'same-intent-key-1234',\s*$''']
+
+[[allowlists]]
+description = "Pinned Whisper tokenizer file digests, including the initial model commit"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^apps/web/scripts/prepare-models\.mjs$''']
+regexes = [
+  '''^\s*'tokenizer\.json': '27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566',\s*$''',
+  '''^\s*'tokenizer_config\.json': '2a4c4281cf9f51ac6ccc406fdc711a087afe6530f671fa7b80953edc498275ce',\s*$''',
+]

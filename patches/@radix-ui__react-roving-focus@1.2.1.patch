@@ -1,0 +1,62 @@
+diff --git a/dist/index.js b/dist/index.js
+index 3e7d36c508597ae5923ee7c88f86d69cf6235a73..e9e9f4281eb4253ad8108ceb8940af95e42a8e69 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -237,7 +237,25 @@ var RovingFocusGroupItem = /* @__PURE__ */ React.forwardRef(
+                   const currentIndex = candidateNodes.indexOf(event.currentTarget);
+                   candidateNodes = context.loop ? wrapArray(candidateNodes, currentIndex + 1) : candidateNodes.slice(currentIndex + 1);
+                 }
+-                setTimeout(() => focusFirst(candidateNodes));
++                const view = event.currentTarget.ownerDocument.defaultView;
++                if (view && event.currentTarget.getAttribute("role") === "radio" && (focusIntent === "prev" || focusIntent === "next")) {
++                  // 等 RadioGroup 在 document 收到这次方向键，再在 keyup 前移动焦点并选中该项。
++                  const keyDown = event.nativeEvent;
++                  const onWindowKeyDown = (key) => {
++                    if (key === keyDown) finish();
++                  };
++                  const finish = () => {
++                    clearTimeout(timer);
++                    view.removeEventListener("keydown", onWindowKeyDown);
++                    focusFirst(candidateNodes);
++                  };
++                  // 若上层拦截了冒泡，沿用原有的延迟移焦。
++                  const timer = setTimeout(finish);
++                  view.addEventListener("keydown", onWindowKeyDown);
++                } else {
++                  // 在 React 结束本次按键处理后移焦，让下一次按键收到最新的焦点。
++                  queueMicrotask(() => focusFirst(candidateNodes));
++                }
+               }
+             }),
+             children: typeof children === "function" ? children({ isCurrentTabStop, hasTabStop: currentTabStopId != null }) : children
+diff --git a/dist/index.mjs b/dist/index.mjs
+index 4ddf08025f14b83c4ebaa00d3fc75359f1d7b64b..c2fa9fbf4fc96edaa9ac0c492b993aa93bd27cce 100644
+--- a/dist/index.mjs
++++ b/dist/index.mjs
+@@ -199,7 +199,25 @@ var RovingFocusGroupItem = /* @__PURE__ */ React.forwardRef(
+                   const currentIndex = candidateNodes.indexOf(event.currentTarget);
+                   candidateNodes = context.loop ? wrapArray(candidateNodes, currentIndex + 1) : candidateNodes.slice(currentIndex + 1);
+                 }
+-                setTimeout(() => focusFirst(candidateNodes));
++                const view = event.currentTarget.ownerDocument.defaultView;
++                if (view && event.currentTarget.getAttribute("role") === "radio" && (focusIntent === "prev" || focusIntent === "next")) {
++                  // 等 RadioGroup 在 document 收到这次方向键，再在 keyup 前移动焦点并选中该项。
++                  const keyDown = event.nativeEvent;
++                  const onWindowKeyDown = (key) => {
++                    if (key === keyDown) finish();
++                  };
++                  const finish = () => {
++                    clearTimeout(timer);
++                    view.removeEventListener("keydown", onWindowKeyDown);
++                    focusFirst(candidateNodes);
++                  };
++                  // 若上层拦截了冒泡，沿用原有的延迟移焦。
++                  const timer = setTimeout(finish);
++                  view.addEventListener("keydown", onWindowKeyDown);
++                } else {
++                  // 在 React 结束本次按键处理后移焦，让下一次按键收到最新的焦点。
++                  queueMicrotask(() => focusFirst(candidateNodes));
++                }
+               }
+             }),
+             children: typeof children === "function" ? children({ isCurrentTabStop, hasTabStop: currentTabStopId != null }) : children

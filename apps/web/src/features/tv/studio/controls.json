@@ -1,0 +1,296 @@
+[
+  {
+    "fieldId": "35bb1fd1ccb8b029891fb7daadf004c4cd84746adfe58288a4af9077c8f2aea4",
+    "section": "default",
+    "displayName": "想创造什么样的角色？",
+    "help": "写一句人物来历，或直接加参考图。比如「在南洋开钟表铺的年轻修表师，短卷发，爱穿孔雀绿」。参考图无需区分正侧面。",
+    "control": "textarea",
+    "promptReferencePatterns": {
+      "dd1ea1dc87ac8439eb7031c97cbe23b3e3accccfcdb3cca96ccf1626ad3aaef4": "<image{n}>"
+    }
+  },
+  {
+    "fieldId": "3227b84da61dce5fe1208aff71df4b1f97e9707119540ffd3990f7109e3d71a8",
+    "section": "default",
+    "displayName": "补充要求",
+    "help": "选填。写下要保留或改变的细节，例如「保留图一的脸，换上图二的外套，袖口缝一只小燕子」。",
+    "control": "textarea",
+    "promptReferencePatterns": {
+      "dd1ea1dc87ac8439eb7031c97cbe23b3e3accccfcdb3cca96ccf1626ad3aaef4": "<image{n}>"
+    }
+  },
+  {
+    "fieldId": "ec8a96f1b98a3f9ecf5b3fb42df9305af23d497c975702f4bf676b3243b0107b",
+    "section": "default",
+    "displayName": "画风",
+    "help": "也可以直接在人物构想里指定风格。"
+  },
+  {
+    "fieldId": "e38f19c3108db628fce538a998ccb213ff9321bcec042f713123a51b461af854",
+    "section": "default",
+    "displayName": "生成内容",
+    "help": "确定长相后保留原工作机、画质、种子和人物输入。选「补拍表情」只演一个瞬间。",
+    "control": "radio"
+  },
+  {
+    "fieldId": "36c9587e8b0af1256c617862d192c42354c13a8fb8bc4608a8f22ed2d7eef533",
+    "section": "default",
+    "displayName": "正面全身",
+    "help": "选齐正、侧、背面时，另出一张三视图合览。",
+    "control": "checkbox",
+    "showWhen": {
+      "fieldId": "e38f19c3108db628fce538a998ccb213ff9321bcec042f713123a51b461af854",
+      "value": "自由组合",
+      "negate": false
+    }
+  },
+  {
+    "fieldId": "32864a0089064fcd45b0838ef28178da37f0757ca31298b663903cee863c1c99",
+    "section": "default",
+    "displayName": "侧面全身",
+    "control": "checkbox",
+    "showWhen": {
+      "fieldId": "e38f19c3108db628fce538a998ccb213ff9321bcec042f713123a51b461af854",
+      "value": "自由组合",
+      "negate": false
+    }
+  },
+  {
+    "fieldId": "45ed4aa2eebd330cf5c76cda988da8aac30a7b91c6d542ec29687d418a82fdd2",
+    "section": "default",
+    "displayName": "背面全身",
+    "control": "checkbox",
+    "showWhen": {
+      "fieldId": "e38f19c3108db628fce538a998ccb213ff9321bcec042f713123a51b461af854",
+      "value": "自由组合",
+      "negate": false
+    }
+  },
+  {
+    "fieldId": "eae0d782bfd72d8484c025f2cf946a7672bd6823ab1c55623c0895d07463ac33",
+    "section": "default",
+    "displayName": "全套服装",
+    "help": "单独展示整套衣着和鞋履的搭配。",
+    "control": "checkbox",
+    "showWhen": {
+      "fieldId": "e38f19c3108db628fce538a998ccb213ff9321bcec042f713123a51b461af854",
+      "value": "自由组合",
+      "negate": false
+    }
+  },
+  {
+    "fieldId": "6d9af1be2408735563e1a0b968a906d6b133952f7c945664840e7f6ba9f7e27f",
+    "section": "default",
+    "displayName": "轻松与喜悦",
+    "help": "会心、开怀、惊喜、释然。",
+    "control": "checkbox",
+    "showWhen": {
+      "fieldId": "e38f19c3108db628fce538a998ccb213ff9321bcec042f713123a51b461af854",
+      "value": "自由组合",
+      "negate": false
+    }
+  },
+  {
+    "fieldId": "a094fb23c63f910f8581c9bb23c59382c767ea69bbc89083bd05c006420a838a",
+    "section": "default",
+    "displayName": "压力与冲突",
+    "help": "审视、压怒、惊惧、争辩。",
+    "control": "checkbox",
+    "showWhen": {
+      "fieldId": "e38f19c3108db628fce538a998ccb213ff9321bcec042f713123a51b461af854",
+      "value": "自由组合",
+      "negate": false
+    }
+  },
+  {
+    "fieldId": "23c85d98e273dc45590e011cce51c2182aeabf9bb279d2b3c64960ffd6915bd5",
+    "section": "default",
+    "displayName": "克制与转折",
+    "help": "失落、强忍、权衡、决意。",
+    "control": "checkbox",
+    "showWhen": {
+      "fieldId": "e38f19c3108db628fce538a998ccb213ff9321bcec042f713123a51b461af854",
+      "value": "自由组合",
+      "negate": false
+    }
+  },
+  {
+    "fieldId": "a2e9f9de6703b180ec3484877c1d7e6d6f62543c2279a2d411a3ea4c8277c963",
+    "section": "default",
+    "displayName": "表演指令",
+    "help": "写一个瞬间。比如「认出画外的人，想微笑又忍住，眼眶发热」。",
+    "control": "textarea",
+    "showWhen": {
+      "fieldId": "e38f19c3108db628fce538a998ccb213ff9321bcec042f713123a51b461af854",
+      "value": "补拍表情",
+      "negate": false
+    }
+  },
+  {
+    "fieldId": "a25f9a1a3847dd29858bedf2eca048dd96a9983359dfc07438f480f417213ba4",
+    "section": "default",
+    "displayName": "表演力度",
+    "help": "自然适合日常对白，克制突出眼神，外放加强眉眼和口型。只影响表情。",
+    "control": "radio",
+    "showWhen": {
+      "fieldId": "e38f19c3108db628fce538a998ccb213ff9321bcec042f713123a51b461af854",
+      "value": "只看定妆",
+      "negate": true
+    }
+  },
+  {
+    "fieldId": "8b93b74297f4635000f7bbab14a4563cfb71fbf4fb14984405fc524a892ecf1d",
+    "section": "default",
+    "displayName": "画质",
+    "help": "试造型适合快速找方向，精制保留更多服装与表情细节。切换画质会重新生成定妆照。",
+    "control": "radio"
+  },
+  {
+    "fieldId": "75c9ed2cbfd6c9d3b88b9ad0e0e9084fe37d42045680df35f313bb28e52cea0f",
+    "section": "default",
+    "displayName": "定妆照高清放大",
+    "help": "保留原片，另出一张 2 倍高清图。3B 更轻，7B 需要更多显存。",
+    "control": "radio"
+  },
+  {
+    "fieldId": "6eedc9eff20bd0c28d0b957b0f0c58387d7f93e6f3401ffd760016b8cd220975",
+    "section": "advanced",
+    "displayName": "人物种子",
+    "help": "锁定人物时保留此值。更换种子可尝试另一种长相。"
+  },
+  {
+    "fieldId": "96aae47fb4820b4f43a6f487efb99bf9ea961fb8ddfed1c97859ca13f29b05e5",
+    "section": "advanced",
+    "displayName": "表演 01 · 会心",
+    "help": "整套或自由组合时生效。可改写角色的处境、视线和反应。",
+    "control": "textarea",
+    "showWhen": {
+      "fieldId": "e38f19c3108db628fce538a998ccb213ff9321bcec042f713123a51b461af854",
+      "value": "只看定妆",
+      "negate": true
+    }
+  },
+  {
+    "fieldId": "7258f03bd367bccc595910f7be5858ac4cf4102ab357a25d295b59f19277ad80",
+    "section": "advanced",
+    "displayName": "表演 02 · 开怀",
+    "control": "textarea",
+    "showWhen": {
+      "fieldId": "e38f19c3108db628fce538a998ccb213ff9321bcec042f713123a51b461af854",
+      "value": "只看定妆",
+      "negate": true
+    }
+  },
+  {
+    "fieldId": "dcc89e105a1a51f9772a319c48f753d14a0812178ed62c3e590e76ee75f0274b",
+    "section": "advanced",
+    "displayName": "表演 03 · 惊喜",
+    "control": "textarea",
+    "showWhen": {
+      "fieldId": "e38f19c3108db628fce538a998ccb213ff9321bcec042f713123a51b461af854",
+      "value": "只看定妆",
+      "negate": true
+    }
+  },
+  {
+    "fieldId": "bf8b065171ebaa55a8de2bea316b908e1e5eaa814b62282e1ff161dd40ba6a04",
+    "section": "advanced",
+    "displayName": "表演 04 · 释然",
+    "control": "textarea",
+    "showWhen": {
+      "fieldId": "e38f19c3108db628fce538a998ccb213ff9321bcec042f713123a51b461af854",
+      "value": "只看定妆",
+      "negate": true
+    }
+  },
+  {
+    "fieldId": "a66885bedab7d635e62a218ae0bcc228b0df097456be517b472449dcadb73526",
+    "section": "advanced",
+    "displayName": "表演 05 · 审视",
+    "help": "整套或自由组合时生效。可改写角色的处境、视线和反应。",
+    "control": "textarea",
+    "showWhen": {
+      "fieldId": "e38f19c3108db628fce538a998ccb213ff9321bcec042f713123a51b461af854",
+      "value": "只看定妆",
+      "negate": true
+    }
+  },
+  {
+    "fieldId": "9e4ec42334ab15ea3052efaa3650c41dd7c457f54e592dc4765933cf4303ef7c",
+    "section": "advanced",
+    "displayName": "表演 06 · 压怒",
+    "control": "textarea",
+    "showWhen": {
+      "fieldId": "e38f19c3108db628fce538a998ccb213ff9321bcec042f713123a51b461af854",
+      "value": "只看定妆",
+      "negate": true
+    }
+  },
+  {
+    "fieldId": "a2b7c92b411469a8b491380aa0c7b267525e8695025b9468dfa3f206fb6c18c5",
+    "section": "advanced",
+    "displayName": "表演 07 · 惊惧",
+    "control": "textarea",
+    "showWhen": {
+      "fieldId": "e38f19c3108db628fce538a998ccb213ff9321bcec042f713123a51b461af854",
+      "value": "只看定妆",
+      "negate": true
+    }
+  },
+  {
+    "fieldId": "bf2aed70af9665f0373d2473cf847b56a42a94f6d5926bf6d287f4d76dd6f9ee",
+    "section": "advanced",
+    "displayName": "表演 08 · 争辩",
+    "control": "textarea",
+    "showWhen": {
+      "fieldId": "e38f19c3108db628fce538a998ccb213ff9321bcec042f713123a51b461af854",
+      "value": "只看定妆",
+      "negate": true
+    }
+  },
+  {
+    "fieldId": "c1f570072f56141289d129f5bbe0dd90b19c5fc69d664097b6786a07dce1c900",
+    "section": "advanced",
+    "displayName": "表演 09 · 失落",
+    "help": "整套或自由组合时生效。可改写角色的处境、视线和反应。",
+    "control": "textarea",
+    "showWhen": {
+      "fieldId": "e38f19c3108db628fce538a998ccb213ff9321bcec042f713123a51b461af854",
+      "value": "只看定妆",
+      "negate": true
+    }
+  },
+  {
+    "fieldId": "6f8a70e4282e989ab14c91398bf131e838d312484acc305579be4bc5b49a8e1a",
+    "section": "advanced",
+    "displayName": "表演 10 · 强忍",
+    "control": "textarea",
+    "showWhen": {
+      "fieldId": "e38f19c3108db628fce538a998ccb213ff9321bcec042f713123a51b461af854",
+      "value": "只看定妆",
+      "negate": true
+    }
+  },
+  {
+    "fieldId": "3c2dd9d55bbb5cc633a4d488fa4109f45e0ca3d04f9cf7c635a57973ec6d5f6c",
+    "section": "advanced",
+    "displayName": "表演 11 · 权衡",
+    "control": "textarea",
+    "showWhen": {
+      "fieldId": "e38f19c3108db628fce538a998ccb213ff9321bcec042f713123a51b461af854",
+      "value": "只看定妆",
+      "negate": true
+    }
+  },
+  {
+    "fieldId": "c4411337c08249c5236a62f54f029834a2742e430a066156a34622e65326f79a",
+    "section": "advanced",
+    "displayName": "表演 12 · 决意",
+    "control": "textarea",
+    "showWhen": {
+      "fieldId": "e38f19c3108db628fce538a998ccb213ff9321bcec042f713123a51b461af854",
+      "value": "只看定妆",
+      "negate": true
+    }
+  }
+]

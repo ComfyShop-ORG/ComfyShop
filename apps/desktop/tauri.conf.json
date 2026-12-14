@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ComfyShop Personal",
+  "version": "0.2.0-alpha.2",
+  "identifier": "org.comfyshop.desktop",
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "title": "ComfyShop",
+        "width": 1320,
+        "height": 860,
+        "minWidth": 360,
+        "minHeight": 560,
+        "url": "http://127.0.0.1:18724/",
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "capabilities": []
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": ["../web/public/app-icon-512.png", "icon.icns", "icon.ico"],
+    "resources": {
+      "runtime/": "runtime/"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["English", "SimpChinese"],
+        "displayLanguageSelector": true
+      }
+    },
+    "macOS": {
+      "minimumSystemVersion": "13.0"
+    }
+  }
+}

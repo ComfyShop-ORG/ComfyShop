@@ -1,0 +1,629 @@
+{
+  "version": 1,
+  "engine": "0.46.0",
+  "templates": "0.1.159",
+  "cases": [
+    {
+      "id": "expressions",
+      "title": {
+        "zh": "一封意外的来信",
+        "en": "An unexpected letter"
+      },
+      "brief": {
+        "zh": "把四张表情照排成参考板，用三个镜头和一段铃声试节奏。",
+        "en": "Build a contact sheet, time three reactions and audition an opening chime."
+      },
+      "story": {
+        "zh": "她等着回信。门铃一响，她抬起头，认出了信封上的字迹。按平静、惊讶、微笑的顺序试剪，最后比较两种铃声。",
+        "en": "She waits for a reply. The bell rings. She looks up and recognizes the handwriting. Cut from calm to surprise to a smile, then compare the chimes."
+      },
+      "cover": "utility_image_stitch.webp",
+      "width": 1024,
+      "height": 1024,
+      "workflows": ["utility_image_stitch", "beats", "bells"]
+    },
+    {
+      "id": "objects",
+      "title": {
+        "zh": "静物换景",
+        "en": "Still life in sand"
+      },
+      "brief": {
+        "zh": "给水瓶、音箱和陶瓶换上同一块暖灰色背景。",
+        "en": "Set a bottle, a speaker and a vase against a shared warm backdrop."
+      },
+      "story": {
+        "zh": "先用蓝色水瓶确定冷暖对比，再检查音箱的网孔和陶瓶的细颈。保留原图的透明边缘。",
+        "en": "Set the contrast with the blue bottle. Inspect the grille and the lip of the vase. Preserve the transparent edges."
+      },
+      "cover": "product-background-1.webp",
+      "width": 1254,
+      "height": 1254,
+      "workflows": ["product-background"]
+    },
+    {
+      "id": "prints",
+      "title": {
+        "zh": "浪尖与鸢尾",
+        "en": "Waves and irises"
+      },
+      "brief": {
+        "zh": "比较版画和油画在放大、限色后的笔触变化。",
+        "en": "Compare linework and brushstrokes after enlargement and palette reduction."
+      },
+      "story": {
+        "zh": "从浪尖的留白看起。用同样的参数处理鸢尾花，对照细线与大色块的变化。",
+        "en": "Start with the foam. Repeat the same settings on the irises. Compare thin lines with areas of flat color."
+      },
+      "cover": "palette-1.webp",
+      "width": 600,
+      "height": 403,
+      "workflows": ["palette", "utility_interpolation_image_upscale"]
+    },
+    {
+      "id": "traveller",
+      "title": {
+        "zh": "旅人的威尼斯",
+        "en": "Venice, remembered"
+      },
+      "brief": {
+        "zh": "用透纳笔下的水城和一张人像制作双重曝光海报。",
+        "en": "Build a double exposure from a portrait and Turner’s Venice."
+      },
+      "story": {
+        "zh": "码头出现在肩膀下方，让天空越过发际。检查脸部高光，再用轮廓稿判断人物是否清晰。",
+        "en": "Keep the harbor below the shoulders and the sky above the hairline. Check highlights and compare the silhouette to the line study."
+      },
+      "cover": "blend-1.webp",
+      "width": 1024,
+      "height": 1024,
+      "workflows": ["blend", "light", "print"]
+    },
+    {
+      "id": "matte",
+      "title": {
+        "zh": "发丝与衣领",
+        "en": "Hair and collars"
+      },
+      "brief": {
+        "zh": "在透明背景上检查不同发型和衣领的边缘。",
+        "en": "Inspect fine curls and collars against transparency."
+      },
+      "story": {
+        "zh": "沿着发梢、耳际、衣领依次检查边缘。切换另一张人像，对比毛衣细节。",
+        "en": "Inspect the hair tips, ears and collar, then compare the knitwear on the other subject."
+      },
+      "cover": "cutout-1.webp",
+      "width": 1024,
+      "height": 1024,
+      "workflows": ["cutout"]
+    },
+    {
+      "id": "remaster",
+      "title": {
+        "zh": "三帧修复室",
+        "en": "Three-frame remaster"
+      },
+      "brief": {
+        "zh": "比较两组 128 像素短片和四倍放大结果。",
+        "en": "Compare two 128-pixel clips with their 4× enlargements."
+      },
+      "story": {
+        "zh": "分别暂停在眉毛和衣领处。观察放大后新增的纹理，在连播时检查闪烁。",
+        "en": "Pause on the brows and collar. Inspect added texture and check for flicker on playback."
+      },
+      "cover": "lu-neutral.webp",
+      "width": 1024,
+      "height": 1024,
+      "workflows": ["restore"]
+    },
+    {
+      "id": "distance",
+      "title": {
+        "zh": "画中远近",
+        "en": "Near and far"
+      },
+      "brief": {
+        "zh": "从单幅画面中读出前景与远景。",
+        "en": "Read the distance between foreground and background from a single view."
+      },
+      "story": {
+        "zh": "先看杯沿、勺子和托盘的远近，再看头发与背景的分界。比较遮挡关系和灰度层次。",
+        "en": "Compare the rim, spoon and saucer, then the edge of the hair. Check occlusions against depth values."
+      },
+      "cover": "coffee.png",
+      "width": 600,
+      "height": 400,
+      "workflows": ["depth"]
+    }
+  ],
+  "workflows": {
+    "product-background": {
+      "title": {
+        "zh": "商品换底色",
+        "en": "Product backdrops"
+      },
+      "tip": {
+        "zh": "上传带透明通道的 PNG，调整底色。默认画布为 1254 × 1254，长方形素材请同步修改尺寸。",
+        "en": "Use a transparent PNG. Choose a background color and match the default 1254 × 1254 canvas to your source aspect ratio."
+      },
+      "category": "product_ads",
+      "cover": "product-background-1.webp",
+      "samples": [
+        {
+          "inputs": {
+            "1": "cyan-flask.png"
+          },
+          "outputSha256": "7a4b1aba5b3aeb2e0bc08598bbf75c399fa977c079c002f3375f5347e582e329",
+          "seconds": 0.31,
+          "file": "product-background-1.webp",
+          "decodedSha256": "6364e34ab4146e5ff6f27c1987e0f224bba91f7031a0f16b71bc375dc2b6b9a8"
+        },
+        {
+          "inputs": {
+            "1": "ivory-speaker.png"
+          },
+          "outputSha256": "ea17792aa12c6235e734d64242ec1cac4fbe5bbfe5b16409c0185b4c1bcdaa78",
+          "seconds": 0.26,
+          "file": "product-background-2.webp",
+          "decodedSha256": "9d9a3f5b9f91bdbb017ed005d8b44d3d19c1ec554ef5a7b61729120cb90ba769"
+        },
+        {
+          "inputs": {
+            "1": "amber-vase.png"
+          },
+          "outputSha256": "b9e2310e9c3784f6594ec68632b27d0b6aaac7ac9971bcef8315f5f9e380dc27",
+          "seconds": 0.26,
+          "file": "product-background-3.webp",
+          "decodedSha256": "9bb199f65405eb39e9b0e1464b4a0823aeaad502151b3fdb9126df75b4179cd8"
+        }
+      ],
+      "source": "basic_mask_operations_and_compositing.upstream.json"
+    },
+    "utility_image_stitch": {
+      "title": {
+        "zh": "四图拼接 · 2 × 2",
+        "en": "Expression sheet · 2 × 2"
+      },
+      "tip": {
+        "zh": "依次上传四张方图，按从左到右、从上到下的顺序排版，居中裁为 1024 × 1024。",
+        "en": "Add four squares in reading order. The final sheet is center-cropped to 1024 × 1024."
+      },
+      "category": "image_tool",
+      "cover": "utility_image_stitch.webp",
+      "samples": [
+        {
+          "inputs": {
+            "12": "mei-neutral.webp",
+            "13": "mei-smile.webp",
+            "14": "mei-anger.webp",
+            "15": "mei-surprise.webp"
+          },
+          "outputSha256": "b0c29072e5bcc44a899313cae6980c3f35d919409c86c164b7d474413c5162d2",
+          "seconds": 0.25,
+          "file": "utility_image_stitch.webp",
+          "decodedSha256": "741bde9abcc6b0ef01f76d7b3a1f0993e694ee1a8ec210c9a3666f7d55eb8b7c"
+        },
+        {
+          "inputs": {
+            "12": "lu-neutral.webp",
+            "13": "lu-smile.webp",
+            "14": "lu-anger.webp",
+            "15": "lu-surprise.webp"
+          },
+          "outputSha256": "7e28c6b13920be4325c7cb5a9a9a58502392fd53e20abb1dd8be7e44b3097e07",
+          "seconds": 0.26,
+          "file": "utility_image_stitch-2.webp",
+          "decodedSha256": "4c0a04d99a74783a29b09cdc3a61bc12e3120801c9cf55e259a1d4fed4b351fa"
+        }
+      ],
+      "source": "utility_image_stitch.upstream.json"
+    },
+    "beats": {
+      "title": {
+        "zh": "三镜头节奏预演",
+        "en": "Three-shot animatic"
+      },
+      "tip": {
+        "zh": "用三张图预演停留时间。每张重复 8 帧，默认每秒 6 帧，导出 4 秒无声短片。",
+        "en": "Hold each of three stills for eight frames at 6 fps. Exports a silent four-second cut."
+      },
+      "category": "video_tool",
+      "cover": "beats-1.mp4",
+      "samples": [
+        {
+          "inputs": {
+            "1": "mei-neutral.webp",
+            "2": "mei-surprise.webp",
+            "3": "mei-smile.webp"
+          },
+          "outputSha256": "0ef95f9f9f2d113c9942dabd10e1e5fa850323775a105a1ae9164b2fc6a836bf",
+          "seconds": 0.26,
+          "file": "beats-1.mp4",
+          "decodedSha256": "a69c202a3e0a8a0229bd6134926c219d14ce624d691d7c312942617967f90f6a"
+        },
+        {
+          "inputs": {
+            "1": "lu-neutral.webp",
+            "2": "lu-anger.webp",
+            "3": "lu-surprise.webp"
+          },
+          "outputSha256": "223c1f7d8790302cebfeaf78ce88709d5fd2d06e690c20b9de0285e0446f0f4a",
+          "seconds": 0.26,
+          "file": "beats-2.mp4",
+          "decodedSha256": "05df51bf8412a8d3f46e7b9a45c21b270ce51159ef31e976d6d686fdd8cc3a11"
+        }
+      ]
+    },
+    "bells": {
+      "title": {
+        "zh": "片头音色调整",
+        "en": "Opening chime EQ"
+      },
+      "tip": {
+        "zh": "调整三段均衡和增益后导出 MP3。建议先降低增益，避免峰值削波。",
+        "en": "Adjust three EQ bands and export MP3. Leave headroom to prevent clipping."
+      },
+      "category": "audio",
+      "cover": "mei-smile.webp",
+      "samples": [
+        {
+          "inputs": {
+            "1": "dawn.wav"
+          },
+          "outputSha256": "a68452d68ad014d3f64cc2d6180a63a31daa1a8d7a3bb7f3e4f3b6569d597b9c",
+          "seconds": 0.26,
+          "file": "bells-1.mp3",
+          "decodedSha256": "66a34b61da6e9c4135117c301b465cea0b2f3cc5e38f46b6ab9c46245f9f997b"
+        },
+        {
+          "inputs": {
+            "1": "dusk.wav"
+          },
+          "outputSha256": "2c43bb9ea0cd2e79ea04c29b3ebfda42bd6b7328239a11c3192f0598c04dabc4",
+          "seconds": 0.26,
+          "file": "bells-2.mp3",
+          "decodedSha256": "60b5ec67897aa86cb7d6543474c0694f5019ee1d7186b72c6391cd80100390c2"
+        }
+      ]
+    },
+    "utility_interpolation_image_upscale": {
+      "title": {
+        "zh": "图片放大 · Lanczos",
+        "en": "Lanczos enlargement"
+      },
+      "tip": {
+        "zh": "将宽高各放大两倍。适合检查笔触，无法恢复原图中缺失的纹理。",
+        "en": "Double both dimensions to inspect brushwork. Missing texture cannot be recovered."
+      },
+      "category": "image_tool",
+      "cover": "utility_interpolation_image_upscale.webp",
+      "samples": [
+        {
+          "inputs": {
+            "2": "met-436528.jpg"
+          },
+          "outputSha256": "d89bea69ba772b41683aa08f920b551d0772ded7aab6874c6809f0c33ae668c5",
+          "seconds": 0.26,
+          "file": "utility_interpolation_image_upscale.webp",
+          "decodedSha256": "263bbd53208639cc4ad99b0ede65f788441ee632683ebc7c2bc6580ce71c7d01"
+        },
+        {
+          "inputs": {
+            "2": "met-45434.jpg"
+          },
+          "outputSha256": "f0a3d56a1b2382b3b1dad3e0b164a14de4bd7d805a49d38d881082cd772d8640",
+          "seconds": 0.26,
+          "file": "utility_interpolation_image_upscale-2.webp",
+          "decodedSha256": "ab758d4be8683be5921a2352b7d8b81dc0c5a5b5aad7876e7815f00fb8ba8e7b"
+        }
+      ],
+      "source": "utility_interpolation_image_upscale.upstream.json"
+    },
+    "palette": {
+      "title": {
+        "zh": "版画限色 · 16 色",
+        "en": "16-color print"
+      },
+      "tip": {
+        "zh": "将图像压缩到 16 色。对比有序抖动和无抖动，观察天空中的色阶。",
+        "en": "Reduce the palette to 16 colors. Compare ordered dithering with no dithering on the sky."
+      },
+      "category": "brand_design",
+      "cover": "palette-1.webp",
+      "samples": [
+        {
+          "inputs": {
+            "1": "met-45434.jpg"
+          },
+          "outputSha256": "8424510c41696373917fc9934e63416812ebab5c1ef9606a40d399d168cdbf9a",
+          "seconds": 0.26,
+          "file": "palette-1.webp",
+          "decodedSha256": "06d1a07b2b0165d52d41c64dd9f0fa9e903f931e24b678c1a518de7a783897c5"
+        },
+        {
+          "inputs": {
+            "1": "met-436528.jpg"
+          },
+          "outputSha256": "f503923b24840d8b8b885dbb27d563e5c39f49d0ad6f71008483604523e7041e",
+          "seconds": 0.26,
+          "file": "palette-2.webp",
+          "decodedSha256": "3c1b69700b79778b2726093a728a6e94d0e0aedb88a5d66d06a02b7cd2b9062c"
+        }
+      ]
+    },
+    "light": {
+      "title": {
+        "zh": "光比与明度",
+        "en": "Light and contrast"
+      },
+      "tip": {
+        "zh": "先提亮 4%，再增加 14% 对比度。高光接近纯白时调低提亮系数。",
+        "en": "Raise brightness by 4% and contrast by 14%. Reduce brightness if highlights clip."
+      },
+      "category": "image_tool",
+      "cover": "light-1.webp",
+      "samples": [
+        {
+          "inputs": {
+            "1": "met-437853.jpg"
+          },
+          "outputSha256": "03aab777388107d4a203b0f387174bfb61a132e30ff4c0374e1dcd921295907d",
+          "seconds": 0.26,
+          "file": "light-1.webp",
+          "decodedSha256": "27d95f3d68c1bd805d02cd701fa79aa1ff2cc4a956bac68a4dffb80492319c7a"
+        },
+        {
+          "inputs": {
+            "1": "met-436965.jpg"
+          },
+          "outputSha256": "8ada3a1e4ea8b93a7d1b19b2f064540cc54c5572a8a049ead3492797b0636bf1",
+          "seconds": 0.26,
+          "file": "light-2.webp",
+          "decodedSha256": "82a7d4d67c74a63050c7db77ee74d68c926c86cb1963ebfb717b9e57caa62266"
+        }
+      ],
+      "source": "basic_image_color_adjustment.upstream.json"
+    },
+    "print": {
+      "title": {
+        "zh": "人像轮廓稿",
+        "en": "Portrait outlines"
+      },
+      "tip": {
+        "zh": "从人像中提取黑白轮廓。纹理丰富的画面会产生过多细线。",
+        "en": "Trace portraits in black and white. Detailed textures can produce distracting lines."
+      },
+      "category": "character_fashion",
+      "cover": "print-1.webp",
+      "samples": [
+        {
+          "inputs": {
+            "1": "mei-neutral.webp"
+          },
+          "outputSha256": "8546af9d2471fc696f1d913540e9057f1160bc1a484ffe8951ca2f8a11943a98",
+          "seconds": 0.26,
+          "file": "print-1.webp",
+          "decodedSha256": "aafbb096d2e450a1eb7b26cabd23bfe57b5909a888e94fd1f88703ba6e3095a3"
+        },
+        {
+          "inputs": {
+            "1": "lu-surprise.webp"
+          },
+          "outputSha256": "d48464650a2d304360dcb3ff8b9986fce3970be3f17ff04f0ce02c68ce73820f",
+          "seconds": 0.26,
+          "file": "print-2.webp",
+          "decodedSha256": "02dc33a206dae4c1efa7d41209ca69478d412d3c0f550c560b436b9c155b1939"
+        }
+      ]
+    },
+    "blend": {
+      "title": {
+        "zh": "城市叠影",
+        "en": "City overlay"
+      },
+      "tip": {
+        "zh": "先选人像，再选风景。用亮度平缓的天空衬托五官，避免密集纹理遮住眼睛。",
+        "en": "Add the portrait first and the landscape second. Use quiet skies to keep eyes clear."
+      },
+      "category": "brand_design",
+      "cover": "blend-1.webp",
+      "samples": [
+        {
+          "inputs": {
+            "1": "lu-neutral.webp",
+            "2": "met-437853.jpg"
+          },
+          "outputSha256": "be30978f48463290980a58833fe0be79a188fff19de1e31164ad6f8c1ed876a1",
+          "seconds": 0.26,
+          "file": "blend-1.webp",
+          "decodedSha256": "1fc5286810acf99b87a81065386d548720424939e1d0a421e2d2a8e35a9a7383"
+        }
+      ]
+    },
+    "cutout": {
+      "title": {
+        "zh": "人像抠图 · BiRefNet",
+        "en": "Portrait cutout · BiRefNet"
+      },
+      "tip": {
+        "zh": "保留人物并导出透明图层。检查发丝、耳饰和半透明边缘。",
+        "en": "Extract the subject on transparency. Inspect hair, earrings and translucent edges."
+      },
+      "category": "image_tool",
+      "cover": "cutout-1.webp",
+      "samples": [
+        {
+          "inputs": {
+            "1": "mei-smile.webp"
+          },
+          "outputSha256": "60503a9ba6bd92d0e6917e7d2f9dda143afe5db832704ab68b875aea512adc61",
+          "seconds": 12.91,
+          "file": "cutout-1.webp",
+          "decodedSha256": "6e93cb0530538ecf65985f5a4bd1e63ab1244b7a427c1d81c3f3ee64874c4e45"
+        },
+        {
+          "inputs": {
+            "1": "lu-surprise.webp"
+          },
+          "outputSha256": "ae6ee67e70123967c78c270482775516b3f80159503c07e7725a66e99174dde6",
+          "seconds": 10.98,
+          "file": "cutout-2.webp",
+          "decodedSha256": "db160f6616b94b33e8c7793901d782470463dc2bbe835f67564146411e672d79"
+        }
+      ],
+      "source": "utility_birefnet_remove_background.upstream.json",
+      "model": {
+        "name": "birefnet.safetensors",
+        "directory": "background_removal",
+        "sha256": "9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154",
+        "url": "https://huggingface.co/Comfy-Org/BiRefNet/resolve/884af709e9b795d89dafbf97f29c8d6a2386f5c6/background_removal/birefnet.safetensors"
+      }
+    },
+    "restore": {
+      "title": {
+        "zh": "短片放大 · Real-ESRGAN",
+        "en": "Clip enlargement · Real-ESRGAN"
+      },
+      "tip": {
+        "zh": "逐帧放大四倍。先试三帧小片段，长视频会显著增加内存占用。",
+        "en": "Enlarge frames 4×. Start with the three-frame clip. Long videos can exhaust memory."
+      },
+      "category": "video_tool",
+      "cover": "restore-1.mp4",
+      "samples": [
+        {
+          "inputs": {
+            "2": "mini-1.mp4"
+          },
+          "outputSha256": "143cc95cf4a379df80595a181a8c97db961c2b85335460df362e71badbc9ea1f",
+          "seconds": 5.11,
+          "file": "restore-1.mp4",
+          "decodedSha256": "4a220f2f3292ae5392610a880b3841b936c316a46de9df98c0af5c9165fa1033"
+        },
+        {
+          "inputs": {
+            "2": "mini-2.mp4"
+          },
+          "outputSha256": "082316d3e0cd0fbe52d217743df983b3265e9e993576c99e29ce8f154aa1b3bb",
+          "seconds": 4.34,
+          "file": "restore-2.mp4",
+          "decodedSha256": "9e2ef7f5180a7709ed02fa6f5e1abc02749d7f68c06be50cd74b16744bd7b179"
+        }
+      ],
+      "source": "utility-gan_upscaler.upstream.json",
+      "model": {
+        "name": "RealESRGAN_x4plus.safetensors",
+        "directory": "upscale_models",
+        "sha256": "37f9a931c215f040aa6d50f711f2cb115f713c46df1d0d6469a8bd7bfe9a60bb",
+        "url": "https://huggingface.co/Comfy-Org/Real-ESRGAN/resolve/5fd49b7b278836f48af63ecd314d0f98ab336105/RealESRGAN_x4plus.safetensors"
+      }
+    },
+    "depth": {
+      "title": {
+        "zh": "单图景深 · DA3",
+        "en": "Monocular depth · DA3"
+      },
+      "tip": {
+        "zh": "从单幅画面估计相对远近。灰度值不能作为实际距离。",
+        "en": "Estimate relative depth from one view. Gray values do not measure distance."
+      },
+      "category": "image_tool",
+      "cover": "depth-1.webp",
+      "samples": [
+        {
+          "inputs": {
+            "1": "coffee.png"
+          },
+          "outputSha256": "502dc9765ca613bdeaca8a1a117bb13977330391409e7e192f3afe5a2487250b",
+          "seconds": 1.61,
+          "file": "depth-1.webp",
+          "decodedSha256": "6ce7e799deb8b7a2c8457daeea3608f483c4a775955a46c5c2c33ab7377c4e3f"
+        },
+        {
+          "inputs": {
+            "1": "mei-neutral.webp"
+          },
+          "outputSha256": "4ceb9d777dd3d4f23774a8658ea0f169115bd18479d19b1a9cf7538dd3f60ca4",
+          "seconds": 2.07,
+          "file": "depth-2.webp",
+          "decodedSha256": "775e6d1e42d3bb97d2fc6bac4b33391e920b4e2cd4dc6d2bb26a2b36cb9cca5e"
+        }
+      ],
+      "source": "utility_depth_anything3_image_depth_estimation.upstream.json",
+      "model": {
+        "name": "depth_anything_3_mono_large.safetensors",
+        "directory": "geometry_estimation",
+        "sha256": "9b44eda5bedba5b4e125686fdb79d1db309c1b9785277576eb930f885b008f96",
+        "url": "https://huggingface.co/Comfy-Org/Depth-Anything-3/resolve/8265be070134dc7459217308cdc03109bde199b0/geometry_estimation/depth_anything_3_mono_large.safetensors"
+      }
+    }
+  },
+  "files": {
+    "LICENSE": "5dccd61c80c847cd6b22fa98124010163ab8646e573557a16a5cae31122f2056",
+    "SOURCES.md": "d9c6a6f4fda5466e40e666bb7bba8cc02373669a33c909b5c53c2a19efafd091",
+    "amber-vase.png": "ee8dc51a6b1fdb454149933dbfa1924046aa86074b794fa51d37d69f3cd05732",
+    "basic_image_color_adjustment.upstream.json": "b5aec18acadba02631e9ef4449023527277fe4da7bd506ad827123d7b599a920",
+    "basic_mask_operations_and_compositing.upstream.json": "8873d1f10ab2170860f062cb2308a20869d3473a51eb906f7f1c2e0f1721d6c2",
+    "beats-1.mp4": "0ef95f9f9f2d113c9942dabd10e1e5fa850323775a105a1ae9164b2fc6a836bf",
+    "beats-2.mp4": "223c1f7d8790302cebfeaf78ce88709d5fd2d06e690c20b9de0285e0446f0f4a",
+    "beats.json": "ee80b30f27bb7f417694b1108e4c99be5d7ffa1645710a09c5f6aad77495611b",
+    "bells-1.mp3": "a68452d68ad014d3f64cc2d6180a63a31daa1a8d7a3bb7f3e4f3b6569d597b9c",
+    "bells-2.mp3": "2c43bb9ea0cd2e79ea04c29b3ebfda42bd6b7328239a11c3192f0598c04dabc4",
+    "bells.json": "cb7c04b72debe57f35736f1b5714a335eb93f035aef3e91c4ddd09a8b47ab2e2",
+    "blend-1.webp": "83c8509e161b416d640cbce5f39fd22929d36656da937953063e3f06048b015c",
+    "blend.json": "e8ef3408c15fc0d47152b7a4940ada906fa09c2908cca7a79f1d98f029b83edb",
+    "coffee.png": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+    "cutout-1.webp": "5f0df0e08ffab3372b6aed1f07539cb882433f2e79d09311ad3e78db776b9400",
+    "cutout-2.webp": "af41f3be0110d7acfb31e419728ba8a1b6747eeef070831964cd924bee3c67a0",
+    "cutout.json": "6c6fec2dc0f18f2c42071569a4185152288c44352e212f32973a30ebd24eb9d6",
+    "cyan-flask.png": "89908e04375c40da1e423dc2a0ae9533773decada7f1fbce0c4e3c26bbc6d624",
+    "dawn.wav": "6894371b11b228af0700f994950870785eab363d2fa0fec9e3fc2edd785f5981",
+    "depth-1.webp": "2723aba4e23212c664f3e3d08e7aa8e839f58130c7e935d7cb1f0267d76d35a5",
+    "depth-2.webp": "4519366adca186dd7014e4594e5c3e9475e4ac9541614176a57a5f422c60a21f",
+    "depth.json": "716229a63d850164521195f253188306f2f6887cf794b9747e0cb4752dfaa9e2",
+    "dusk.wav": "9e02cda8c8f1b699e2aab1d41c29634663b8b8e74758a77c5cd34dd39d1c6288",
+    "ivory-speaker.png": "11d00edeba560e582dd8d21beb2e9dc81d79fdf836c18217831548bbe71f6b4a",
+    "light-1.webp": "a6947ab9fc4f57dec9e61d1efb63ddff9b42cfcf90b0bd71ec535ed2fb1cb404",
+    "light-2.webp": "bc694218b76f53ea2407eb5a083348384ec6ecb81c9b3b56477d7993e2d8601d",
+    "light.json": "096fd16f97ffdb063a72b9d83605dbec528da08cad85de1e9a04cfeca482c32b",
+    "lu-anger.webp": "9d69a93154df53a8bccd669606245b2930d0e4f4e08905bc3b7144fdb24a9982",
+    "lu-neutral.webp": "1000fb1bf524c10e3e7af898194be185ab80e13c3279b7db5985b44804721d8b",
+    "lu-smile.webp": "701cf4333e3f721bdfad6e3c115998e6453f0f267c9ce5f7717014f78392e527",
+    "lu-surprise.webp": "9c9acfe52050e3223f9b63a563434f4e127a0d17beab16c49a7910b140ea1cf9",
+    "mei-anger.webp": "372ceed22741914df3b659b0cfda159e4b4d11feae07935623592cc1f255d1c4",
+    "mei-neutral.webp": "34bc570ca43288142b7f4647a90a5cc0cd997d72fb8a2decd588a1404df10805",
+    "mei-smile.webp": "38b6676b62106cb2c064c54395e1247c66e1f154dacbba8ceb026ff2f3ca7fd5",
+    "mei-surprise.webp": "9e08bf9a49c224ffedae237712f34c768b28db6c9747b068207c265197939b45",
+    "met-436528.jpg": "2df23777df020586fddefd46891b24ae5eda2094b6b2e5d03a12c236eed4f248",
+    "met-436965.jpg": "a3fb8768269a7d778d07b5e958ac10825e34d2213361ccf53a2996b35e3117ba",
+    "met-437853.jpg": "6f1c4b129cc7302098a4bfc3c835e5b932c3b0fa8566544bdb54a694ab4c7656",
+    "met-45434.jpg": "b76ccf0710b8e4b32e778a45e5398a0cf4777994523116f994a0430f4ee6a841",
+    "mini-1.mp4": "f2002bc16c1ca36777a5906fc0dac4ebb12947057140d1f33e44dc6412f1e220",
+    "mini-2.mp4": "6afe48f9cf5b12a0b1a123298145963cb067abc75ecd4c1c33c18fc7e6732cb2",
+    "palette-1.webp": "3896d06be8d7002ce8b38e2e286d152d404b2de6f005c9bca1d4933fc9ea7ecc",
+    "palette-2.webp": "b99bba0e1412bf48ea06d892aff34eeacbf9d6ab92bcf42c3db19d86c6c7f2fb",
+    "palette.json": "5636850fa5d1ce4f4b477b566482ab0c587ccaeaf93adb1b5e8c4c07eb381185",
+    "print-1.webp": "dc9f008cd92c08f72966596c586c617e27618df579bd8646ff6590c16ac0fd64",
+    "print-2.webp": "8f228efd2ff9a5a4e4219317d99f8ea4c8e7fb8b2e6ac4a437b6462fc41ece2c",
+    "print.json": "f79f97efd42d959090786573575f38c45dccd22937f4d6e08fadf1183e82cf65",
+    "product-background-1.webp": "42e625df455febff5bbaf7d09dd2c214942c62c0dcc3fa6bdb4a293ff97093c2",
+    "product-background-2.webp": "8604d0efc8a551ca6ff3bcd7000b2974326907690efde5cb07436e30d5aeebb0",
+    "product-background-3.webp": "b244758ae98c555533bace13565f50517fdb2ef85fd808e58a0a209fd63dbab4",
+    "product-background.json": "5c8a0331b16de030c930f7b2e4f354a00ba97caf736107f75b1b511f1940b795",
+    "restore-1.mp4": "143cc95cf4a379df80595a181a8c97db961c2b85335460df362e71badbc9ea1f",
+    "restore-2.mp4": "082316d3e0cd0fbe52d217743df983b3265e9e993576c99e29ce8f154aa1b3bb",
+    "restore.json": "fcf440f341324ebd75094a10138959bae9d70328a6d974906fc6314df41a286a",
+    "utility-gan_upscaler.upstream.json": "75d5806d70b01926d54afe227ae32c97e2399ea3ad2b34c473dbec3f9ec01c8d",
+    "utility_birefnet_remove_background.upstream.json": "6ab1e7d2335a562542802bf6a6411c6ad64e17e9916b47f4b619bc1e3fdf2140",
+    "utility_depth_anything3_image_depth_estimation.upstream.json": "42666ae9745bffa7dc5593a610cd2d642e6edfb034aa8436794ceb5159881020",
+    "utility_image_stitch-2.webp": "471cc47b9e861ac3b476de16a34fd259699247acfe6edeef641551c3afe86c07",
+    "utility_image_stitch.json": "f6254f3246169e1314f4a1fe3fba34df5b429ad1eb0f33f6194d41276ba5d012",
+    "utility_image_stitch.upstream.json": "d00b088bdba0d456b008b59f65643fc6cb1d3f825a242b6ef7d696897cd521c4",
+    "utility_image_stitch.webp": "26dfa072cfbf96ff3e7b7398eec3650573cde2a21f00f7e49e9fe8be2f91793a",
+    "utility_interpolation_image_upscale-2.webp": "738a240e9072c571870c34e3e04639a4d8c0887a0d6de06fa796b65884857ecd",
+    "utility_interpolation_image_upscale.json": "bbc4554b7b7bccfc23b30bfae982f8108ad0c3da5b2dc4d03723e5b411ba5707",
+    "utility_interpolation_image_upscale.upstream.json": "65493061d970f172dfc43aec7fd407f920f7232f7a4ffe3cd3a5f521f28278c5",
+    "utility_interpolation_image_upscale.webp": "80a7a1c7f67bdada7fe36ae40f5bc18dcf1842fbad2fe854311bf692899af749"
+  }
+}

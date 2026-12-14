@@ -1,0 +1,22 @@
+{
+  "pattern": "{apps,packages,integrations,libs,tooling}/**/*",
+  "format": ["javascript", "typescript", "tsx", "python", "css"],
+  "ignore": [
+    "**/node_modules/**",
+    "**/.venv/**",
+    "**/dist/**",
+    "**/build/**",
+    "apps/desktop/runtime/**",
+    "apps/desktop/target/**",
+    "apps/desktop/gen/**",
+    "**/coverage/**",
+    "**/tests/**",
+    "**/*.test.*",
+    "**/*.d.ts"
+  ],
+  "mode": "weak",
+  "minLines": 8,
+  "minTokens": 60,
+  "failOnEmpty": true,
+  "reporters": ["console"]
+}

@@ -1,0 +1,83 @@
+name: Desktop installers
+
+on:
+  workflow_call:
+    inputs:
+      platform:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: 选择安装包
+        type: choice
+        options:
+          - windows-2022
+          - macos-15
+        default: windows-2022
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    if: inputs.platform == 'windows-2022' || inputs.platform == 'macos-15'
+    runs-on: ${{ inputs.platform }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - name: 安装构建工具
+        run: |
+          npm install --global pnpm@12.21.0
+          python -m pip install uv==0.11.23
+          uv python install 3.12
+          rustup default stable
+      - name: 安装 Windows 静态媒体工具
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'ffmpeg.zip'
+          $destination = Join-Path $env:RUNNER_TEMP 'ffmpeg'
+          Invoke-WebRequest -Uri 'https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-9.1-essentials_build.zip' -OutFile $archive
+          if ((Get-FileHash -Path $archive -Algorithm SHA256).Hash -ne 'b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd') {
+            throw 'FFmpeg 压缩包校验失败'
+          }
+          Expand-Archive -Path $archive -DestinationPath $destination
+          (Get-ChildItem -Path $destination -Recurse -Filter ffmpeg.exe -File).DirectoryName | Out-File -FilePath $env:GITHUB_PATH -Append
+      - name: 安装 macOS 媒体工具
+        if: runner.os == 'macOS'
+        run: brew install ffmpeg
+      - name: 构建并验证安装包
+        run: |
+          pnpm install --frozen-lockfile
+          uv run --locked --all-packages pytest -q apps/desktop/test_desktop.py
+          pnpm desktop:build
+      - name: 验证 Windows 安装后的运行环境
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $destination = Join-Path $env:RUNNER_TEMP 'comfyshop-install'
+          $installer = (Get-Item -Path 'apps/desktop/dist/*-setup.exe').FullName
+          $install = Start-Process -FilePath $installer -ArgumentList @('/S', "/D=$destination") -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw '安装失败' }
+          python tooling/check-desktop.py (Join-Path $destination 'runtime')
+      - name: 核对最终安装包并保存组件清单
+        run: python tooling/release.py --desktop
+      - uses: actions/upload-artifact@v4
+        with:
+          name: comfyshop-personal-${{ inputs.platform }}
+          path: |
+            apps/desktop/dist/*.dmg
+            apps/desktop/dist/*.exe
+            apps/desktop/dist/*.sha256
+            apps/desktop/dist/*.components.json
+          if-no-files-found: error
+          compression-level: 0

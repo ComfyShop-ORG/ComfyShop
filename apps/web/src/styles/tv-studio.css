@@ -1,0 +1,186 @@
+.ui-dialog.tv-role-dialog {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: min(1152px, calc(var(--ui-dialog-width) - var(--space-10)));
+  height: min(820px, calc(var(--ui-dialog-height) - var(--space-10)));
+  padding: var(--space-5);
+  gap: var(--space-4);
+  overflow: hidden;
+}
+.tv-studio-header,
+.tv-studio-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.tv-studio-header h2 {
+  margin: 0 auto 0 0;
+  font-size: var(--font-lg);
+  font-weight: var(--font-medium);
+}
+.tv-studio-body {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  min-height: 0;
+  gap: var(--space-5);
+}
+.tv-studio-body figure {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: var(--ui-panel-raised);
+  border-radius: var(--radius-default);
+  overflow: hidden;
+}
+.tv-studio-body figure img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.tv-studio-body figure[data-example='true'] img {
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+.tv-studio-body figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: var(--space-6) var(--space-4) var(--space-3);
+  color: var(--color-on-media);
+  background: linear-gradient(var(--color-clear), var(--color-overlay));
+  text-align: center;
+  font-size: var(--font-sm);
+}
+.tv-studio-panel,
+.tv-studio-panel section:not([hidden]),
+.tv-studio-scroll,
+.tv-studio-fields,
+.tv-studio-intro {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  gap: var(--space-3);
+}
+.tv-studio-panel section:not([hidden]),
+.tv-studio-scroll {
+  flex: 1;
+}
+.tv-studio-panel section[hidden] {
+  display: none;
+}
+.tv-studio-scroll {
+  display: block;
+  overflow: auto;
+  contain: layout paint;
+  overscroll-behavior: contain;
+  padding: var(--space-1);
+}
+.tv-studio-fields {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.tv-studio-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.tv-studio-options > div:not([data-kind='boolean']) {
+  grid-column: 1/-1;
+}
+.tv-studio-options [data-kind='boolean'] .ui-field {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  min-height: var(--size-control);
+}
+.tv-studio-options .ui-checkbox {
+  order: -1;
+}
+.tv-studio-fields summary {
+  padding-block: var(--space-3);
+  font-size: var(--font-sm);
+  cursor: pointer;
+}
+.tv-studio-intro {
+  margin: auto;
+  align-items: flex-start;
+}
+.tv-studio-intro h3,
+.tv-studio-intro p {
+  margin: 0;
+}
+.tv-studio-ref {
+  position: relative;
+  width: var(--space-16);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-default);
+}
+.tv-studio-ref img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tv-studio-ref .ui-button {
+  position: absolute;
+  inset: 0 0 auto auto;
+}
+.tv-studio-panel footer {
+  justify-content: flex-end;
+}
+.tv-studio-panel .form-error {
+  margin: 0;
+  max-height: 8em;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .ui-dialog.tv-role-dialog {
+    width: calc(var(--ui-dialog-width) - var(--space-4));
+    height: calc(var(--ui-dialog-height) - var(--space-4));
+    padding: var(--space-3);
+    gap: var(--space-2);
+  }
+  .tv-studio-header .tv-studio-row {
+    order: 1;
+    flex-basis: 100%;
+    gap: 0;
+  }
+  .tv-studio-header .tv-studio-row button {
+    flex: auto;
+    padding-inline: var(--space-1);
+  }
+  .tv-studio-panel footer .ui-button {
+    flex: auto;
+    padding-inline: var(--space-1);
+  }
+  .tv-studio-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, min(25dvh, 33%)) minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+  .tv-studio-body figure[data-example='true'] img {
+    object-fit: contain;
+    object-position: center;
+  }
+  .tv-studio-panel section:not([hidden]),
+  .tv-studio-panel {
+    gap: var(--space-2);
+  }
+  .tv-studio-body figcaption {
+    text-align: start;
+    padding: var(--space-3) var(--space-2) var(--space-1);
+  }
+}
+@media (max-height: 540px) and (max-width: 760px) {
+  .tv-studio-body {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .tv-studio-body figure {
+    display: none;
+  }
+}

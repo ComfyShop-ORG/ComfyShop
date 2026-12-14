@@ -1,0 +1,23 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "met-45434.jpg"
+    }
+  },
+  "2": {
+    "class_type": "ImageQuantize",
+    "inputs": {
+      "image": ["1", 0],
+      "colors": 16,
+      "dither": "bayer-4"
+    }
+  },
+  "3": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": ["2", 0],
+      "filename_prefix": "ComfyShop"
+    }
+  }
+}

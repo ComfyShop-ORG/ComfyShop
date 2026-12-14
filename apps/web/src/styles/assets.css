@@ -1,0 +1,31 @@
+.asset-library-tools {
+  justify-content: flex-start;
+}
+.asset-library-tools > .ui-search-field {
+  flex: 1 1 calc(var(--size-search-field) / 2);
+  max-width: var(--size-search-field);
+}
+@container toolbar (max-width: 400px) {
+  .asset-library-tools > .ui-search-field {
+    flex-basis: calc(var(--size-touch) * 3);
+  }
+}
+.asset-library-tools > .ui-file {
+  margin-inline-start: auto;
+}
+.asset-library-preview {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  justify-items: center;
+  align-items: safe center;
+  background: var(--color-canvas);
+}
+.asset-library-preview > .preview-image,
+.asset-library-preview > .video-preview,
+.asset-library-preview > .video-preview > video {
+  max-height: 100%;
+}
+.asset-library-preview > .video-preview,
+.asset-library-preview > .video-preview > video {
+  height: 100%;
+}

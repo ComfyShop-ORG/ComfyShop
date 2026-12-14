@@ -1,0 +1,64 @@
+name: Showcase
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 通过检查后部署到 GitHub Pages
+        required: true
+        type: boolean
+        default: false
+      site_url:
+        description: 可选的公开 HTTPS 地址，用于分享卡片和站点地图
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - name: Build and test the offline site
+        env:
+          COMFYSHOP_SITE_URL: ${{ inputs.site_url }}
+        run: |
+          corepack enable
+          python -m pip install uv==0.11.23
+          pnpm install --frozen-lockfile
+          uv sync --locked --all-packages
+          uv run --all-packages playwright install --with-deps --only-shell chromium
+          pnpm site:build
+          pnpm site:test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ComfyShop-site
+          path: apps/web/showcase/dist/ComfyShop-site.zip
+          if-no-files-found: error
+      - uses: actions/upload-pages-artifact@v3
+        if: inputs.publish && github.ref == 'refs/heads/main'
+        with:
+          path: apps/web/showcase/dist/site
+
+  publish:
+    if: inputs.publish && github.ref == 'refs/heads/main'
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

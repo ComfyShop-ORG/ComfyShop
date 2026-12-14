@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security reporting · 安全报告
+    url: https://github.com/ComfyShop-ORG/ComfyShop/blob/main/SECURITY.md
+    about: Use the private reporting instructions · 安全细节请私下报告
+  - name: First contribution · 首次贡献
+    url: https://github.com/ComfyShop-ORG/ComfyShop/blob/main/CONTRIBUTING.md
+    about: Small tasks and development setup · 入门任务与开发环境

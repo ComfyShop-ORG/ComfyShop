@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+Start ComfyUI locally and check the connection in Personal.
+
+00:00:05.000 --> 00:00:11.000
+Browse real samples in Featured cases.
+
+00:00:11.000 --> 00:00:17.000
+Open Still life in sand. Check the PNG and canvas requirements.
+
+00:00:17.000 --> 00:00:24.000
+Import the project, media, workflow and TV canvas together.
+
+00:00:24.000 --> 00:00:29.000
+Open the workflow linked to this project.
+
+00:00:29.000 --> 00:00:35.000
+The graph supplies the default parameters.
+
+00:00:35.000 --> 00:00:41.000
+Choose a transparent product image, such as the blue bottle.
+
+00:00:41.000 --> 00:00:50.000
+Submit once. The worker runs ComfyUI and returns the result.
+
+00:00:50.000 --> 00:00:55.000
+Check the bottle edges against the new background.
+
+00:00:55.000 --> 00:01:00.000
+Close the workflow. Your project and run history are saved.

@@ -1,0 +1,122 @@
+/* 弹框标题、表单操作和字段反馈由各入口共用。 */
+.compact-dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.compact-dialog-heading h2 {
+  margin: 0;
+  font-size: var(--font-lg);
+  font-weight: var(--font-medium);
+}
+/* 顶边固定在视口上部，出现校验提示时向下延伸，标题和输入框不跳动。 */
+.form-dialog {
+  --ui-dialog-top-offset: calc(var(--ui-dialog-height) * 0.18);
+}
+.form-dialog-reason {
+  margin: calc(-1 * var(--space-4)) 0 var(--space-5);
+}
+.form-dialog-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-7);
+}
+.form-dialog-heading .ui-logo-mark,
+.form-dialog-heading > svg {
+  width: var(--size-dialog-icon);
+  height: var(--size-dialog-icon);
+}
+.form-dialog-heading h2 {
+  margin: 0;
+  font-size: var(--font-xl);
+  font-weight: var(--font-medium);
+}
+.form-dialog-heading > .ui-icon-button {
+  margin-inline-start: auto;
+  align-self: flex-start;
+}
+.form-dialog form {
+  display: grid;
+  gap: var(--space-4);
+}
+.form-dialog-lead {
+  margin: calc(-1 * var(--space-2)) 0 0;
+}
+.dialog-actions,
+.compact-dialog-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+.dialog-actions {
+  margin-top: var(--space-2);
+}
+.dialog-actions > p {
+  margin: 0 auto 0 0;
+}
+.dialog-actions > .text-button {
+  margin-inline-end: auto;
+}
+/* 文字按钮：「注册账号」「忘记密码」等次要操作，与字段左缘或标题右缘对齐。 */
+.text-button.ui-button {
+  padding-inline: 0;
+  gap: var(--space-1);
+}
+.text-button.ui-button:hover:where(:not(:disabled)) {
+  background: var(--color-clear);
+}
+.dialog-submit.ui-button {
+  min-width: var(--size-dialog-submit);
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.dialog-notice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: var(--line-thin) solid var(--color-border);
+  border-radius: var(--radius-default);
+  background: var(--ui-panel-raised);
+  font-size: var(--font-sm);
+  line-height: var(--font-line);
+}
+.dialog-notice p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.dialog-notice p + p {
+  margin-top: var(--space-2);
+}
+.dialog-notice-icon {
+  display: grid;
+  place-items: center;
+  width: var(--space-8);
+  height: var(--space-8);
+  border-radius: var(--radius-default);
+  color: var(--color-muted);
+}
+.form-error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--font-sm);
+  animation: ui-rise var(--motion-normal) cubic-bezier(0.16, 1, 0.3, 1);
+}
+.form-hint {
+  color: var(--color-muted);
+  font-size: var(--font-sm);
+  overflow-wrap: anywhere;
+}
+.field-with-action {
+  display: flex;
+  min-width: 0;
+  gap: var(--space-1);
+}
+.field-with-action > :is(.ui-input, .ui-select-trigger) {
+  flex: 1;
+  min-width: 0;
+}

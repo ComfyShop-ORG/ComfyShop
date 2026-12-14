@@ -1,0 +1,13 @@
+pnpm-lock.yaml
+uv.lock
+node_modules/
+dist/
+.turbo/
+.venv/
+.openai/
+apps/desktop/gen/
+apps/desktop/runtime/
+apps/desktop/target/
+
+# 保留上游模板的原始字节，以便核对来源。
+apps/desktop/starters/*.upstream.json

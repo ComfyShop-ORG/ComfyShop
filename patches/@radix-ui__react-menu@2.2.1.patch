@@ -1,0 +1,26 @@
+diff --git a/dist/index.js b/dist/index.js
+index 16093978940f31b3c2e0947caf971b764f0ca454..81218bab3d10b990df4f56eb59965ed7a9065761 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -307,7 +307,7 @@ var MenuContentImpl = /* @__PURE__ */ React.forwardRef(
+       __name(updateSearch, "updateSearch");
+       updateSearch(search);
+       if (newItem) {
+-        setTimeout(() => newItem.focus());
++        queueMicrotask(() => newItem.focus());
+       }
+     }, "handleTypeaheadSearch");
+     React.useEffect(() => {
+diff --git a/dist/index.mjs b/dist/index.mjs
+index 10ac48bd44116ba4ce0f131020b7d13a3a65cb0e..e6a81cb4dc1ec8cfa4e4d851cd15f6580f323318 100644
+--- a/dist/index.mjs
++++ b/dist/index.mjs
+@@ -246,7 +246,7 @@ var MenuContentImpl = /* @__PURE__ */ React.forwardRef(
+       __name(updateSearch, "updateSearch");
+       updateSearch(search);
+       if (newItem) {
+-        setTimeout(() => newItem.focus());
++        queueMicrotask(() => newItem.focus());
+       }
+     }, "handleTypeaheadSearch");
+     React.useEffect(() => {

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "tasks": {
+    "@comfyshop/tokens#build": { "cache": false, "outputs": ["dist/**"] },
+    "build": {
+      "dependsOn": ["^build"],
+      "passThroughEnv": ["COMFYSHOP_MODEL_CACHE", "COMFYSHOP_MODEL_OFFLINE"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/apps/api/src/comfyshop_api/core/languages.json",
+        "$TURBO_ROOT$/integrations/skills/comfyshop/**/*.md"
+      ],
+      "outputs": ["dist/**"]
+    },
+    "dev": { "cache": false, "persistent": true }
+  }
+}

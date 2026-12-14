@@ -1,0 +1,239 @@
+/* 工作流目录：筛选、排序、媒体卡片和空状态。 */
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: center;
+}
+.filter-group .ui-button {
+  min-width: 56px;
+}
+.catalog-query {
+  min-width: 0;
+  max-width: min(100%, var(--size-search-field));
+}
+.catalog-query > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.catalog-sort {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+}
+.media-card {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-default);
+  background: var(--ui-panel-surface);
+}
+.media-card--compact {
+  overflow: visible;
+  background: var(--color-clear);
+}
+.media-card-open {
+  position: relative;
+  width: 100%;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  white-space: normal;
+  color: var(--color-text);
+  text-align: left;
+  text-decoration: none;
+}
+.media-card-open:hover {
+  background: var(--color-clear);
+  color: var(--color-text);
+}
+.media-card-open:has(> .media-card-surface:only-child):focus-visible::before {
+  color: var(--color-on-media);
+  box-shadow: 0 0 0 var(--line-thin) var(--color-media-surface);
+}
+.media-card--compact > .media-card-open {
+  overflow: visible;
+}
+.media-card-surface {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-default);
+}
+.media-card-surface > img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  transition:
+    transform var(--motion-normal),
+    opacity var(--motion-fast);
+}
+.media-card-surface > img:not([data-loaded='true']) {
+  opacity: 0;
+}
+.media-card-surface--thumbnail {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--ui-panel-raised);
+}
+.media-card-surface--thumbnail > :is(img, .media-placeholder) {
+  width: 100%;
+  height: 100%;
+}
+.media-card-thumbnail-title {
+  display: block;
+  padding: var(--space-2) 0 var(--space-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-sm);
+  font-weight: var(--font-medium);
+}
+.media-card-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--motion-normal),
+    opacity var(--motion-normal);
+}
+.media-card-video[data-visible='true'] {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .media-card-open:hover .media-card-surface > :is(img, .media-card-video) {
+    transform: scale(1.02);
+  }
+}
+.media-card-caption {
+  --caption-fade-height: var(--space-6);
+  position: absolute;
+  inset: auto 0 0;
+  padding: var(--caption-fade-height) var(--space-4) var(--space-3);
+  background: linear-gradient(
+    var(--color-clear),
+    var(--color-overlay) var(--caption-fade-height),
+    var(--color-scrim)
+  );
+  color: var(--color-on-media);
+  display: grid;
+  gap: var(--space-1);
+}
+.media-card-caption > strong {
+  font-size: var(--font-base);
+  font-weight: var(--font-medium);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* 封面与说明共用一格。矮封面下方按实际行数补足高度，标题避开右上角操作。 */
+.workflow-card:has(.media-card-action) .media-card-surface {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--color-media-surface);
+}
+.workflow-card:has(.media-card-action)
+  :is(.media-card-surface > img, .media-placeholder, .media-card-caption) {
+  grid-area: 1 / 1;
+}
+.workflow-card:has(.media-card-action) .media-card-caption {
+  position: relative;
+  align-self: end;
+  margin-top: calc(var(--size-touch) + var(--space-4) - var(--caption-fade-height));
+}
+.media-card-author {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: var(--space-2);
+  color: var(--color-on-media-muted);
+  font-size: var(--font-xs);
+  font-weight: var(--font-regular);
+}
+.media-card-author > svg,
+.media-card-author > span:last-child:not(:first-child) {
+  margin-left: auto;
+}
+.media-card-author > svg {
+  opacity: 0;
+}
+.profile-name,
+.media-card-output {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.media-card-dimensions {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.media-card:hover .media-card-author > svg,
+.media-card:focus-within .media-card-author > svg {
+  opacity: 1;
+}
+.media-glass {
+  --color-hover: var(--color-media-hover);
+  --color-text: var(--color-on-media);
+  --ui-surface-base: var(--color-media-surface);
+  --ui-glass-tint: var(--color-overlay);
+  --ui-glass-blur: var(--blur-media-glass);
+  --ui-glass-filter: var(--ui-glass-base-filter) brightness(calc(1 - var(--ui-glass-scale) * 0.2));
+}
+.media-glass:where(:not(.video-controls)) {
+  --ui-surface-rim: none;
+}
+/* 媒体上的小标记和操作在默认强度只压暗背景。 */
+:where(html:not([data-glass-above-default])) .media-glass:where(:not(.video-controls)) {
+  --ui-glass-filter: none;
+}
+.media-card-action {
+  position: absolute;
+  right: var(--space-3);
+  top: var(--space-3);
+  color: var(--color-on-media);
+  opacity: 0;
+}
+.media-card:hover .media-card-action,
+.media-card:focus-within .media-card-action,
+.media-card-action[aria-pressed='true'] {
+  opacity: 1;
+}
+.media-card-kind {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  color: var(--color-on-media);
+  font-size: var(--font-xs);
+}
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--size-empty-state);
+  padding: var(--space-4);
+  color: var(--color-muted);
+  font-size: var(--font-sm);
+  text-align: center;
+}
+.empty-state p {
+  margin: 0;
+}
+.inline-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  color: var(--color-muted);
+}

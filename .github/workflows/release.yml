@@ -1,0 +1,170 @@
+name: Release candidate
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 与客户端和更新记录一致的版本号（含 v）
+        type: string
+        required: true
+      draft:
+        description: 生成 GitHub 预发布草稿（保持未发布）
+        type: boolean
+        default: false
+      publish_images:
+        description: 将通过自检的两种架构镜像推送到 GHCR
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-candidate
+  cancel-in-progress: false
+
+jobs:
+  version:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - name: Validate release inputs
+        env:
+          TAG: ${{ inputs.version }}
+          EXTERNAL: ${{ inputs.draft || inputs.publish_images }}
+        run: |
+          python tooling/release.py --tag "$TAG"
+          if [ "$EXTERNAL" = true ]; then
+            test ! -e .forgejo
+            test ! -e .openai
+          fi
+
+  checks:
+    needs: version
+    uses: ./.github/workflows/ci.yml
+    with:
+      release_assets: true
+
+  desktop:
+    needs: version
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [macos-15, windows-2022]
+    uses: ./.github/workflows/desktop.yml
+    with:
+      platform: ${{ matrix.platform }}
+
+  image:
+    needs: version
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            arch: amd64
+          - os: ubuntu-24.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and test native image
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          docker build --pull --platform "linux/$ARCH" -t "comfyshop:$ARCH" .
+          python3 tooling/check-image.py "comfyshop:$ARCH" --arch "$ARCH" --benchmark
+          COMFYSHOP_IMAGE="comfyshop:$ARCH" docker compose -f compose.image.yaml config --quiet
+      - if: inputs.publish_images
+        run: docker save -o "${{ matrix.arch }}.tar" "comfyshop:${{ matrix.arch }}"
+      - uses: actions/upload-artifact@v4
+        if: inputs.publish_images
+        with:
+          name: image-${{ matrix.arch }}
+          path: ${{ matrix.arch }}.tar
+          retention-days: 1
+          if-no-files-found: error
+
+  bundle:
+    needs: [checks, desktop, image]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: comfyshop-*
+          merge-multiple: true
+          path: verified
+      - name: Verify both installers and case packs, then assemble assets
+        env:
+          TAG: ${{ inputs.version }}
+        run: |
+          python tooling/release.py --tag "$TAG" --source verified
+          cd dist/release
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-candidate
+          path: dist/release/*
+          compression-level: 0
+          if-no-files-found: error
+
+  registry:
+    needs: bundle
+    if: inputs.publish_images
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: image-*
+          merge-multiple: true
+      - name: Publish the tested images without rebuilding
+        env:
+          REGISTRY_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.version }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY@L}:$TAG"
+          echo "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for arch in amd64 arm64; do
+            docker load -i "$arch.tar"
+            docker tag "comfyshop:$arch" "$image-$arch"
+            docker push "$image-$arch"
+          done
+          docker buildx imagetools create -t "$image" "$image-amd64" "$image-arm64"
+          docker buildx imagetools inspect "$image"
+
+  draft:
+    needs: bundle
+    if: inputs.draft
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-candidate
+          path: assets
+      - name: Create a draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.version }}
+        run: |
+          (cd assets && sha256sum -c SHA256SUMS)
+          gh release create "$TAG" assets/* --repo "$GITHUB_REPOSITORY" \
+            --draft --prerelease --target "$GITHUB_SHA" --title "ComfyShop $TAG" \
+            --notes "Review CHANGELOG.md, SHA256SUMS, platform signatures and third-party notices before publishing."
